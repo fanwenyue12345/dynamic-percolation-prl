@@ -20,6 +20,7 @@
 # Python temporary files
 __pycache__/
 *.pyc
+.venv/
 
 # Editor temporary files
 *.swp
