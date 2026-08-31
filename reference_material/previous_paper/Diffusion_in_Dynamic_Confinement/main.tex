@@ -1,0 +1,789 @@
+\documentclass[
+reprint,
+superscriptaddress,
+%groupedaddress,
+%unsortedaddress,
+%runinaddress,
+%frontmatterverbose, 
+%preprint,
+%preprintnumbers,
+%nofootinbib,
+%nobibnotes,
+%bibnotes,
+ amsmath,amssymb,
+ aps,
+%pra,
+%prb,
+%rmp,
+%prstab,
+%prstper,
+%floatfix,
+]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+
+\newcommand{\JD}[1]{\textcolor{red} {JD: #1}}
+
+\begin{document}
+
+\preprint{APS/123-QED}
+\title{Aspects of diffusion on Confined Dynamic Networks}
+
+\author{Wenyue Fan}
+\affiliation{%
+ Laboratory of Soft Matter Physics, Institute of Physics, Chinese Academy of Sciences, Beijing 100190, PR China}
+
+\author{Roshan Maharana}
+\affiliation{%
+ Laboratory of Soft Matter Physics, Institute of Physics, Chinese Academy of Sciences, Beijing 100190, PR China}
+\affiliation{%
+ Yusuf Hamied Department of Chemistry, University of Cambridge, Lensfield Road, Cambridge CB2 1EW, United Kingdom}
+
+ \author{James D. Farrell}
+\affiliation{%
+ Laboratory of Soft Matter Physics, Institute of Physics, Chinese Academy of Sciences, Beijing 100190, PR China}
+\affiliation{%
+School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, PR China.}
+\affiliation{%
+Songshan Lake Materials Laboratory, Dongguan, Guangdong 523808, PR China.}
+
+ \author{Jure Dobnikar}%
+ \email{jure.dobnikar@fmf.uni-lj.si}
+\affiliation{Laboratory of Soft Matter Physics, Institute of Physics, Chinese Academy of Sciences, Beijing 100190, PR China}
+\affiliation{Wenzhou Institute of the University of Chinese Academy of Sciences, Wenzhou, Zhejiang 325011, PR China.}
+\affiliation{Faculty for Mathematics and Physics, University of Ljubljana, Slovenia}
+
+\author{J\"urgen Horbach}%
+ \email{horbacj@uni-duesseldorf.de}
+\affiliation{%
+Institut f\"ur Physik, Johannes Gutenberg-Universit\"at, Staudinger Weg 7, D-55099 Mainz, Germany}
+ 
+ 
+
+\date{\today}
+
+
+
+\keywords{Keyword 1 $|$ Keyword 2 $|$ Keyword 3 $|$ ...}
+
+\begin{abstract}
+Abstract
+\end{abstract}
+
+
+
+\maketitle
+
+
+The text \cite{binder2008confinement, horbach2007self, horbach2001relaxation}
+
+
+\section{Introduction}
+
+Many transport processes take place in continuously reorganizing pathway networks, such as the cytoskeleton, dynamic porous media, and reconfigurable soft materials. As a particle moves, the connections that determine its accessible paths may simultaneously form, break, and rearrange. Transport therefore depends not only on the instantaneous connectivity of the medium, but also on how long a given structure persists. The central question is when structural renewal becomes sufficient to alter the confinement, escape, and long-range motion experienced by the particle \cite{Brangwynne2008,Brangwynne2009,Koenderink2009}.
+
+Static percolation provides the basic framework for transport in disordered networks. Below the percolation threshold, a walker is confined to a finite cluster and its mean-squared displacement eventually reaches a geometry-dependent plateau. At criticality, the scale-free fractal structure of the cluster gives rise to anomalous diffusion, whereas above the threshold a spanning cluster supports long-range transport \cite{Gefen1983,Havlin1987}. This picture, however, assumes that the network remains frozen during particle exploration. In a time-dependent network, the local topology may reorganize before the walker has fully explored its current cluster, or a particle confined at intermediate times may later escape through newly formed pathways. Instantaneous cluster statistics alone are therefore insufficient to determine transport in a dynamic network.
+
+To separate the effects of instantaneous connectivity and structural renewal, we consider a single random walker on a dynamic bond lattice. The open-bond probability (p) controls the instantaneous cluster structure, while $\tau_{\mathrm{bond}}$ controls the intensity of bond-update attempts. The walker selects uniformly among the currently open bonds connected to its position \cite{Majid1984}. Network dynamics thus leaves the local hopping rule unchanged, but modifies the topology and lifetime of the accessible cluster. Related dynamic-percolation models have been used to study diffusion and mixing in fluctuating disordered media \cite{Druger1983,Peres2015}; here, we focus on how local cluster reorganization converts microscopic bond updates into observable changes in particle transport.
+
+We find that network renewal converts permanent localization on finite static clusters into transient confinement followed by long-time transport. Depending on (p) and $\tau_{\mathrm{bond}}$, the dynamics exhibits distinct valley, fractal, and near-normal diffusion regimes. In particular, fractal-like transport is no longer restricted to the static critical point, but extends over a finite region of parameter space. More importantly, the imposed bond-renewal intensity does not directly determine the structural change experienced by the walker: only updates that significantly modify its accessible cluster can generate effective escape events. The resulting transport is therefore controlled by the competition between cluster exploration and effective topological reorganization, with local cluster sensitivity providing the link between network renewal and particle response.
+
+
+
+
+\section{Models}
+
+\begin{figure*}[t]
+    \centering   \includegraphics[width=0.40\textwidth]{schematic.pdf}   \includegraphics[width=0.40\textwidth]{percolation_walks.pdf}
+    \caption{
+    (a) Schematic of a particle random walk on a two-dimensional
+    bond-percolated lattice. The dynamics is governed by the local
+    connectivity of the lattice. Site A is connected to three neighbouring
+    sites, whereas site B is connected to four. Therefore, a particle at
+    site A selects each connected neighbour with probability $1/3$, while
+    a particle at site B selects each connected neighbour with probability
+    $1/4$, resulting in generally asymmetric transition probabilities,
+    $q_{A\to B}\neq q_{B\to A}$.
+    In the dynamic lattice, bonds switch from open to closed at rate
+    $(1-p)/\tau_{\mathrm{bond}}$ and from closed to open at rate
+    $p/\tau_{\mathrm{bond}}$.
+    (b) Representative trajectory of a single particle over $10^{4}$ steps
+    on a $50\times50$ bond-percolated lattice with bond occupation
+    probability $p=0.5$.
+    }
+    \label{fig:schematic}
+\end{figure*}
+We consider a two-dimensional square lattice of linear size \(M\), containing \(N_b\) nearest-neighbor bonds \(\langle ij\rangle\). Non-interacting particles perform random walks on the lattice, where hopping between neighboring lattice sites is allowed only if the connecting bond is accessible. To characterize the substrate, we define the instantaneous bond variable
+\begin{equation}
+b_{ij}(t)=
+\begin{cases}
+1, & \text{if the bond } \langle ij\rangle \text{ is accessible at time } t,\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+The particle dynamics is therefore fully determined by the local connectivity of the lattice. If a particle occupies a site with \(n_i\) accessible neighboring bonds, it moves with equal probability \(1/n_i\) to one of the connected neighboring sites in a single time step.
+
+We study two different types of disordered substrates: static and dynamic.
+For the \emph{static lattice}, the bond configuration is quenched in time. Each bond is independently assigned to be accessible with probability \(p\),
+\begin{equation}
+b_{ij}=
+\begin{cases}
+1, & \text{with probability } p,\\
+0, & \text{with probability } 1-p,
+\end{cases}
+\end{equation}
+and the resulting bond configuration remains fixed throughout the simulation. Here, \(p\) represents the bond occupation probability and controls the connectivity of the substrate. In particular, transport properties change significantly near the bond-percolation threshold.
+For the \emph{dynamic lattice}, the accessibility of bonds evolves stochastically in time through local Monte Carlo updates. At every time step, a randomly selected subset of bonds is updated, with average number
+\begin{equation}
+\langle K\rangle=\frac{N_b}{\tau},
+\end{equation}
+where \(\tau\) defines the characteristic substrate renewal timescale. Smaller values of \(\tau\) correspond to faster bond rearrangements, while the limit
+$
+\tau \rightarrow \infty
+$
+recovers the static-lattice case.
+For each selected bond, the update rule is given by
+\begin{equation}
+b_{ij}(t+1)=
+\begin{cases}
+0, & b_{ij}(t)=1 \quad \text{with probability } (1-p),\\
+1, & b_{ij}(t)=0 \quad \text{with probability } p,\\
+b_{ij}(t), & \text{otherwise}.
+\end{cases}
+\end{equation}
+Thus, an accessible bond can become inaccessible, while an inaccessible bond can reopen dynamically. The corresponding transition rates are
+\begin{equation}
+r_{1\to0}=\frac{1-p}{\tau},
+\qquad
+r_{0\to1}=\frac{p}{\tau}.
+\end{equation}
+
+The above dynamics preserves the average accessible-bond fraction
+$\langle b_{ij} \rangle = p$
+in the steady state. By varying \(p\) and \(\tau\), we investigate how substrate disorder and temporal bond renewal influence particle transport.
+Our primary focus is the transport behavior near the percolation transition of the underlying substrate, where static disordered media are known to exhibit anomalous subdiffusive dynamics. Simulations are performed using both periodic and reflecting boundary conditions.
+
+After generating the substrate, we place \(N\) non-interacting random walkers on randomly chosen lattice sites. The dynamics of each walker is governed by the instantaneous connectivity of the underlying bond network \(b_{ij}(t)\).
+At time \(t\), a walker located at site \(i\) can move only through accessible bonds connected to that site. The set of accessible neighboring sites is defined as
+\begin{equation}
+\mathcal N_i^{(\mathrm{acc})}(t)
+=
+\{j \; : \; b_{ij}(t)=1\},
+\end{equation}
+with corresponding coordination number
+\begin{equation}
+k_i(t)=\left|\mathcal N_i^{(\mathrm{acc})}(t)\right|,
+\end{equation}
+where \(|\cdot|\) denotes the number of accessible neighbors.
+At every time step, the walker first identifies all accessible neighboring sites and then selects one of them uniformly at random\cite{Havlin1987,Barlow2004}. The transition probability is therefore
+\begin{equation}
+P_t(i\to j)=
+\begin{cases}
+\dfrac{1}{k_i(t)}, & j\in \mathcal N_i^{(\mathrm{acc})}(t),\\[6pt]
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+Thus, the local hopping dynamics depends explicitly on the instantaneous connectivity of the substrate. In particular, sites with different local coordination numbers have different outgoing transition probabilities, leading to spatially heterogeneous transport. If a site has no accessible neighboring bonds, i.e.,
+\[
+k_i(t)=0,
+\]
+the walker remains trapped at its current position until at least one neighboring bond becomes accessible. The schematic of the particle and lattice dynamics is presented in Figure.~\ref{fig:schematic}.
+\section{Transport observables}
+
+\paragraph{Mean-square displacement.}
+
+To characterize transport on the dynamical lattice, we compute the
+single-origin mean-square displacement (MSD),
+\begin{equation}
+\left\langle \delta r^2(t) \right\rangle
+=
+\left\langle
+\frac{1}{N}
+\sum_{a=1}^{N}
+\left|
+\mathbf r_a(t)-\mathbf r_a(0)
+\right|^2
+\right\rangle_{\mathrm{lat,run}},
+\end{equation}
+where \(\mathbf r_a(t)\) denotes the position of particle \(a\) at time
+\(t\), \(N\) is the total number of particles, and
+\(\langle \cdots \rangle_{\mathrm{lat,run}}\) represents an ensemble
+average over independent initial lattice realizations and independent
+dynamical runs.
+
+We intentionally avoid averaging over multiple time origins \(t_0\).
+In a dynamical lattice, different \(t_0\) correspond to different
+network configurations and different stages of lattice renewal.
+A multi-origin average therefore mixes distinct lattice states together,
+effectively smoothing out the intrinsic temporal evolution of the
+environment. While such averaging is appropriate for steady-state
+statistics, it can obscure the physically important crossover from
+initial trapping to later-time escape and diffusion.
+
+The MSD distinguishes normal diffusion,
+\[
+\left\langle \delta r^2(t) \right\rangle \sim t,
+\]
+from anomalous transport,
+\[
+\left\langle \delta r^2(t) \right\rangle \sim t^\alpha,
+\]
+where \(\alpha<1\) corresponds to subdiffusive motion.
+
+\paragraph{Effective exponent.}
+
+To quantify the time dependence of transport, we define the instantaneous effective diffusion exponent 
+\begin{equation}
+\alpha_{\mathrm{eff}}(t)
+=
+\frac{d\ln \left\langle \delta r^2(t)\right\rangle}
+{d\ln t}.
+\end{equation}
+Numerically, \(\alpha_{\mathrm{eff}}(t)\) is obtained from local fits of
+\(\ln \left\langle \delta r^2(t)\right\rangle\) versus \(\ln t\). For normal diffusion,
+\[
+\alpha_{\mathrm{eff}}(t)=1,
+\]
+whereas subdiffusive dynamics corresponds to
+\[
+\alpha_{\mathrm{eff}}(t)<1.
+\]
+
+\paragraph{Self part of the van Hove function.}
+
+To characterize the full displacement statistics beyond the MSD, we compute the self part of the van Hove correlation function, which gives the probability density of single-particle displacements over a lag time \(t\). For \(N\) tracer particles and a set of time origins \(\mathcal T_0\), it is estimated as
+\begin{equation}
+G_s(\mathbf r,t)
+=
+\left\langle
+\frac{1}{N|\mathcal T_0|}
+\sum_{a=1}^{N}
+\sum_{t_0\in\mathcal T_0}
+\delta\!\left(
+\mathbf r-
+\left[
+\mathbf r_a(t_0+t)-\mathbf r_a(t_0)
+\right]
+\right)
+\right\rangle_{\mathrm{dis,run}} .
+\end{equation}
+Here, \(\mathbf r\) denotes the displacement vector, \(a\) labels the tracer particle, and \(|\mathcal T_0|\) is the number of sampled time origins. Thus, \(N|\mathcal T_0|\) is the total number of displacement samples used for each lag time \(t\). The outer average
+\(\langle\cdots\rangle_{\mathrm{dis,run}}\) represents averaging over disorder realizations and independent simulation runs.
+
+For isotropic analysis, we consider the radial displacement
+\begin{equation}
+r=
+\left|
+\mathbf r_a(t_0+t)-\mathbf r_a(t_0)
+\right|,
+\end{equation}
+and study the radial form \(G_s(r,t)\).
+
+\paragraph{Scaling collapse.}
+
+{\color{blue} R: Scaling collapse is not an observable. Maybe we can put it in a different section.}
+Near the percolation threshold, transport is expected to be controlled by the fractal geometry of the underlying critical cluster. Following the scaling theory of random walks on critical percolation clusters~\cite{Havlin1985,HavlinBenAvraham1987}, we test the scaling form
+\begin{equation}
+G_s(r,t)
+=
+t^{-d_f/d_w}
+\mathcal{F}\!\left(r t^{-1/d_w}\right),
+\label{eq:Gs_scaling}
+\end{equation}
+where \(d_f\) is the fractal dimension of the critical cluster, \(d_w\) is the random-walk dimension, and \(\mathcal{F}\) is a universal scaling function.
+
+For two-dimensional critical percolation, we use
+\begin{equation}
+d_f=\frac{91}{48},
+\qquad
+d_w\simeq 2.878 .
+\end{equation}
+
+Equation~\eqref{eq:Gs_scaling} predicts that data corresponding to different lag times should collapse onto a single master curve when plotted as
+\begin{equation}
+t^{d_f/d_w}G_s(r,t)
+\quad \mathrm{versus} \quad
+r t^{-1/d_w}.
+\end{equation}
+
+Such a collapse is expected only within the regime where the particle dynamics probes the critical fractal geometry of the substrate. For reflecting boundary conditions, the finite system size \(M\) introduces an additional confinement length scale. Consequently, deviations from scaling are expected once the characteristic exploration length
+\[
+t^{1/d_w}
+\]
+becomes comparable to the system size \(M\).
+\section {Results}
+\section{Transport on static disordered substrates}
+
+\subsection{Periodic boundaries: transport regimes, cluster geometry, and van Hove scaling}
+
+\subsection{Reflecting boundaries: confinement-induced saturation and finite-size crossover}
+
+\section{Transport on dynamically renewing substrates}
+
+\subsection{Small \(p<p_c\): From static trapping to renewal-assisted diffusion}
+
+\subsection{Near-critical \(p\approx p_c\): Suppression of the \(\alpha_{\mathrm{eff}}(t)\) valley and dynamic van Hove collapse}
+
+\subsection{Large \(p>p_c\): Saturation of \(D_{\mathrm{eff}}\) in the fast-renewal limit}
+\section{Interplay between renewal and confinement}
+
+\subsection{Reflecting dynamic substrates: confined exploration under local renewal}
+%\begin{figure*}[t!]
+%\centering
+%\includegraphics[width=2.05\columnwidth]{Fig1.pdf}
+%\caption{CAPTION CAPTION}
+%\label{fig:fig_1}
+%\end{figure*}
+
+
+\begin{figure}[hbtp]
+    \centering
+        \begin{minipage}{0.48\textwidth}
+        \centering        \includegraphics[width=\textwidth]{msd_selected_p_pbc_M200.pdf}
+    \end{minipage}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{alpha_selected_p_pbc_M200.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering        \includegraphics[width=\textwidth]{alpha_pbc_p0.492_allM.pdf}
+\end{minipage}
+\caption{\label{fig:alpha}  {\color{blue} Dynmaics in static PBC lattice: \textbf{(a)} Mean squared displacement (MSD) for different bond occupation probabilities, $p$, at a fixed system size $M=300$. For $p>0.5$, the MSD exhibits long-time diffusive behaviour, $\langle \delta r^2(t)\rangle \propto t$. For very small $p$, the MSD saturates at long times, reflecting the finite size of non-percolating clusters. Near the percolation threshold ($p \approx 0.5$), the dynamics exhibit multiple time regimes: an initial subdiffusive regime, followed by a caging plateau that corresponds to the characteristic time required for particles to escape from finite branches of the percolating network, and finally a crossover to long-time diffusive behaviour. \textbf{(b)} Corresponding effective diffusion exponent, $\alpha_{\mathrm{eff}}=\mathrm{d}\ln\langle \delta r^2(t)\rangle/\mathrm{d}\ln t$, as a function of time for the same bond occupation probabilities, $p$, as in panel (a). \textbf{(c)} System-size dependence of the effective diffusion exponent, $\alpha_{\mathrm{eff}}$, at $p=0.492$. For smaller system sizes, particles exhibit a relatively short caging regime and recover long-time diffusive behaviour at earlier times. In contrast, for larger system sizes, $\alpha_{\mathrm{eff}}$ approaches zero at long times, indicating that particles remain trapped within finite, non-percolating clusters. This behaviour arises because the wrapping (percolation) probability decreases with increasing system size for $p<0.5$, reducing the likelihood of forming a system-spanning cluster.} }
+\end{figure}
+
+\begin{figure}[hbtp]
+    \centering
+    \begin{minipage}{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{vanHove_raw_with_collapse_inset_p050.pdf}
+    \end{minipage}
+    \caption{\label{fig:alpha}Static periodic-boundary-condition baseline. 
+Radial self van Hove function $G_s(r,t)$ at $p=0.5$ and $M=200$ for different lag times. The inset shows the critical collapse of $t^{d_f/d_w}G_s(r,t)$ versus $r t^{-1/d_w}$ using $d_f=91/48$ and $d_w=2.878$. 
+}
+\end{figure}
+
+\begin{figure*}[hbtp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Gs_localmc_pbc_M200_p0.380_modetau300_tau300_gamma1_gs_loglog.png}
+    \end{minipage}
+        \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Gs_localmc_pbc_M200_p0.380_modetau30000_tau30000_gamma1_gs_loglog.png}
+    \end{minipage}
+            \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Gs_localmc_pbc_M200_p0.500_modetau300_tau300_gamma1_gs_loglog.png}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Gs_localmc_pbc_M200_p0.500_modetau30000_tau30000_gamma1_gs_loglog.png}
+    \end{minipage}
+    \caption{\label{fig:alpha}Dynamic periodic-boundary-condition baseline. 
+Radial self van Hove function $G_s(r,t)$ at $p= 0.38 ,0.5$ and $M=200$ for different lag times.and   $\tau=$300, 30000
+}
+\end{figure*}
+
+\begin{figure*}[hbtp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{gs_compare_p0.380_tau300_vs_tau30000.pdf}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{gs_compare_p0.500_tau300_vs_tau30000.pdf}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{gs_compare_tau300_p0.380_vs_p0.500.pdf}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{gs_compare_tau30000_p0.380_vs_p0.500.pdf}
+    \end{minipage}
+    \caption{\label{fig:alpha}Dynamic periodic-boundary-condition baseline.
+Radial self van Hove function $G_s(r,t)$ at $M=200$, compared at three matched
+lag times $t=1.33\times10^{3},\,9.1\times10^{4},\,2.22\times10^{7}$ (colour).
+Top row: fixed $p$ with $\tau=300$ (solid) vs $\tau=30000$ (dashed) for
+(a)~$p=0.38$ and (b)~$p=0.50$. Bottom row: fixed $\tau$ with $p=0.38$ (solid)
+vs $p=0.50$ (dashed) for (c)~$\tau=300$ and (d)~$\tau=30000$.
+}
+\end{figure*}
+
+
+\begin{figure}[hbtp]
+    \centering
+        \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{msd_selected_p_confined_M200.pdf}
+    \end{minipage}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{alpha_selected_p_confined_M200.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.49\textwidth}
+        \centering        \includegraphics[width=\textwidth]{alpha_compare_size_reflect_p050.pdf}
+    \end{minipage}
+    \caption{
+\label{fig:static_reflecting_reference}
+Static reflecting-boundary-condition baseline. 
+(a) Effective exponent $\alpha_{\mathrm{eff}}(t)$ for different bond occupation probabilities $p$ at fixed system size M=200. Small $p$ leads to rapid decay of $\alpha_{\mathrm{eff}}$, near-critical $p$ shows a slower crossover, and larger $p$ exhibits extended transport before the long-time confinement-driven decay toward zero. 
+(b) Corresponding MSD $\langle \Delta r^2(t)\rangle$ for the same parameters, showing finite plateaus at long times due to reflecting confinement. 
+(c) 
+}
+\end{figure}
+
+\begin{figure*}[t]
+    \centering
+
+    % ---------- First row ----------
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Gs_avg_L200_p0.50.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{steady_compare_Gsx_p0.50.pdf}
+    \end{minipage}
+
+    \vspace{0.3cm}
+
+    % ---------- Second row ----------
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{gs_stationary_tail_M200_p0.500.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{gs_stationary_by_M_p0.500.pdf}
+    \end{minipage}
+
+    \caption{
+    Self-part of the van Hove correlation function,
+    $G_s(\Delta x,t)$, for random walks on two-dimensional
+    bond-percolation lattices at $p=0.5$ with reflecting boundaries.
+    The distributions are averaged over the two Cartesian directions.
+    \textbf{(a)} Static lattice with $M=200$.
+    $G_s(\Delta x,t)$ is shown at different lag times, illustrating the
+    progressive spreading and eventual confinement of the displacement
+    distribution.
+    \textbf{(b)} Stationary displacement distributions for static lattices
+    of different system sizes $M$.
+    \textbf{(c)} Stationary $G_s(\Delta x,t)$ for dynamic lattices with
+    $M=200$ and different bond-reconfiguration times $\tau$.
+    The collapse of the distributions at long times shows that the
+    stationary state is independent of $\tau$ and is determined by the
+    confining geometry. The inset enlarges the tail region
+    $\Delta x\in[160,200]$ on a linear vertical scale.
+    \textbf{(d)} Stationary displacement distributions for dynamic lattices
+    of different system sizes $M$.
+    }
+    \label{fig:gs_static_vs_dynamic}
+\end{figure*}
+\begin{figure}[hbtp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering        \includegraphics[width=\textwidth]{msd_by_tau.pdf}
+    \end{minipage}
+        \begin{minipage}{0.48\textwidth}
+        \centering        \includegraphics[width=\textwidth]{alpha_by_tau.pdf}
+    \end{minipage}
+    \caption{Dynamic lattice with reflecting boundary conditions ($M=200$, $p=0.5$).
+    (a)~Mean-squared displacement $\langle\Delta r^2(t)\rangle$ of a tracer as a
+    function of time $t$. (b)Steady-state self van Hove function $G_s^x(\Delta x,t)$ (log $y$-axis), direction-averaged over $x/y$, at $p=0.50$; blue, green, and red denote $L=200$, $300$, and $500$.
+    ()~Corresponding local diffusion exponent
+    $\alpha(t)=\mathrm{d}\ln\langle\Delta r^2(t)\rangle/\mathrm{d}\ln t$.
+    Colors denote different~$\tau$.}
+    \label{fig:msd_alpha_by_tau}
+\end{figure}
+
+
+
+
+
+\begin{figure*}[t]
+    \centering   \includegraphics[width=0.48\textwidth]{msd_M200_p0p380.pdf}   \includegraphics[width=0.48\textwidth]{msd_M200_p0p500.pdf}
+    \includegraphics[width=0.48\textwidth]{alpha_M200_p0p380.pdf}   \includegraphics[width=0.48\textwidth]{alpha_M200_p0p500.pdf}
+  \caption{\textbf{Mean-square displacement and effective diffusion exponent in the dynamic lattice.}
+    (a,b) Ensemble-averaged mean-square displacement,
+    $\langle\Delta r^2(t)\rangle$, at $p=0.380$ and $p=0.500$,
+    respectively. (c,d) The corresponding effective exponent,
+    $\alpha_{\mathrm{eff}}(t)=
+    d\ln\langle\Delta r^2(t)\rangle/d\ln t$,
+    at $p=0.380$ and $p=0.500$, respectively.
+    Different colours denote different lattice-renewal times $\tau$.
+    All curves are obtained directly from the simulation data; no fitting
+    curves are shown. The dotted line in (c,d) marks
+    $\alpha_{\mathrm{eff}}=1$, corresponding to normal diffusion.
+    Results are for $M=200$.}
+    \label{fig:dynamic_msd_alpha}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering   \includegraphics[width=0.48\textwidth]{msd_M200_p0p380_fitting.pdf}   \includegraphics[width=0.48\textwidth]{msd_M200_p0p500_fitting.pdf}
+    \includegraphics[width=0.48\textwidth]{alpha_M200_p0p380_fitting.pdf}   \includegraphics[width=0.48\textwidth]{alpha_M200_p0p500_fitting.pdf}
+    \includegraphics[width=0.98\textwidth]{fit_params_Dinf_vs_p_M200_pmax0p500.pdf}
+\caption{\textbf{Dynamic-lattice transport and valley-fit parameters.}
+(a,b) Mean-square displacement $\langle\Delta x^2(t)\rangle$ at
+$p=0.380$ and $p=0.500$, respectively. (c,d) Corresponding effective
+exponent $\alpha_{\mathrm{eff}}(t)$.
+Solid curves are simulation data and dashed curves are fits using
+$\langle\Delta  r^2(t)\rangle=
+\xi^2[1-\exp(-u)]+2D_\infty t$, where
+$u=(t/t_\xi)^{\alpha_0}$.
+The corresponding fitted exponent is
+$\alpha_{\rm fit}=
+[\alpha_0u e^{-u}+\rho]/[1-e^{-u}+\rho]$,
+with $\rho=2D_\infty t/\xi^2$.
+Colours denote the renewal time $\tau$.
+(e) Fitted parameters $\xi^2$, $t_\xi$, and $\alpha_0$ versus $p$ for
+$p\leq0.5$, with colours again indicating $\tau$.
+All results are for $M=200$.}
+\end{figure*}
+
+
+\begin{figure*}[hbtp]
+    \centering
+
+    \begin{minipage}{0.90\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{comparison_params_vs_p_Dinf_tau1000.pdf}
+    \end{minipage}
+    \caption{\label{fig:alpha}Fitted valley parameters as a function of bond probability $p$ for three system sizes ($M=200$, $500$, $800$) at bond reorganisation period $\tau_{\rm bond}=10^3$. Panels show the localisation area $\xi^2$, filling time $t_\xi$, subdiffusive exponent $\alpha_0$, and long-time diffusion coefficient $D_\infty$, extracted from fits of $\langle \Delta r^2(t) \rangle$ to $\xi^2[1-e^{-(t/t_\xi)^{\alpha_0}}]+2D_\infty t$. All three system sizes collapse onto a common curve, indicating negligible finite-size effects in this parameter range.
+}
+\end{figure*}100000000
+\section {Discussion}
+% ============================================================
+20-10=10
+% ============================================================
+\appendix
+
+\section{Wrapping probability under periodic boundary conditions}
+Under periodic boundary conditions, we quantify global connectivity by the
+wrapping probability. It is defined as the fraction of disorder realizations
+containing at least one cluster that wraps around a periodic direction
+\cite{NewmanZiff2001,StaufferAharony1994},
+\begin{equation}
+I_{\mathrm{wrap}}^{(r)}(M,p)
+=
+\begin{cases}
+1, & \text{wrapping cluster exists},\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+Here a wrapping cluster denotes a connected open-bond cluster that winds around
+at least one periodic direction. The wrapping probability is then obtained by averaging this indicator over
+independent disorder realizations. Since \(P_{\mathrm{wrap}}\) is a bounded
+probability-like observable, it obeys the finite-size scaling form
+\cite{StaufferAharony1994}
+\[
+P_{\mathrm{wrap}}(M,p)
+=
+\mathcal{G}\!\left[(p-p_c)M^{1/\nu}\right],
+\qquad
+p_c=\frac12,\quad \nu=\frac43 .
+\]
+
+\begin{figure*}[hbtp]
+    \centering
+
+    \begin{minipage}{0.60\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{perc_prob_vs_p.pdf}
+    \end{minipage}
+    \caption{\label{fig:alpha}Static periodic-boundary-condition baseline. 
+ Percolation probability $P_{\mathrm{perc}}$ versus $p_{\mathrm{open}}$ for different system sizes. The upper inset zooms into $0.49\leq p_{\mathrm{open}}\leq0.51$, and the lower-right inset shows the finite-size collapse versus $(p-p_c)M^{1/\nu}$.
+}
+\end{figure*}
+
+
+
+\section{Two-state Markov update of a selected bond}
+% ============================================================
+
+The local renewal of an accessible bond is implemented as a two-state Markov
+update, following the standard dynamical-percolation picture in which each bond
+switches stochastically between closed and open states
+\cite{Haggstrom1997,Peres2015}. For a selected bond \(\langle ij\rangle\), we
+denote its state after the \(n\)-th update attempt by
+\(\sigma_{ij}^{(n)}\in\{0,1\}\), where \(\sigma_{ij}=0\) represents a closed
+bond and \(\sigma_{ij}=1\) represents an open bond. Let \(q_{0\to1}\) and
+\(q_{1\to0}\) be the transition probabilities for the changes \(0\to1\) and
+\(1\to0\), respectively. With the probability vector
+\[
+\mathbf P_n =
+\begin{pmatrix}
+P(\sigma_{ij}^{(n)}=0)\\
+P(\sigma_{ij}^{(n)}=1)
+\end{pmatrix},
+\]
+one update attempt is written as
+\[
+\mathbf P_{n+1}
+=
+\mathbf T\mathbf P_n,
+\qquad
+\mathbf T
+=
+\begin{pmatrix}
+1-q_{0\to1} & q_{1\to0}\\
+q_{0\to1} & 1-q_{1\to0}
+\end{pmatrix}.
+\]
+
+The update rule is chosen so that the stationary open-bond probability is a
+prescribed value \(p_{\mathrm{target}}\). Thus the stationary distribution is
+required to be
+\[
+\mathbf P_{\mathrm{st}}
+=
+\begin{pmatrix}
+1-p_{\mathrm{target}}\\
+p_{\mathrm{target}}
+\end{pmatrix},
+\qquad
+\mathbf T\mathbf P_{\mathrm{st}}
+=
+\mathbf P_{\mathrm{st}}.
+\]
+This condition gives the balance relation
+\[
+(1-p_{\mathrm{target}})q_{0\to1}
+=
+p_{\mathrm{target}}q_{1\to0},
+\]
+which states that, at stationarity, the average flux from closed to open bonds
+equals the average flux from open to closed bonds.
+
+To separate the stationary open-bond fraction from the strength of a single
+update attempt, we introduce the total update intensity
+\[
+q_{0\to1}+q_{1\to0}=\gamma .
+\]
+Combining this definition with the balance condition gives
+\[
+q_{0\to1}
+=
+\gamma p_{\mathrm{target}},
+\qquad
+q_{1\to0}
+=
+\gamma(1-p_{\mathrm{target}}).
+\]
+Therefore, the transition matrix for one selected bond becomes
+\[
+\mathbf T
+=
+\begin{pmatrix}
+1-\gamma p_{\mathrm{target}} & \gamma(1-p_{\mathrm{target}})\\
+\gamma p_{\mathrm{target}} & 1-\gamma(1-p_{\mathrm{target}})
+\end{pmatrix}.
+\]
+
+In this construction, \(p_{\mathrm{target}}\) fixes the stationary open-bond
+fraction, whereas \(\gamma\) controls how strongly the selected bond is refreshed
+during one update attempt. We use
+\[
+0<\gamma\le 1,
+\]
+which guarantees valid transition probabilities for any
+\(p_{\mathrm{target}}\in(0,1)\). The limit \(\gamma\to0\) corresponds to a
+nearly frozen bond state, while \(\gamma=1\) corresponds to a complete redraw of
+the selected bond, for which the updated state is open with probability
+\(p_{\mathrm{target}}\) and closed with probability \(1-p_{\mathrm{target}}\),
+independent of its previous state.
+\section{Local Monte Carlo choice of bond-update attempts}
+% ============================================================
+
+The Markov matrix in Appendix~A specifies how one selected bond changes. We now
+introduce a local Monte Carlo implementation that determines how many
+bond-update attempts are performed during one walker step.
+
+For an \(M\times M\) square lattice, the number of update-eligible nearest-neighbor
+bonds depends on the boundary condition:
+\begin{equation}
+N_b
+=
+\begin{cases}
+2M(M-1), & \text{reflecting boundaries},\\
+2M^2, & \text{periodic boundary conditions}.
+\end{cases}
+\end{equation}
+
+For a prescribed renewal time \(\tau\), we set the mean number of bond-update
+attempts per walker step to
+\begin{equation}
+\lambda
+=
+\frac{N_b}{\tau}.
+\end{equation}
+Thus, smaller \(\tau\) corresponds to more frequent local renewal, while
+\(\tau\to\infty\) gives the static limit.
+
+The number of bond-update attempts \(K\) during one walker step is sampled from
+\begin{equation}
+P(K=k)
+=
+\frac{\lambda^k e^{-\lambda}}{k!},
+\qquad
+k=0,1,2,\ldots .
+\end{equation}
+Equivalently, using \(\lambda=N_b/\tau\),
+\begin{equation}
+P(K=k)
+=
+\frac{
+\left(N_b/\tau\right)^k e^{-N_b/\tau}
+}{
+k!
+},
+\qquad
+k=0,1,2,\ldots .
+\end{equation}
+
+The corresponding cumulative distribution is
+\begin{equation}
+F_{\tau}(K)
+=
+P(K'\leq K)
+=
+\sum_{n=0}^{K}
+\frac{\lambda^n e^{-\lambda}}{n!},
+\end{equation}
+where \(K'\) denotes the random number of update attempts. In the simulation,
+one may draw a uniform random  $u\sim U(0,1),$ and choose \(K\) as the smallest integer satisfying$F_{\tau}(K)\geq u.$
+After \(K\) is drawn, \(K\) bond-update attempts are performed. In each attempt,
+one bond is chosen uniformly from the \(N_b\) update-eligible bonds and then
+updated according to the two-state Markov rule in Appendix~A. Thus the local
+Monte Carlo renewal step is summarized as
+\begin{equation}
+\tau
+\longrightarrow
+\lambda=\frac{N_b}{\tau}
+\longrightarrow
+K\sim \mathrm{Poisson}(\lambda)
+\longrightarrow
+K\ \text{bond-update attempts}.
+\end{equation}
+
+
+\bibliography{diffusion}
+\end{document}

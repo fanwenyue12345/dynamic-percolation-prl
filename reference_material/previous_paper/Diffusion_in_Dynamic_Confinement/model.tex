@@ -1,0 +1,119 @@
+
+\section{Model and random-walk dynamics}
+% ============================================================
+
+We consider a two-dimensional square lattice of linear size \(M\), with
+nearest-neighbor bonds \(\langle ij\rangle\). The number of update-eligible bonds
+is
+\begin{equation}
+N_b=
+\begin{cases}
+2M^2, & \text{periodic boundary conditions},\\
+2M(M-1), & \text{reflecting boundaries}.
+\end{cases}
+\end{equation}
+The instantaneous accessibility of bond \(\langle ij\rangle\) is described by
+\begin{equation}
+b_{ij}(t)=
+\begin{cases}
+1, & \text{if bond } \langle ij\rangle \text{ is accessible at step } t,\\
+0, & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+We study two substrate models. In the static lattice, each bond is independently
+assigned as accessible with probability \(p\),
+\begin{equation}
+b_{ij}=
+\begin{cases}
+1, & \text{with probability } p,\\
+0, & \text{with probability } 1-p,
+\end{cases}
+\end{equation}
+and the resulting configuration is quenched in time. Here \(p\) is the bond
+occupation probability and controls the mean connectivity of the substrate.
+
+In the dynamically renewed lattice, the bond configuration evolves through local
+Monte Carlo update attempts. During each walker step, the number of bond-update
+attempts \(K\) is sampled with mean
+\begin{equation}
+\langle K\rangle=\frac{N_b}{\tau},
+\end{equation}
+where \(\tau\) controls the renewal time scale. Smaller \(\tau\) corresponds to
+faster substrate renewal, while \(\tau\to\infty\) recovers the static limit. In
+each update attempt, one bond is chosen uniformly from the \(N_b\) bonds and is
+updated according to
+\begin{equation}
+b_{ij}(t+1)=
+\begin{cases}
+1, & b_{ij}(t)=0 \quad \text{with probability } \gamma p,\\
+0, & b_{ij}(t)=1 \quad \text{with probability } \gamma(1-p),\\
+b_{ij}(t), & \text{otherwise}.
+\end{cases}
+\end{equation}
+Thus \(p\) fixes the stationary accessible-bond fraction, whereas \(\gamma\)
+controls the renewal strength of a selected bond. In the main simulations,
+\(\gamma=1\) corresponds to a complete redraw of the selected bond.
+
+At each walker step, a particle moves on the instantaneous accessible-bond
+network \(b_{ij}(t)\). For a walker located at site \(i\), the set of accessible
+neighboring sites is
+\begin{equation}
+\mathcal N_i^{(\mathrm{acc})}(t)
+=
+\{j:\ b_{ij}(t)=1\},
+\end{equation}
+and the instantaneous accessible degree is
+\begin{equation}
+k_i(t)
+=
+\left|\mathcal N_i^{(\mathrm{acc})}(t)\right|
+=
+\sum_{j\in\partial i} b_{ij}(t),
+\end{equation}
+where \(\partial i\) denotes the nearest-neighbor sites of \(i\).
+
+The walker first identifies all accessible neighboring bonds and then chooses
+one of them uniformly, analogous to the standard random walk on percolation
+clusters~\cite{Havlin1987,Barlow2004}. Conditioned on the instantaneous
+substrate \(b(t)\), the transition probability\cite{havlin1987diffusion,majid1984exact} from site \(i\) to site \(j\) is
+\begin{equation}
+W_{ji}[b(t)]
+=
+\begin{cases}
+\dfrac{b_{ij}(t)}{k_i(t)}, & k_i(t)>0,\\[1.2ex]
+\delta_{ij}, & k_i(t)=0.
+\end{cases}
+\end{equation}
+Thus, if \(k_i(t)>0\), the hopping probability is equally distributed among all
+accessible exits. If \(k_i(t)=0\), the walker remains at its current site for
+that step.
+
+Let
+\begin{equation}
+\rho_i(t)=P(X_t=i)
+\end{equation}
+be the probability that the walker is located at site \(i\) at walker step
+\(t\). For a given realization of the time-dependent substrate, the conditional
+master equation is
+\begin{equation}
+\rho_j(t+1)
+=
+\sum_i
+W_{ji}[b(t)]\,\rho_i(t).
+\end{equation}
+Equivalently,
+\begin{equation}
+\rho_j(t+1)
+=
+\sum_i
+\left[
+\mathbf 1_{k_i(t)>0}
+\frac{b_{ij}(t)}{k_i(t)}
++
+\mathbf 1_{k_i(t)=0}\delta_{ij}
+\right]\rho_i(t).
+\end{equation}
+This equation defines the discrete-time random walk on the instantaneous
+accessible network. The stochastic evolution of \(b_{ij}(t)\) is specified
+separately by the substrate renewal rule above.

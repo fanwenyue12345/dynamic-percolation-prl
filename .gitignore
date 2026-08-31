@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Local agent/tool state
+.superpowers/
+
+# LaTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Editor temporary files
+*.swp
+*~
