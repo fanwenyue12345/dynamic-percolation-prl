@@ -5,7 +5,7 @@
 - NumPy: 2.0.2
 - Matplotlib: 3.9.4
 - SciPy: not installed (not used; `numpy.linalg.eigh` is the symmetric eigensolver)
-- Git commit: 91197b19c87c58a3688c78b9e1008ffbeec69fb8
+- Git commit: b8f543d5164f95ba74a1f5b09eee98121af812b4
 - Random seed: 20260831
 
 ## B. Canonical tests
