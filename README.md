@@ -1,0 +1,97 @@
+# From Static Cluster Geometry to Dynamic Escape in Renewing Percolation Networks
+
+This repository is the durable research record for the project *From Static
+Cluster Geometry to Dynamic Escape in Renewing Percolation Networks*.  It holds
+the code, numerical evidence, theory notes, and manuscript-ready material used
+to study transport and escape in renewing percolation networks.
+
+The workflow is designed so that a later reader can trace every scientific
+claim from a final figure or table back to its saved numerical data, analysis
+script, configuration, and task record.  Theoretical predictions are
+hypotheses to test, not conclusions to confirm.
+
+## Repository layout
+
+```text
+manuscript/                 Current manuscript source and manuscript figures
+experiments/                Complete records for individual numerical tasks
+results/                    Validated, organized scientific results
+paper_assets/               Manuscript-approved final figures and tables only
+scripts/                    Reusable simulation, analysis, and utility scripts
+configs/                    Reusable simulation and analysis configurations
+docs/                       Theory notes, workflow documentation, and standards
+reference_material/         Previous papers and other reference material
+```
+
+`experiments/` is the primary task log.  Each numerical task uses a distinct,
+monotonically numbered directory, for example:
+
+```text
+experiments/
+  T001_static_cluster_baseline/
+  T002_renewal_time_sweep/
+  T003_escape_time_validation/
+```
+
+The identifier is permanent: do not reuse a task number for a different
+question.  Keep task-specific scripts, configurations, processed data, figures,
+tables, logs, and a README together in that directory.  Put broadly reusable
+code in `scripts/` and reusable parameter sets in `configs/`, while recording
+the exact versions used by each task.
+
+## Research workflow and reproducibility
+
+Before an expensive calculation, perform a small sanity check that exercises
+the model, observables, boundary conditions, and output path.  Separate plotting
+from expensive simulation whenever practical.  Save the numerical inputs needed
+to regenerate each final figure; a figure is not reproducible if it can only be
+recreated from a manually edited image or an undocumented interactive session.
+
+Every task directory must contain a `README.md` that records:
+
+- the scientific question and hypothesis;
+- method and precise model/measurement definitions;
+- all relevant parameters, seeds, system sizes, and configurations;
+- exact commands needed to reproduce the calculation and analysis;
+- outputs produced, including data and figure locations;
+- the main numerical result and its interpretation;
+- limitations, uncertainties, checks, and unresolved questions.
+
+Never silently change boundary conditions, normalization conventions, update
+rules, or observable definitions.  Such a change creates a new documented
+comparison condition or task, even if the resulting scripts look similar.
+
+See [the user guide](docs/USER_GUIDE.md) for the task-level procedure.
+
+## Data and manuscript protection
+
+- Never overwrite raw data.  Preserve the original acquisition output and
+  create separately named processed data or derived tables.
+- Never delete previous scientific results without explicit instruction.
+- Do not modify `manuscript/` unless the task explicitly requests manuscript
+  editing.
+- Do not modify `reference_material/previous_paper/`.
+- `results/` is for validated, organized outputs accompanied by enough metadata
+  to identify their source task and method.
+- `paper_assets/` is reserved for final figures and tables explicitly approved
+  for manuscript use.  Do not place exploratory plots or unapproved outputs
+  there.
+
+## Figure standards
+
+All scientific figures must follow the applicable contracts in
+[`docs/figure_style/`](docs/figure_style/README.md).  Start with
+`PLOT_STYLE_GUIDE.md` for publication-wide styling.  Apply
+`FIGURE_CONTRACT.md` to manuscript MSD/alpha figures, and apply
+`FIT_FIGURE_CONTRACT.md` when the figure's theoretical-fit scope requires it.
+Those contracts are authoritative for their covered figures; do not alter data,
+physical definitions, ranges, or aspect ratios merely to restyle a plot.
+
+## Completing a task
+
+A numerical task is complete only when its record, reproducibility commands,
+outputs, and interpretation are saved under its `experiments/TXXX_*` directory.
+The completion report must concisely state the task, what was done, main result,
+files created, reproduction commands, scientific interpretation, and open
+questions.  Report limitations honestly; validation evidence and a negative
+result are both useful research outcomes.
