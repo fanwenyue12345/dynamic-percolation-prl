@@ -1,0 +1,20 @@
+{
+  "purpose": "D001 technical trajectory pilot, not T002 production data",
+  "M": 200,
+  "p": 0.38,
+  "gamma": 1,
+  "number_of_walkers_total": 64,
+  "number_of_walkers_recorded": 16,
+  "record_start": 1,
+  "record_length": 64,
+  "record_stride": 1,
+  "max_time": 100,
+  "seed_base": 7,
+  "independent_run_ids": [1, 2],
+  "conditions": [
+    {"label": "static", "tau_bond": 100, "static": true},
+    {"label": "tau100", "tau_bond": 100, "static": false},
+    {"label": "tau1000", "tau_bond": 1000, "static": false},
+    {"label": "tau10000", "tau_bond": 10000, "static": false}
+  ]
+}
