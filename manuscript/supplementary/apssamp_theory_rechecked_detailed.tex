@@ -1,0 +1,2689 @@
+
+\documentclass[
+  aps,
+  pre,
+  reprint,
+  superscriptaddress,
+  amsmath,
+  amssymb,
+  floatfix
+]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{From Static Cluster Geometry to Dynamic Escape in Renewing Percolation Networks}
+
+\author{Wenyue Fan}
+\affiliation{
+Laboratory of Soft Matter Physics,
+Institute of Physics,
+Chinese Academy of Sciences,
+Beijing 100190,
+China
+}
+
+\author{Roshan Maharana}
+\affiliation{
+Laboratory of Soft Matter Physics,
+Institute of Physics,
+Chinese Academy of Sciences,
+Beijing 100190,
+China
+}
+\affiliation{
+Yusuf Hamied Department of Chemistry,
+University of Cambridge,
+Lensfield Road,
+Cambridge CB2 1EW,
+United Kingdom
+}
+
+\author{James D. Farrell}
+\affiliation{
+Laboratory of Soft Matter Physics,
+Institute of Physics,
+Chinese Academy of Sciences,
+Beijing 100190,
+China
+}
+\affiliation{
+School of Physical Sciences,
+University of Chinese Academy of Sciences,
+Beijing 100049,
+China
+}
+\affiliation{
+Songshan Lake Materials Laboratory,
+Dongguan,
+Guangdong 523808,
+China
+}
+
+\author{Jure Dobnikar}
+\email{jure.dobnikar@fmf.uni-lj.si}
+\affiliation{
+Laboratory of Soft Matter Physics,
+Institute of Physics,
+Chinese Academy of Sciences,
+Beijing 100190,
+China
+}
+\affiliation{
+Wenzhou Institute of the University of Chinese Academy of Sciences,
+Wenzhou,
+Zhejiang 325011,
+China
+}
+\affiliation{
+Faculty of Mathematics and Physics,
+University of Ljubljana,
+Ljubljana,
+Slovenia
+}
+
+\author{J\"urgen Horbach}
+\email{horbacj@uni-duesseldorf.de}
+\affiliation{
+Institut f\"ur Physik,
+Johannes Gutenberg-Universit\"at Mainz,
+Staudingerweg 7,
+D-55128 Mainz,
+Germany
+}
+
+\date{\today}
+
+\begin{abstract}
+
+Transport through a fluctuating network depends not only on its
+instantaneous connectivity, but also on how efficiently structural renewal
+changes the region accessible to a moving particle. We study a random walker
+on a two-dimensional dynamically renewing bond-percolation lattice. The bond
+occupation probability $p$ controls the instantaneous cluster geometry,
+whereas $\tau_{\mathrm{bond}}$ is the microscopic single-bond renewal clock.
+Frozen networks provide independent geometric and spectral measures of the
+localization and cluster-filling scales. Renewal converts this permanent
+finite-cluster confinement into a crossover toward long-time diffusion.
+To connect the microscopic bond clock to the transport crossover, we introduce
+walker-centred observables that compare the accessible cluster before and
+after renewal and define an effective cluster-renewal time from the persistence
+of this accessible region. The resulting framework is organized by the
+competition between cluster exploration and topological renewal,
+$\Lambda=t_{\mathrm{explore}}/\tau_{\mathrm{ren}}$.
+
+% TODO before submission:
+% Replace the final sentence by the strongest quantitative result from the
+% cluster-sensitivity analysis (for example, a collapse in Lambda or a direct
+% relation between D_infty and tau_ren).
+
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}
+\label{sec:introduction}
+
+A cargo vesicle moving through a cell, a nanoparticle passing through a
+fluctuating porous matrix, and a tracer embedded in a motor-driven
+polymer network appear to represent very different transport problems.
+Yet they share a basic feature: the pathways available to the moving
+object do not necessarily remain fixed during its motion. Cytoskeletal
+filaments polymerize, depolymerize, slide, and reorganize around
+intracellular cargos; molecular motors generate local stresses that
+deform and restructure biopolymer networks; and pores in soft materials
+can fluctuate, open, and close while a particle attempts to pass
+through them
+\cite{Brangwynne2008,Koenderink2009,Alvarado2013,Sarfati2021}.
+In these systems, the surrounding medium is not merely a passive
+background. It can temporarily confine a particle, remove an existing
+route, or create a pathway that was previously inaccessible. The
+particle is therefore not simply exploring a disordered landscape; it
+is exploring a landscape that may reorganize during the exploration
+itself.
+
+A useful starting point for understanding such transport is diffusion
+on a static disordered network. Percolation theory provides a
+particularly clear connection between network geometry and particle
+motion
+\cite{Stauffer1994,Gefen1983,Havlin1987}.
+Below the percolation threshold $p_{\mathrm c}$, accessible bonds form
+disconnected finite clusters. A walker may explore the cluster
+containing its initial position, but it cannot leave, and its
+mean-squared displacement
+$\langle\Delta r^2(t)\rangle$ eventually approaches a finite
+localization scale. At the critical point, clusters occur over a broad
+range of sizes and the accessible structure becomes fractal, producing
+anomalous diffusion over increasingly large spatial and temporal
+scales. Above $p_{\mathrm c}$, a spanning cluster provides pathways for
+long-range motion. In this static picture, finite clusters confine,
+critical clusters slow exploration, and spanning clusters support
+transport. The geometry of the network is translated directly into the
+dynamics of the walker. This picture is powerful, but it relies on a
+hidden assumption: the maze waits for the walker.
+
+Once the network begins to evolve, the persistence of the accessible
+structure becomes as important as its instantaneous geometry.
+Consider a walker inside a finite cluster. If the cluster survives much
+longer than the time required for the walker to explore it, the walker
+experiences an effectively frozen environment and can approach the
+localization scale set by that cluster. If the network reorganizes
+earlier, exploration is interrupted: a cage may disappear before it is
+fully sampled, or an additional region may become accessible before a
+static plateau is reached. Dynamic transport is therefore governed by
+a competition between the time required to explore the current
+structure and the time over which that structure remains relevant to
+the walker.
+
+Dynamic bond-percolation models provide a minimal setting in which
+this competition can be studied by allowing bonds to switch between
+open and closed states while a walker moves through the instantaneous
+open network
+\cite{Druger1983,Haggstrom1997,Peres2015}.
+Previous studies have established important results concerning
+long-time displacement, recurrence, mixing, and hitting processes.
+These results demonstrate that temporal renewal can restore
+long-range motion even when the corresponding static network contains
+only finite clusters. However, the microscopic route from bond renewal
+to the intermediate confinement and eventual escape of the walker
+remains less transparent.
+
+A complementary event-based viewpoint has recently been developed for
+percolation growth, where the full statistics of cluster-growth gaps are
+used to characterize structural transitions and scaling along the ordered
+sequence of bond-addition events \cite{Fang2026}. In that setting,
+``temporal'' refers to the event order of a monotonic growth process rather
+than to an autonomous physical-time dynamics. The methodological lesson is
+nevertheless useful here: structural evolution can be characterized by the
+statistics of the changes caused by individual update events, rather than by
+the control parameter alone. We adapt this idea to a stationary, nonmonotonic
+renewing network and focus on the cluster that is actually accessible to the
+walker at fixed $p$.
+
+The difficulty is that a microscopic bond update is not necessarily a
+transport-relevant event. A bond may be updated far from the walker,
+or it may belong to a redundant loop within a region that is already
+accessible. The bond configuration has changed, but the set of sites
+available to the walker remains unchanged. By contrast, opening a
+single bridge at the boundary of a finite cluster may connect the
+walker to a much larger region, while closing a bottleneck may divide
+one accessible domain into disconnected parts. These events are
+equivalent if they are counted only as individual bond updates, but
+their consequences for transport are entirely different.
+
+The relevant environmental dynamics therefore cannot be inferred
+solely from how frequently bonds are updated. It must also depend on
+how those updates reshape the cluster containing the walker. This introduces an intermediate, walker-centred level of description:
+\emph{bond renewal $\rightarrow$ accessible-cluster reorganization
+$\rightarrow$ confinement or escape}.
+
+The central question is thus not simply how rapidly the network
+changes, but how effectively those changes modify the region that the
+walker can actually explore.
+
+Here, we isolate this mechanism using a single random walker on a
+two-dimensional dynamically renewing bond-percolation lattice. The
+bond occupation probability $p$ controls the instantaneous cluster
+geometry, whereas $\tau_{\mathrm{bond}}$ controls the intensity of
+microscopic bond-update attempts. Importantly,
+$\tau_{\mathrm{bond}}$ is neither the lifetime of the
+walker-accessible cluster nor the escape time of the particle. These
+transport-relevant times emerge only after microscopic updates have
+been filtered through the local topology.
+
+We first establish the static reference by relating finite-cluster
+geometry to particle localization. The cluster-size distribution and
+radius of gyration determine the available spatial scales, whereas the
+different sizes, shapes, and internal connectivities of finite clusters
+produce a broad spectrum of relaxation modes. We then compare the
+cluster accessible from the walker position immediately before and
+after network renewal. This allows us to distinguish microscopic update
+attempts from changes that alter the accessible volume, create or
+remove escape routes, or reorganize topologically important
+bottlenecks.
+
+This cluster-resolved description shows how static confinement is
+transformed into dynamic transport. At low connectivity and for
+sufficiently persistent local structures, the walker explores finite
+clusters and develops an intermediate localization regime before
+renewal permits escape. Near critical connectivity, the broad cluster
+geometry produces an extended regime of fractal-like transport. When
+the accessible structure is renewed sufficiently effectively,
+confinement is truncated before a well-developed plateau forms and the
+motion approaches fast diffusion. The resulting picture is that
+long-time transport is not controlled by bond-update frequency alone.
+It emerges from the interplay between static cluster geometry, the
+time required to explore that geometry, and the sensitivity of the
+walker-accessible cluster to local renewal.
+
+
+\section{PBC dynamic-lattice model}
+\label{sec:model}
+
+The model is deliberately restricted to a periodically continued dynamic
+lattice.  This removes physical-wall confinement and isolates the question of
+interest: how local bond renewal converts confinement on instantaneous
+percolation clusters into long-range transport.  One simulation step has a
+fixed causal order.  Starting from the joint state
+$(\mathbf X_t,\mathbf b_t^-)$, the bonds are first renewed to
+$\mathbf b_t^+$ and the walker then moves from $\mathbf X_t$ to
+$\mathbf X_{t+1}$ on that updated configuration.
+
+\subsection{Periodic geometry and equilibrium bond ensemble}
+
+We consider a two-dimensional square lattice of linear size $M$, lattice
+spacing one, and site set
+
+\begin{equation}
+\mathcal V=\{(x,y):x,y=0,1,\ldots,M-1\}.
+\end{equation}
+
+Periodic boundary conditions identify opposite edges,
+
+\begin{equation}
+(x,y)\equiv(x+M,y)\equiv(x,y+M),
+\end{equation}
+
+so every site has four geometrical nearest neighbours and the number of
+undirected nearest-neighbour bonds is
+
+\begin{equation}
+N_{\mathrm b}=2M^2.
+\label{eq:number_of_bonds}
+\end{equation}
+
+Each bond $\langle ij\rangle$ carries a binary occupation variable
+
+\begin{equation}
+b_{ij}(t)\in\{0,1\},
+\label{eq:bond_variable}
+\end{equation}
+
+where $b_{ij}(t)=1$ denotes an open pathway and $b_{ij}(t)=0$ a closed
+one.  The full bond configuration is denoted by $\mathbf b_t$.  Its
+stationary distribution is the product Bernoulli ensemble
+
+\begin{equation}
+P[b_{ij}=1]=p,
+\qquad
+P[b_{ij}=0]=1-p,
+\label{eq:bond_probability}
+\end{equation}
+
+with independent bonds.  The occupation probability $p$ therefore controls
+the instantaneous cluster geometry without fixing its temporal persistence.
+For bond percolation on the infinite square lattice,
+
+\begin{equation}
+p_{\mathrm c}=\frac{1}{2}.
+\label{eq:critical_probability}
+\end{equation}
+
+
+\subsection{Local heat-bath renewal}
+
+The initial bond configuration is drawn from
+Eq.~\eqref{eq:bond_probability}.  Before the walker displacement at step
+$t$, the number of local bond-update attempts is sampled as
+
+\begin{equation}
+K_t
+\sim
+\operatorname{Poisson}
+\left(
+\frac{N_{\mathrm b}}{\tau_{\mathrm{bond}}}
+\right).
+\label{eq:number_of_attempts}
+\end{equation}
+
+The mean number of update attempts per walker step is therefore
+
+\begin{equation}
+\langle K_t\rangle
+=
+\frac{N_{\mathrm b}}{\tau_{\mathrm{bond}}}.
+\label{eq:mean_number_of_attempts}
+\end{equation}
+
+Thus $\tau_{\mathrm{bond}}$ is the mean attempt interval for an individual
+bond when time is measured in walker steps: increasing it makes the network
+more persistent.  It is not a synchronous whole-lattice renewal period, the
+lifetime of the cluster seen by the walker, or a particle-escape time.  Those
+emergent times are measured independently below.
+
+For each attempt, one of the $N_{\mathrm b}$ bonds is selected uniformly.
+Selection is with replacement, so the same bond can be selected more than
+once within a single renewal stage.  The selected state is then redrawn from
+the stationary Bernoulli distribution,
+
+\begin{equation}
+P[b_{ij}^{\mathrm{new}}=1]=p,
+\qquad
+P[b_{ij}^{\mathrm{new}}=0]=1-p,
+\label{eq:heat_bath_rule}
+\end{equation}
+
+independently of its previous value.  Equivalently, the state-changing
+probabilities conditional on selection are
+
+\begin{equation}
+P(0\rightarrow1)=p,
+\qquad
+P(1\rightarrow0)=1-p.
+\label{eq:bond_transition}
+\end{equation}
+
+The distinction between selection and state change matters.  In the
+stationary ensemble, a selected bond actually flips with probability
+
+\begin{equation}
+P_{\mathrm{flip}}
+=
+(1-p)p+p(1-p)
+=
+2p(1-p),
+\label{eq:actual_flip_probability}
+\end{equation}
+
+and the mean number of flip events counted over all individual update
+attempts is
+
+\begin{equation}
+\left\langle F_t^{\mathrm{attempt}}\right\rangle
+=
+\frac{2p(1-p)N_{\mathrm b}}{\tau_{\mathrm{bond}}}.
+\label{eq:actual_flips_per_step}
+\end{equation}
+
+This is not identical to the net number of bonds whose final state differs
+between the beginning and end of the renewal stage, because a bond may be
+selected more than once.  The exact stationary mean net Hamming change is
+
+\begin{equation}
+\left\langle F_t^{\mathrm{net}}\right\rangle
+=
+2p(1-p)N_{\mathrm b}
+\left[
+1-\exp\left(-\tau_{\mathrm{bond}}^{-1}\right)
+\right].
+\label{eq:net_changed_bonds_per_step}
+\end{equation}
+
+The two expressions agree to leading order for
+$\tau_{\mathrm{bond}}\gg1$.  The heat-bath kernel leaves
+Eq.~\eqref{eq:bond_probability} invariant, so renewal changes temporal
+correlations while preserving the equal-time percolation ensemble.  Let $\mathbf b_t^{-}$ and $\mathbf b_t^{+}$ denote the
+configurations immediately before and after all $K_t$ attempts.  This
+notation separates three different events used later in the analysis: a
+microscopic attempt, an actual bond flip, and a flip that reorganizes the
+region accessible to the walker.  In the limit
+$\tau_{\mathrm{bond}}\rightarrow\infty$, $P(K_t=0)\rightarrow1$ and the
+model reduces continuously to the frozen-lattice reference.
+
+
+\subsection{Degree-normalized random walk}
+
+Let $\mathbf X_t$ be the walker position before the renewal stage at step
+$t$.  Once renewal is complete, the walker sees the open-neighbour set
+
+\begin{equation}
+\mathcal N_i(t)
+=
+\left\{
+j:
+j\sim i,\;
+b_{ij}^{+}(t)=1
+\right\},
+\label{eq:open_neighbours}
+\end{equation}
+
+where $j\sim i$ denotes nearest-neighbour sites on the periodic lattice.
+The corresponding open degree is
+
+\begin{equation}
+k_i(t)
+=
+|\mathcal N_i(t)|
+=
+\sum_{j\sim i} b_{ij}^{+}(t).
+\label{eq:open_degree}
+\end{equation}
+
+The walker then chooses uniformly among the open bonds leaving its current
+site.  Conditional on $\mathbf b_t^+$, the one-step transition probability is
+
+\begin{equation}
+P_t(i\rightarrow j)
+=
+\begin{cases}
+\dfrac{1}{k_i(t)},
+&
+j\in\mathcal N_i(t),
+\quad
+k_i(t)>0,
+\\[6pt]
+1,
+&
+j=i,
+\quad
+k_i(t)=0,
+\\[4pt]
+0,
+&
+\text{otherwise}.
+\end{cases}
+\label{eq:walker_transition}
+\end{equation}
+
+Thus the hopping rule is local and degree normalized.  If the updated site is
+isolated, the walker remains there for that step.  Frozen and renewing
+lattices use exactly the same transition rule; renewal acts only through the
+configuration $\mathbf b_t^+$ on which the move is performed.  Positions are
+stored in unwrapped coordinates when calculating displacements, so crossing
+a periodic boundary does not create an artificial jump or saturation.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[c]{0.50\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/schematic1_1.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth,trim=0 25 0 45,clip]{figures/percolation_walks.pdf}%
+\hspace{-\linewidth}%
+\makebox[\linewidth][l]{\raisebox{0.66\linewidth}{\hspace{0.02\linewidth}\large (c)}}
+\end{minipage}
+\caption{Static and dynamically renewing bond-percolation model.
+(a) On a static bond configuration, the walker explores only the open-bond
+cluster accessible from its current site; the local transition directions are
+illustrated for two representative sites $A$ and $B$.  The precise
+degree-normalized transition probabilities are given in
+Eq.~\eqref{eq:walker_transition}.  (b) In the dynamic model, the bond state
+is repeatedly renewed while the walker moves.  The microscopic selection
+clock is set by $\tau_{\mathrm{bond}}$ (denoted $\tau$ in the schematic), and
+the heat-bath redraw preserves the
+stationary open-bond probability $p$ [Eqs.~\eqref{eq:number_of_attempts} and
+\eqref{eq:heat_bath_rule}].  (c) Static-cluster view of constrained
+exploration.  The disconnected orange components emphasize the broad
+population of finite clusters, whereas the dark-brown bonds highlight a
+larger connected component.  The blue path and shaded sites illustrate the
+region explored by a walker within one finite component.  The annotations
+$\xi$ and $t_\xi$ denote, schematically, its spatial exploration scale and the
+associated exploration time.  They are interpretive labels rather than
+measurements extracted from this single realization.}
+\label{fig:model_schematic}
+\end{figure*}
+
+
+\section{Analysis observables}
+\label{sec:observables}
+
+The preceding model specifies how trajectories are generated.  We now define
+the measurements needed to connect those trajectories to a mechanism:
+frozen-cluster geometry sets the confinement scale, walker-accessible cluster
+reorganization measures the topology altered by renewal, and transport
+diagnostics record the macroscopic consequence.  None of these observables
+feeds back on the bond or walker dynamics.
+
+\subsection{Frozen-cluster geometry}
+\label{sec:frozen_geometry}
+
+Finite, non-wrapping clusters provide the natural PBC reference for localized
+exploration.  Their spatial extent determines the plateau that a walker can
+reach before renewal creates access to another region.  For a bond
+configuration $\mathbf b$, let
+
+\begin{equation}
+C(i,\mathbf b)
+\end{equation}
+
+denote the connected open-bond cluster containing site $i$. The size
+of cluster $c$ is
+
+\begin{equation}
+s_c=|C_c|.
+\label{eq:cluster_size}
+\end{equation}
+
+The geometric centre of a finite cluster is
+
+\begin{equation}
+\mathbf r_{\mathrm{cm},c}
+=
+\frac{1}{s_c}
+\sum_{i\in C_c}
+\mathbf r_i,
+\label{eq:cluster_center}
+\end{equation}
+
+and its squared radius of gyration is
+
+\begin{equation}
+R_{g,c}^{2}
+=
+\frac{1}{s_c}
+\sum_{i\in C_c}
+\left|
+\mathbf r_i-\mathbf r_{\mathrm{cm},c}
+\right|^2.
+\label{eq:radius_of_gyration}
+\end{equation}
+
+The site-weighted geometric localization scale is
+
+\begin{equation}
+\xi_{\mathrm{geo}}^{2}
+=
+\frac{
+\displaystyle
+\sum_{c\in\mathcal C_{\mathrm f}}
+s_c\,2R_{g,c}^{2}
+}{
+\displaystyle
+\sum_{c\in\mathcal C_{\mathrm f}}
+s_c
+},
+\label{eq:geometric_localization}
+\end{equation}
+
+where $\mathcal C_{\mathrm f}$ denotes the set of finite,
+non-wrapping clusters. The weight $s_c$ accounts for the fact that a
+uniformly selected initial lattice site belongs to cluster $c$ with
+probability proportional to its size.
+
+For the walker rule in Eq.~\eqref{eq:walker_transition}, the stationary
+probability within a finite connected cluster is degree weighted,
+
+\begin{equation}
+\pi_i^{(c)}
+=
+\frac{k_i}{
+\displaystyle
+\sum_{j\in C_c} k_j
+}.
+\label{eq:stationary_distribution}
+\end{equation}
+
+The corresponding degree-weighted centre and squared spatial variance
+are
+
+\begin{equation}
+\overline{\mathbf r}_{\pi,c}
+=
+\sum_{i\in C_c}
+\pi_i^{(c)}\mathbf r_i,
+\label{eq:degree_weighted_center}
+\end{equation}
+
+and
+
+\begin{equation}
+R_{\pi,c}^{2}
+=
+\sum_{i\in C_c}
+\pi_i^{(c)}
+\left|
+\mathbf r_i-\overline{\mathbf r}_{\pi,c}
+\right|^2.
+\label{eq:degree_weighted_radius}
+\end{equation}
+
+The exact frozen-cluster plateau depends on the sampling protocol. If the
+initial site is uniform over the cluster while the long-time endpoint is
+distributed according to $\pi_i^{(c)}$, then
+
+\begin{equation}
+\xi_{u\rightarrow\pi,c}^{2}
+=
+R_{g,c}^{2}+R_{\pi,c}^{2}
++\left|\mathbf r_{\mathrm{cm},c}
+-\overline{\mathbf r}_{\pi,c}\right|^2.
+\label{eq:mixed_cluster_plateau}
+\end{equation}
+
+If both time origins are sampled from the stationary walk, the plateau is
+instead
+
+\begin{equation}
+\xi_{\pi\rightarrow\pi,c}^{2}=2R_{\pi,c}^{2}.
+\label{eq:stationary_cluster_plateau}
+\end{equation}
+
+Equation~\eqref{eq:geometric_localization} is therefore a purely geometric
+reference based on uniform site weighting. In the numerical analysis we
+compute the degree-aware expressions above as well and use the benchmark that
+matches the initialization and time-origin protocol of the corresponding MSD.
+
+
+\subsection{Walker-accessible cluster reorganization}
+\label{sec:cluster_observables}
+
+The relevant structural event is not an arbitrary bond flip but a change in
+the connected region available at the walker's location.  To isolate this
+effect from the subsequent displacement, we compare the clusters accessible
+from the \emph{same} anchor position immediately before and after the renewal
+stage,
+
+\begin{equation}
+C_t^{-}
+=
+C(\mathbf X_t,\mathbf b_t^{-}),
+\qquad
+C_t^{+}
+=
+C(\mathbf X_t,\mathbf b_t^{+}).
+\label{eq:clusters_before_after}
+\end{equation}
+
+Using the same anchor position $\mathbf X_t$ removes the trivial change that
+would otherwise arise simply because the walker has moved.  We denote the
+corresponding cluster sizes by
+
+\begin{equation}
+s_t^{-}=|C_t^{-}|,
+\qquad
+s_t^{+}=|C_t^{+}|,
+\qquad
+\Delta s_t=s_t^{+}-s_t^{-}.
+\label{eq:cluster_size_change}
+\end{equation}
+
+Motivated by event-based gap statistics in percolation growth, we also define
+an accessible-cluster event magnitude and its relative signed change,
+
+\begin{equation}
+G_t^{\mathrm{acc}}=|\Delta s_t|,
+\qquad
+\delta_t^{\mathrm{acc}}=
+\frac{\Delta s_t}{s_t^{-}}.
+\label{eq:accessible_cluster_gap}
+\end{equation}
+
+The distribution $P(G^{\mathrm{acc}})$ measures the statistics of structural
+changes experienced by the walker. Unlike monotonic bond-addition
+percolation, the present renewal process allows both growth and fragmentation,
+so $\delta_t^{\mathrm{acc}}$ can have either sign. We therefore use these
+size-gap observables only together with a set-overlap measure.
+
+The size change $\Delta s_t$ alone does not detect a reorganization that
+replaces accessible sites while leaving the total cluster size nearly
+unchanged.  We therefore use the Jaccard distance
+
+\begin{equation}
+d_{J,t}
+=
+1-
+\frac{|C_t^{-}\cap C_t^{+}|}
+{|C_t^{-}\cup C_t^{+}|},
+\qquad 0\leq d_{J,t}\leq1,
+\label{eq:jaccard_distance}
+\end{equation}
+
+where $d_{J,t}=0$ means that the accessible set is unchanged and larger values
+indicate stronger topological reorganization.
+
+To distinguish opening and closing events, we record both their absolute
+magnitudes and their fractions relative to the pre-renewal cluster,
+
+\begin{equation}
+\begin{aligned}
+G_t^{+}&=|C_t^{+}\setminus C_t^{-}|, & G_t^{-}&=|C_t^{-}\setminus C_t^{+}|,\\
+g_t^{+}&=\frac{G_t^{+}}{s_t^{-}}, & g_t^{-}&=\frac{G_t^{-}}{s_t^{-}}.
+\end{aligned}
+\label{eq:accessible_gain_loss}
+\end{equation}
+
+In particular, $G_t^{\mathrm{acc}}=|\Delta s_t|$ is retained as an
+auxiliary size-gap statistic, whereas $G_t^{+}$ and $G_t^{-}$ resolve whether
+the renewal creates newly accessible space or removes existing accessible
+space.  The distinction is essential because only a gain can directly provide
+a new route out of the pre-renewal confinement region.
+
+The probability that a renewal stage changes the accessible cluster and the
+mean impact of a change are
+
+\begin{equation}
+P_{\mathrm{chg}}(s)
+=
+\left\langle
+\mathbf 1_{\{d_{J,t}>0\}}
+\;\middle|\;
+s_t^{-}=s
+\right\rangle,
+\label{eq:change_probability}
+\end{equation}
+
+and
+
+\begin{equation}
+I_J(s)
+=
+\left\langle
+ d_{J,t}
+\;\middle|\;
+d_{J,t}>0,\;s_t^{-}=s
+\right\rangle.
+\label{eq:conditional_change_impact}
+\end{equation}
+
+Their product gives the cluster-size-dependent sensitivity
+
+\begin{equation}
+\mathcal S_J(s;p,\tau_{\mathrm{bond}})
+=
+\left\langle
+d_{J,t}
+\;\middle|\;
+s_t^{-}=s
+\right\rangle
+=
+P_{\mathrm{chg}}(s)\,I_J(s).
+\label{eq:cluster_sensitivity}
+\end{equation}
+
+This decomposition is useful because frequent small reorganizations and rare
+large reorganizations can have the same mean $\langle d_J\rangle$ but very
+different consequences for escape.
+
+A second observable is needed to convert instantaneous sensitivity into a
+topological timescale.  Two correlations must be kept separate.  First, the
+fixed-anchor correlation asks how the topology changes at a position held
+fixed at $\mathbf X_t$,
+
+\begin{equation}
+J_{\mathrm{topo}}(\Delta t)
+=
+\left\langle
+\frac{\left|C(\mathbf X_t,\mathbf b_t^{+})
+\cap C(\mathbf X_t,\mathbf b_{t+\Delta t}^{+})\right|}
+{\left|C(\mathbf X_t,\mathbf b_t^{+})
+\cup C(\mathbf X_t,\mathbf b_{t+\Delta t}^{+})\right|}
+\right\rangle_t.
+\label{eq:topological_overlap_raw}
+\end{equation}
+
+Second, the Lagrangian correlation follows the walker and measures the
+environment it actually experiences,
+
+\begin{equation}
+J_{\mathrm{Lag}}(\Delta t)
+=
+\left\langle
+\frac{\left|C(\mathbf X_t,\mathbf b_t^{+})
+\cap C(\mathbf X_{t+\Delta t},\mathbf b_{t+\Delta t}^{+})\right|}
+{\left|C(\mathbf X_t,\mathbf b_t^{+})
+\cup C(\mathbf X_{t+\Delta t},\mathbf b_{t+\Delta t}^{+})\right|}
+\right\rangle_t.
+\label{eq:lagrangian_overlap_raw}
+\end{equation}
+
+The fixed-anchor correlation isolates environmental renewal, whereas
+$J_{\mathrm{Lag}}$ contains both walker motion and topological renewal.  A
+walker cannot leave its connected component on a frozen topology, so the
+comparison directly identifies the extra decorrelation caused by renewal.
+Because statistically independent accessible clusters can retain a nonzero
+overlap, especially near $p_{\mathrm c}$ in a finite periodic box, we subtract
+the respective large-lag baselines and use
+
+\begin{equation}
+Q_a(\Delta t)
+=
+\frac{J_a(\Delta t)-J_a(\infty)}
+{1-J_a(\infty)},
+\qquad a\in\{\mathrm{topo},\mathrm{Lag}\}.
+\label{eq:cluster_persistence}
+\end{equation}
+
+We define the effective cluster-renewal time from the integrated Lagrangian
+persistence,
+
+\begin{equation}
+\tau_{\mathrm{ren}}
+=
+\sum_{\Delta t\geq0} Q_{\mathrm{Lag}}(\Delta t)\,\Delta t_{\mathrm{step}},
+\label{eq:empirical_renewal_time}
+\end{equation}
+
+or, when $Q_{\mathrm{Lag}}$ is close to a single exponential, from its $1/e$
+decay time.  This makes $\tau_{\mathrm{ren}}$ an independently measured
+property of the topology seen by the moving walker rather than an assumed
+multiple of $\tau_{\mathrm{bond}}$.  Comparing it with the fixed-anchor time
+from $Q_{\mathrm{topo}}$ separates environmental renewal from the sampling
+effect of the tracer motion.
+
+Structural reorganization alone need not produce an actual escape.  For a
+renewal event at time $t$, define the first-exit time from the pre-renewal
+accessible region by
+
+\begin{equation}
+T_{\mathrm{esc}}(t)
+=
+\inf\left\{
+\Delta t>0:\;\mathbf X_{t+\Delta t}\notin C_t^{-}
+\right\}.
+\label{eq:escape_time}
+\end{equation}
+
+For a specified finite observation window $T_{\mathrm{obs}}$, the associated
+escape indicator is $I_{\mathrm{esc}}(t)=\mathbf 1_{\{T_{\mathrm{esc}}(t)
+\leq T_{\mathrm{obs}}\}}$.  The window must be reported whenever this
+quantity is measured.  This permits the event-level escape efficiency
+
+\begin{equation}
+\eta_{\mathrm{esc}}(d_J,g_+,s)
+=
+P\!\left(I_{\mathrm{esc}}=1\mid d_J,g_+,s_t^{-}=s\right),
+\label{eq:escape_efficiency}
+\end{equation}
+
+as well as the transport-oriented sensitivities
+
+\begin{equation}
+\begin{aligned}
+\mathcal S_{\mathrm{esc}}(s)
+&=P_{\mathrm{chg}}(s)P_{\mathrm{esc}\mid\mathrm{chg}}(s),\\
+\mathcal S_{\mathrm{esc}}^{+}(s)
+&=\left\langle g_+I_{\mathrm{esc}}\mid s_t^{-}=s\right\rangle.
+\end{aligned}
+\label{eq:escape_sensitivity}
+\end{equation}
+
+These are proposed discriminating observables: they test whether structural
+events, and in particular newly gained accessible space, are actually
+converted into particle escape.
+
+% IMPORTANT FOR THE p=pc ANALYSIS:
+% A wrapping cluster can dominate a global Jaccard overlap.  Report finite and
+% wrapping clusters separately, or define a local/truncated accessible set
+% around the walker and verify that the conclusion is insensitive to the
+% truncation radius.
+
+% OPTIONAL EVENT-LEVEL ANALYSIS:
+% If the simulation stores every individual bond attempt, repeat
+% Eqs. (cluster_size_change)--(cluster_sensitivity) after each actual bond flip.
+% This directly answers: "how much does one bond flip reorganize the cluster?"
+% The stage-level observables above are the quantities most directly coupled
+% to the walker step.
+
+These observables separate three levels of dynamics: microscopic update
+attempts, actual bond-state changes, and transport-relevant reorganization of
+the accessible cluster.
+
+
+\subsection{Transport diagnostics}
+
+The cluster observables resolve the local mechanism, whereas transport is its
+trajectory-level outcome.  We therefore use the radial MSD and its logarithmic
+slope to distinguish confined exploration, anomalous crossover, and restored
+long-time diffusion.
+
+For $N$ noninteracting walkers, the radial mean-squared displacement is
+
+\begin{equation}
+\left\langle
+\Delta r^2(t)
+\right\rangle
+=
+\left\langle
+\frac{1}{N}
+\sum_{a=1}^{N}
+\left|
+\mathbf R_a(t)-\mathbf R_a(0)
+\right|^2
+\right\rangle_{\mathrm{lat,run}},
+\label{eq:mean_squared_displacement}
+\end{equation}
+
+where $\mathbf R_a(t)$ is the unwrapped position of walker $a$, and
+$\langle\cdots\rangle_{\mathrm{lat,run}}$ denotes averaging over
+independent lattice realizations and dynamical runs.
+
+In two dimensions,
+
+\begin{equation}
+\left\langle
+\Delta r^2(t)
+\right\rangle
+=
+\left\langle
+\Delta x^2(t)
+\right\rangle
++
+\left\langle
+\Delta y^2(t)
+\right\rangle.
+\label{eq:radial_displacement}
+\end{equation}
+
+The time-dependent effective diffusion exponent is
+
+\begin{equation}
+\alpha_{\mathrm{eff}}(t)
+=
+\frac{
+d\ln\langle\Delta r^2(t)\rangle
+}{
+d\ln t
+}.
+\label{eq:effective_exponent}
+\end{equation}
+
+The long-time diffusion coefficient is defined by
+
+\begin{equation}
+D_{\infty}
+=
+\lim_{t\rightarrow\infty}
+\frac{
+\langle\Delta r^2(t)\rangle
+}{
+4t
+}.
+\label{eq:long_time_diffusion}
+\end{equation}
+
+% Keep the following block only if $G_s$ is shown in the Results or Supplement.
+Writing
+$\Delta\mathbf R_a(t_0,t)=\mathbf R_a(t_0+t)-\mathbf R_a(t_0)$, the self part
+of the van Hove correlation function is
+
+\begin{equation}
+\begin{aligned}
+G_{\mathrm s}(\mathbf r,t)
+&=
+\frac{1}{N|\mathcal T_0|}
+\sum_{a=1}^{N}
+\sum_{t_0\in\mathcal T_0}
+\left\langle
+\delta\!\left[
+\mathbf r-\Delta\mathbf R_a(t_0,t)
+\right]
+\right\rangle_{\mathrm{lat,run}}.
+\end{aligned}
+\label{eq:van_hove_function}
+\end{equation}
+
+where $\mathcal T_0$ is the set of sampled time origins. It is
+normalized according to
+
+\begin{equation}
+\int
+G_{\mathrm s}(\mathbf r,t)
+\,d^2\mathbf r
+=
+1.
+\label{eq:van_hove_normalization}
+\end{equation}
+
+The mean-squared displacement is recovered from the displacement
+distribution through
+
+\begin{equation}
+\left\langle
+\Delta r^2(t)
+\right\rangle
+=
+\int
+r^2 G_{\mathrm s}(\mathbf r,t)
+\,d^2\mathbf r.
+\label{eq:displacement_from_van_hove}
+\end{equation}
+
+
+% ======================================================================
+% WORKING THEORY DRAFT (2026-09-01):
+% Exact operator identities are separated from explicit physical closures.
+% Equations labelled as a 'working closure' must be validated numerically
+% before they are promoted to final manuscript claims.
+% ======================================================================
+
+% ======================================================================
+% DETAILED WORKING THEORY DRAFT:
+% Exact identities, protocol-dependent statements, and testable closures are
+% explicitly separated.  Technical derivations may be shortened or moved
+% entirely to the Supplemental Material after numerical validation.
+% ======================================================================
+\section{Theory: from the joint dynamics to transport}
+\label{sec:theory}
+
+The purpose of the theory is to identify, as directly as possible, how the
+microscopic bond-renewal rule enters the measured mean-squared displacement.
+The full walker--bond process is Markovian, but its state space is too large
+to solve by direct diagonalization for the simulated system sizes.  We
+therefore proceed in two stages.  First, we derive exact identities that
+connect the joint master equation to the MSD and to step correlations.
+Second, we introduce a reduced, explicitly testable description of how
+network renewal modifies the return correlations of the corresponding frozen
+walk.  The exact identities and the physical closure are kept separate
+throughout.
+
+\subsection{Joint walker--bond dynamics}
+\label{sec:joint_dynamics_theory}
+
+For the algebra below, we use a single time index for the pre- and
+post-renewal configurations.  Specifically, $\mathbf b_t$ denotes the bond
+configuration immediately before the renewal stage of step $t$; renewal
+produces $\mathbf b_{t+1}$, and the walker then moves from $X_t$ to
+$X_{t+1}$ on $\mathbf b_{t+1}$.  This is equivalent to the notation
+$\mathbf b_t^-=\mathbf b_t$ and $\mathbf b_t^+=\mathbf b_{t+1}$ used in
+Sec.~\ref{sec:model}.
+
+The Poisson update rule admits an exact one-step bond kernel.  The total
+number of attempted updates is Poisson distributed with mean
+$N_b/\tau_{\mathrm{bond}}$.  By Poisson splitting, the number of selections
+of any specified bond during the same stage is an independent Poisson random
+variable with mean $\tau_{\mathrm{bond}}^{-1}$.  Hence the probability that
+the bond is not selected is
+\begin{equation}
+q_{\mathrm b}
+=
+\exp\left(-\tau_{\mathrm{bond}}^{-1}\right).
+\label{eq:bond_no_refresh_probability}
+\end{equation}
+If it is selected at least once, its final heat-bath state is independent of
+its initial state and has Bernoulli law
+\begin{equation}
+\mu_p(b)=p^b(1-p)^{1-b},
+\qquad b\in\{0,1\}.
+\label{eq:single_bond_stationary_measure}
+\end{equation}
+The exact single-bond kernel is therefore
+\begin{equation}
+r_\tau(b\mid b')
+=
+q_{\mathrm b}\delta_{b,b'}
++
+(1-q_{\mathrm b})\mu_p(b),
+\label{eq:single_bond_exact_kernel}
+\end{equation}
+and the full configuration kernel factorizes as
+\begin{equation}
+\boxed{
+R_\tau(\mathbf b\mid\mathbf b')
+=
+\prod_{e\in E}
+\left[
+q_{\mathrm b}\delta_{b_e,b'_e}
++
+(1-q_{\mathrm b})\mu_p(b_e)
+\right].
+}
+\label{eq:full_exact_renewal_kernel}
+\end{equation}
+The product Bernoulli measure
+$\mu(\mathbf b)=\prod_e\mu_p(b_e)$ is invariant under
+Eq.~\eqref{eq:full_exact_renewal_kernel}.
+
+Let
+\begin{equation}
+W_{ji}[\mathbf b]
+=
+P(X_{t+1}=j\mid X_t=i,\mathbf b_{t+1}=\mathbf b)
+\label{eq:compact_walker_kernel}
+\end{equation}
+be the degree-normalized walker kernel defined in
+Eq.~\eqref{eq:walker_transition}.  The one-step transition matrix in the
+joint state space is
+\begin{equation}
+\mathsf T_{(j,\mathbf b),(i,\mathbf b')}
+=
+W_{ji}[\mathbf b]\,
+R_\tau(\mathbf b\mid\mathbf b').
+\label{eq:joint_transition_matrix_theory}
+\end{equation}
+Thus the exact joint master equation is
+\begin{equation}
+\boxed{
+\Pi_{t+1}(j,\mathbf b)
+=
+\sum_i\sum_{\mathbf b'}
+W_{ji}[\mathbf b]\,
+R_\tau(\mathbf b\mid\mathbf b')
+\Pi_t(i,\mathbf b').
+}
+\label{eq:joint_master_equation_theory}
+\end{equation}
+In vector form,
+\begin{equation}
+\bm\Pi_{t+1}
+=
+\mathsf T\bm\Pi_t,
+\qquad
+\bm\Pi_t
+=
+\mathsf T^t\bm\Pi_0.
+\label{eq:joint_formal_solution}
+\end{equation}
+For every initial configuration with
+$V_+(\mathbf b)\neq\varnothing$, the walker is placed uniformly on the
+allowed sites.  The resulting joint law can be written as
+\begin{equation}
+\Pi_0(i,\mathbf b)
+=
+\mu_+(\mathbf b)
+\frac{
+\mathbf 1_{\{i\in V_+(\mathbf b)\}}
+}{
+|V_+(\mathbf b)|
+},
+\label{eq:initial_joint_distribution}
+\end{equation}
+where $\mu_+$ is the actual initial bond ensemble, including any rejection
+or resampling rule used when $V_+(\mathbf b)=\varnothing$.  For the simulated
+large systems and $p>0$ this exceptional configuration is negligible, but
+the notation keeps the initialization mathematically well defined.  The
+walker position and its local environment are therefore initially
+correlated.
+
+\subsection{What an instantaneous bond average can and cannot describe}
+\label{sec:annealed_reference}
+
+Before deriving the full MSD, it is useful to identify the result obtained by
+discarding all temporal correlations of the environment.  Averaging the
+walker kernel over an independent Bernoulli bond configuration gives
+\begin{equation}
+\overline W_{ji}
+=
+\sum_{\mathbf b}
+\mu(\mathbf b)W_{ji}[\mathbf b].
+\label{eq:annealed_walker_kernel_definition}
+\end{equation}
+For the square lattice, the probability that all four bonds at the departure
+site are closed is $(1-p)^4$.  By symmetry, the remaining probability is
+shared equally by the four directions.  Therefore
+\begin{equation}
+\boxed{
+\overline W_{ji}
+=
+\begin{cases}
+(1-p)^4, & j=i,\\[3pt]
+\dfrac{1-(1-p)^4}{4}, & j\sim i,\\[7pt]
+0, & \text{otherwise}.
+\end{cases}
+}
+\label{eq:annealed_walker_kernel}
+\end{equation}
+This averaged one-step kernel contains no $\tau_{\mathrm{bond}}$.  Hence a
+simple equal-time average over the network cannot explain any of the observed
+renewal-time dependence.
+
+In the fast-renewal limit,
+$q_{\mathrm b}\rightarrow0$, successive bond configurations are independent.
+Equation~\eqref{eq:annealed_walker_kernel} then becomes the exact marginal
+walker dynamics.  The step directions are independent and isotropic, with
+one-step variance
+\begin{equation}
+C_0^{\mathrm{ann}}
+=
+1-(1-p)^4.
+\label{eq:annealed_one_step_variance}
+\end{equation}
+Consequently,
+\begin{equation}
+\boxed{
+\left\langle\Delta r^2(n)\right\rangle_{\mathrm{ann}}
+=
+\left[1-(1-p)^4\right]n,
+\qquad
+D_{\mathrm{ann}}(p)
+=
+\frac{1-(1-p)^4}{4}.
+}
+\label{eq:exact_fast_renewal_limit}
+\end{equation}
+At finite $\tau_{\mathrm{bond}}$, deviations from
+Eq.~\eqref{eq:exact_fast_renewal_limit} must therefore arise from temporal
+correlations between the walker and the evolving local environment.
+
+\subsection{Exact route from the master equation to the MSD}
+\label{sec:master_to_msd}
+
+Under PBC, $X_t$ is stored modulo $M$, whereas displacements are measured
+using the unwrapped coordinate $\mathbf Y_t\in\mathbb Z^2$.  A transition
+$i\rightarrow j$ carries the unwrapped increment
+\begin{equation}
+\mathbf d_{ji}
+\in
+\left\{
+\mathbf 0,
+\pm\mathbf e_x,
+\pm\mathbf e_y
+\right\},
+\qquad
+\mathbf Y_{t+1}-\mathbf Y_t
+=
+\mathbf d_{X_{t+1}X_t}.
+\label{eq:unwrapped_increment_theory}
+\end{equation}
+A periodic-boundary crossing still contributes a unit step.
+
+To generate the displacement moments, attach a phase factor to every
+transition and define the tilted operator
+\begin{equation}
+\boxed{
+\mathsf T(\mathbf k)_{(j,\mathbf b),(i,\mathbf b')}
+=
+e^{i\mathbf k\cdot\mathbf d_{ji}}
+W_{ji}[\mathbf b]\,
+R_\tau(\mathbf b\mid\mathbf b').
+}
+\label{eq:tilted_joint_operator}
+\end{equation}
+The characteristic function of the total displacement is
+\begin{equation}
+\Phi_n(\mathbf k)
+=
+\left\langle
+e^{i\mathbf k\cdot(\mathbf Y_n-\mathbf Y_0)}
+\right\rangle
+=
+\mathbf 1^{\mathsf T}
+\mathsf T(\mathbf k)^n
+\bm\Pi_0.
+\label{eq:joint_displacement_characteristic}
+\end{equation}
+It follows that
+\begin{equation}
+\boxed{
+\left\langle\Delta r^2(n)\right\rangle
+=
+-
+\left.
+\nabla_{\mathbf k}^2
+\left[
+\mathbf 1^{\mathsf T}
+\mathsf T(\mathbf k)^n
+\bm\Pi_0
+\right]
+\right|_{\mathbf k=\mathbf0}.
+}
+\label{eq:exact_msd_tilted_operator_revised}
+\end{equation}
+Equation~\eqref{eq:exact_msd_tilted_operator_revised} is the exact formal
+solution of the MSD problem implied by the microscopic master equation.  It
+is not yet computationally useful for large $M$, because the joint state
+space contains all bond configurations, but it identifies the precise object
+that has to be reduced.
+
+The same result can be written in a more physically transparent form.
+Define the step increment
+\begin{equation}
+\mathbf v_t
+=
+\mathbf Y_{t+1}-\mathbf Y_t.
+\label{eq:step_increment_revised}
+\end{equation}
+For an arbitrary, possibly nonstationary initial ensemble,
+\begin{equation}
+\boxed{
+\left\langle\Delta r^2(n)\right\rangle
+=
+\sum_{s=0}^{n-1}
+\left\langle|\mathbf v_s|^2\right\rangle
++
+2\sum_{0\le s<t\le n-1}
+\left\langle
+\mathbf v_s\cdot\mathbf v_t
+\right\rangle.
+}
+\label{eq:exact_nonstationary_increment_identity}
+\end{equation}
+This equation is the appropriate exact relation for the MSD curves generated
+with the common time origin $t_0=0$.
+
+For a stationary trajectory, the correlation depends only on the lag,
+\begin{equation}
+C_\ell
+=
+\left\langle
+\mathbf v_0\cdot\mathbf v_\ell
+\right\rangle_{\mathrm{st}},
+\label{eq:stationary_step_correlation_revised}
+\end{equation}
+and Eq.~\eqref{eq:exact_nonstationary_increment_identity} becomes
+\begin{equation}
+\boxed{
+M_{\mathrm{st}}(n)
+=
+nC_0
++
+2\sum_{\ell=1}^{n-1}
+(n-\ell)C_\ell.
+}
+\label{eq:discrete_green_kubo_revised}
+\end{equation}
+If the correlation sum converges,
+\begin{equation}
+\boxed{
+4D_\infty
+=
+C_0
++
+2\sum_{\ell=1}^{\infty}C_\ell.
+}
+\label{eq:green_kubo_D_revised}
+\end{equation}
+The use of stationary time origins is therefore essential when the MSD is to
+be reconstructed from a single lag-dependent correlation function.  The
+$t_0=0$ and stationary MSDs have the same asymptotic diffusion coefficient
+under ergodicity, but their short- and intermediate-time transients need not
+coincide.
+
+The position marginal by itself is not Markovian at finite
+$\tau_{\mathrm{bond}}$.  Appendix~\ref{app:exact_operator_details} derives
+the corresponding exact discrete memory equation and the moment recursions
+obtained by differentiating Eq.~\eqref{eq:tilted_joint_operator}.  We do not
+attempt to approximate that high-dimensional memory kernel directly in the
+main text; instead, we use Eq.~\eqref{eq:green_kubo_D_revised} to identify
+the transport-relevant part of the memory.
+
+\subsection{Frozen finite clusters: spectrum and return-memory cancellation}
+\label{sec:frozen_spectral_theory}
+
+We next identify the correlations that suppress diffusion in the frozen
+reference.  Consider a finite, connected, non-wrapping cluster $C$.  For this
+subsection only, we use the row-stochastic convention
+\begin{equation}
+(P_C)_{ij}
+=
+\frac{(A_C)_{ij}}{k_i},
+\qquad
+P_C=D_C^{-1}A_C.
+\label{eq:cluster_row_stochastic_matrix}
+\end{equation}
+The stationary distribution is
+\begin{equation}
+\pi_i^{(C)}
+=
+\frac{k_i}{\sum_{j\in C}k_j},
+\label{eq:cluster_pi_revised}
+\end{equation}
+and detailed balance makes $P_C$ self-adjoint in the weighted inner product
+$\langle f,g\rangle_{\pi_C}=\sum_i\pi_i^{(C)}f(i)g(i)$.
+
+Let
+\begin{equation}
+P_C\phi_n=\nu_n\phi_n,
+\qquad
+\langle\phi_n,\phi_m\rangle_{\pi_C}=\delta_{nm},
+\label{eq:cluster_modes_revised}
+\end{equation}
+with $\nu_0=1$ and $\phi_0=1$.  The equivalent normalized-Laplacian
+eigenvalues are
+\begin{equation}
+\lambda_n=1-\nu_n,
+\qquad
+\mathcal L_C
+=
+I-D_C^{-1/2}A_CD_C^{-1/2}.
+\label{eq:normalized_laplacian_revised}
+\end{equation}
+Using consistently unwrapped coordinates, define
+\begin{equation}
+f_\mu(i)
+=
+r_{i,\mu}
+-
+\sum_j\pi_j^{(C)}r_{j,\mu},
+\qquad
+\mu=x,y,
+\label{eq:centered_coordinate_revised}
+\end{equation}
+and
+\begin{equation}
+A_n(C)
+=
+\sum_{\mu=x,y}
+\left|
+\langle f_\mu,\phi_n\rangle_{\pi_C}
+\right|^2.
+\label{eq:mode_weight_revised}
+\end{equation}
+For stationary time origins on the fixed cluster, the MSD is exactly
+\begin{equation}
+\boxed{
+m_C^{\pi}(t)
+=
+2\sum_{n\ge1}
+A_n(C)
+\left[
+1-\nu_n^t
+\right].
+}
+\label{eq:exact_stationary_cluster_msd}
+\end{equation}
+For slow positive modes, $\nu_n=1-\lambda_n$ and
+$\nu_n^t\simeq e^{-\lambda_nt}$.  The exact expression, however, is a finite
+sum of discrete modes.  A KWW-like curve is therefore an effective
+description of a broad collection of modes; it is not an exact single-mode
+law.  A single irregular cluster can already possess a broad internal
+spectrum, and averaging over many cluster sizes broadens the spectrum
+further.
+
+The independent-endpoint plateau depends on the initial protocol.  Because
+the non-lazy walk on a bipartite cluster can retain an even--odd component,
+the following plateau values should be understood as Ces\`aro or
+adjacent-time averaged limits.  For stationary time origins,
+\begin{equation}
+\xi_{\pi\rightarrow\pi,C}^2
+=
+2R_{\pi,C}^2.
+\label{eq:stationary_plateau_revised}
+\end{equation}
+For the simulation protocol in which the initial site is uniform within the
+cluster, while the long-time endpoint is degree weighted, the corresponding
+plateau is instead
+\begin{equation}
+\boxed{
+\xi_{u\rightarrow\pi,C}^2
+=
+R_{g,C}^2
++
+R_{\pi,C}^2
++
+|\mathbf r_{\mathrm{cm},C}-\mathbf r_{\pi,C}|^2.
+}
+\label{eq:uniform_to_stationary_plateau_revised}
+\end{equation}
+The weighting used to compare a fitted frozen-lattice time with
+$1/\lambda_1(C)$ must match the same initialization and time-origin protocol.
+Thus $2R_{g,C}^2$, $2R_{\pi,C}^2$, and
+$\xi_{u\rightarrow\pi,C}^2$ are not interchangeable.
+
+The step correlations follow directly by taking the second finite difference
+of Eq.~\eqref{eq:exact_stationary_cluster_msd}.  For $\ell\ge1$,
+\begin{equation}
+\boxed{
+C_C(\ell)
+=
+-
+\sum_{n\ge1}
+A_n(C)
+(1-\nu_n)^2
+\nu_n^{\ell-1},
+}
+\label{eq:exact_cluster_correlation_revised}
+\end{equation}
+and
+\begin{equation}
+C_C(0)
+=
+2\sum_{n\ge1}
+A_n(C)(1-\nu_n).
+\label{eq:cluster_C0_revised}
+\end{equation}
+For a connected cluster with at least two sites the walker moves one lattice
+unit at every step, so $C_C(0)=1$.
+
+A finite frozen cluster cannot sustain a nonzero asymptotic diffusion
+coefficient.  Accordingly, the positive instantaneous step variance must be
+cancelled by later return correlations.  Because a non-wrapping square-lattice
+cluster is bipartite and may couple to the eigenvalue $\nu=-1$, the precise
+statement uses Abel regularization:
+\begin{equation}
+\boxed{
+\lim_{z\uparrow1}
+\left[
+C_C(0)
++
+2\sum_{\ell=1}^{\infty}
+z^\ell C_C(\ell)
+\right]
+=
+0.
+}
+\label{eq:static_Abel_cancellation_revised}
+\end{equation}
+The instantaneous MSD increment is
+\begin{equation}
+\boxed{
+m_C^{\pi}(n+1)-m_C^{\pi}(n)
+=
+C_C(0)
++
+2\sum_{\ell=1}^{n}C_C(\ell).
+}
+\label{eq:static_slope_correlation_revised}
+\end{equation}
+Thus the frozen plateau does not mean that the walker has stopped moving.
+Rather, later steps statistically undo the displacement accumulated by
+earlier steps.
+
+There are two different critical exponents that must not be conflated.  A
+walker conditioned to move on a critical incipient cluster has
+\begin{equation}
+m_{\mathrm{IIC}}(t)\sim t^{2/d_w}.
+\label{eq:IIC_walk_exponent}
+\end{equation}
+By contrast, when the initial site is sampled over the full critical
+finite-cluster ensemble, the cluster probability is site weighted,
+$\propto s n_s$.  Approximating
+$m_s(t)\sim\min[t^{2/d_w},s^{2/d_f}]$ and defining
+$s_t\sim t^{d_f/d_w}$ gives
+\begin{align}
+M_{\mathrm{all}}(t)
+\sim{}&
+\int_1^{s_t}
+ds\,
+s n_s\,s^{2/d_f}
+\nonumber\\
+&+
+t^{2/d_w}
+\int_{s_t}^{s_\xi}
+ds\,
+s n_s.
+\label{eq:critical_cluster_split_integral}
+\end{align}
+At $p=p_c$, $n_s\sim s^{-\tau_F}$ and
+$\tau_F=1+2/d_f$ in two dimensions, so both terms scale as
+\begin{equation}
+\boxed{
+M_{\mathrm{all}}(t)
+\sim
+t^{d_f/d_w}.
+}
+\label{eq:all_cluster_critical_exponent}
+\end{equation}
+Equation~\eqref{eq:IIC_walk_exponent} applies to a walker conditioned on the
+critical spanning object, whereas
+Eq.~\eqref{eq:all_cluster_critical_exponent} applies to site-weighted
+averaging over the full finite-cluster population before the finite-size
+cutoff is reached.
+
+The physical interpretation of the fitted filling time can be checked without
+using the dynamic-lattice data.  Let $\lambda_1(C)$ be the smallest nonzero
+normalized-Laplacian eigenvalue and
+$\nu_1(C)=1-\lambda_1(C)$ the corresponding slow positive eigenvalue.
+The conventional inverse-gap scale is
+\begin{equation}
+\tau_C^{\mathrm{gap}}
+=
+\frac{1}{\lambda_1(C)},
+\label{eq:inverse_gap_time}
+\end{equation}
+whereas, when $0<\nu_1(C)<1$, the exact discrete e-folding time of that
+mode is
+\begin{equation}
+\tau_C^{(e)}
+=
+-\frac{1}{\ln \nu_1(C)}.
+\label{eq:exact_discrete_efold_time}
+\end{equation}
+They coincide asymptotically when $\lambda_1\ll1$, but should not be called
+identical for small clusters.  If the leading nontrivial mode is zero or
+negative, it is a fast or oscillatory mode and does not possess a positive
+monotonic e-folding time.  A protocol-matched inverse-gap average is
+\begin{equation}
+\tau_{\mathrm{gap}}
+=
+\frac{
+\sum_C n_C\,\xi_{C,\mathrm{protocol}}^2\,
+\tau_C^{\mathrm{gap}}
+}{
+\sum_C n_C\,\xi_{C,\mathrm{protocol}}^2
+}.
+\label{eq:protocol_matched_spectral_time}
+\end{equation}
+The previously obtained comparison with the KWW time is retained as
+preliminary evidence, but both the plateau weighting and the use of
+$1/\lambda_1$ rather than the exact e-folding time must be stated explicitly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/spectral_txi_evidence.pdf}
+\caption{Preliminary spectral evidence for the cluster-filling interpretation
+of the frozen-lattice KWW time $t_\xi$.  For each finite non-wrapping cluster,
+the plotted spectral scale is the inverse gap
+$\tau_C^{\mathrm{gap}}=1/\lambda_1(C)$, where $\lambda_1(C)$ is the
+smallest nonzero eigenvalue of the normalized Laplacian.  This is asymptotic
+to, but not exactly equal to, the discrete e-folding time
+$-1/\ln[1-\lambda_1(C)]$.  Before final use,
+the cluster weight must be made consistent with the initialization and
+time-origin protocol of the frozen MSD: stationary time origins require
+$2R_{\pi,C}^2$, whereas uniform initial sites require
+$\xi_{u\rightarrow\pi,C}^2$ after parity averaging.  The current numerical
+comparison should therefore be regarded as a working result until this
+protocol check is completed.}
+\label{fig:spectral_txi_evidence}
+\end{figure*}
+
+\subsection{From frozen localization to renewal-enabled diffusion}
+\label{sec:renewal_correlation_mechanism}
+
+Equations~\eqref{eq:green_kubo_D_revised} and
+\eqref{eq:static_Abel_cancellation_revised} provide a direct way to separate
+what is exact from what remains to be explained.  For a matched, stationary,
+subcritical finite-cluster reference, define
+\begin{equation}
+\Delta C_\ell
+=
+C_\ell^{\mathrm{dyn}}
+-
+C_\ell^{\mathrm{fr}}.
+\label{eq:correlation_difference}
+\end{equation}
+Since the frozen Green--Kubo sum is zero,
+\begin{equation}
+\boxed{
+4D_\infty
+=
+\left(
+C_0^{\mathrm{dyn}}-C_0^{\mathrm{fr}}
+\right)
++
+2\sum_{\ell=1}^{\infty}
+\left(
+C_\ell^{\mathrm{dyn}}-C_\ell^{\mathrm{fr}}
+\right).
+}
+\label{eq:exact_diffusion_from_correlation_change}
+\end{equation}
+Equation~\eqref{eq:exact_diffusion_from_correlation_change} is an exact
+accounting identity once the two correlation functions are measured with the
+same stationary sampling protocol.  It says that renewal restores diffusion
+by changing the full correlation budget.  In particular, a positive
+$D_\infty$ can arise when the dynamic network prevents the negative return
+tail of the frozen walk from completing its cancellation.  The effect need
+not be represented as a second, independent linear process acting from
+$t=0$.
+
+The simplest testable structural closure is
+\begin{equation}
+C_\ell^{\mathrm{dyn}}
+\simeq
+Q_{\mathrm{tr}}(\ell)
+C_\ell^{\mathrm{fr}},
+\qquad
+\ell\ge1,
+\label{eq:minimal_transport_memory_closure}
+\end{equation}
+where $Q_{\mathrm{tr}}(\ell)$ must be obtained independently from a
+walker-centred structural observable.  This factorization is not assumed to
+be exact.  It should first be tested over the lag range in which the frozen
+correlation has a stable return-dominated sign; near zero crossings or
+strong parity oscillations, the integrated correlation
+\begin{equation}
+I(n)
+=
+C_0+2\sum_{\ell=1}^{n}C_\ell
+\label{eq:integrated_transport_memory}
+\end{equation}
+is a more stable comparison.
+
+Candidate proxies for $Q_{\mathrm{tr}}$ include the Lagrangian
+accessible-cluster persistence $Q_{\mathrm{Lag}}$, the persistence of the
+local transition kernel seen by the walker, and a low-frequency spectral-mode
+overlap.  These quantities are alternatives to be tested against
+$C_\ell^{\mathrm{dyn}}/C_\ell^{\mathrm{fr}}$; none is identified with the
+transport memory by definition.
+
+A separate event-counting timescale can be estimated from the probability
+$P_{\mathrm{chg}}=P(d_{J,t}>0)$ that one renewal stage changes the
+walker-accessible cluster.  If successive stages were independent, the
+waiting time would be geometrically distributed.  Its exact mean and its
+exponential-equivalent persistence time are, respectively,
+\begin{equation}
+\boxed{
+\left\langle T_{\mathrm{chg}}\right\rangle
+=
+\frac{1}{P_{\mathrm{chg}}},
+\qquad
+\tau_{\mathrm{chg}}^{(e)}
+=
+\frac{1}{
+-\ln(1-P_{\mathrm{chg}})
+}.
+}
+\label{eq:effective_renewal_time}
+\end{equation}
+They coincide to leading order when $P_{\mathrm{chg}}\ll1$.  The reported
+analysis must therefore state whether it uses the geometric mean waiting
+time or the e-fold persistence time.  Neither event-counting clock need equal
+the integrated persistence time $\tau_{\mathrm{ren}}$.  The exploration--renewal competition is characterized
+by
+\begin{equation}
+\boxed{
+\Lambda
+=
+\frac{t_{\mathrm{explore}}}{\tau_{\mathrm{ren}}}.
+}
+\label{eq:competition_parameter_revised}
+\end{equation}
+Thus $\Lambda\ll1$ means that the walker can explore the current structure
+before it renews, whereas $\Lambda\gg1$ means that renewal interrupts the
+frozen exploration.
+
+If Eq.~\eqref{eq:minimal_transport_memory_closure} is supported, the
+stationary MSD is predicted without adding an independent linear tail:
+\begin{equation}
+\boxed{
+M_{\mathrm{pred}}(n)
+=
+nC_0^{\mathrm{dyn}}
++
+2\sum_{\ell=1}^{n-1}
+(n-\ell)
+Q_{\mathrm{tr}}(\ell)
+C_\ell^{\mathrm{fr}},
+}
+\label{eq:predicted_msd_from_structure}
+\end{equation}
+and
+\begin{equation}
+\boxed{
+4D_{\mathrm{pred}}
+=
+C_0^{\mathrm{dyn}}
++
+2\sum_{\ell=1}^{\infty}
+Q_{\mathrm{tr}}(\ell)
+C_\ell^{\mathrm{fr}}.
+}
+\label{eq:predicted_D_from_structure}
+\end{equation}
+The strong test is whether a structurally measured
+$Q_{\mathrm{tr}}$ predicts both the complete stationary MSD and the
+independently measured $D_\infty$.
+
+The exact cancellation argument applies most cleanly below $p_c$, after
+conditioning the frozen reference on finite non-wrapping clusters.  At
+$p=p_c$, wrapping configurations and critical transport already contribute
+to the frozen correlation sum.  In that case,
+Eq.~\eqref{eq:discrete_green_kubo_revised} remains exact, but one must compare
+the dynamic and frozen correlations directly rather than impose a zero
+frozen diffusion coefficient.
+
+The event-resolved escape analysis provides a separate coarse-grained test.
+If successive escape cycles have zero mean, finite second moment, and
+negligible inter-cycle correlations, then
+\begin{equation}
+D_{\mathrm{esc}}
+\simeq
+\frac{
+\langle\ell_{\mathrm{esc}}^2\rangle
+}{
+4\langle\tau_{\mathrm{esc}}\rangle
+}.
+\label{eq:escape_diffusion_revised}
+\end{equation}
+If the escape displacements remain correlated, their correlation sum must be
+included and Eq.~\eqref{eq:escape_diffusion_revised} is only a diagnostic.
+
+For continuity with the existing figures, we retain the empirical form
+\begin{equation}
+\begin{aligned}
+\left\langle\Delta r^2(t)\right\rangle
+\simeq{}&
+\xi_{\mathrm{eff}}^2
+\left[
+1-\exp\left(
+-\left(t/t_\xi\right)^{\alpha_0}
+\right)
+\right]
+\\
+&+
+\kappa_\infty t,
+\qquad
+\kappa_\infty=4D_\infty.
+\end{aligned}
+\label{eq:empirical_msd_revised}
+\end{equation}
+Equation~\eqref{eq:empirical_msd_revised} is a phenomenological summary of
+the present curves, not a derivation from the master equation.  Its constant
+offset at long times is not itself forbidden: a diffusive process with
+finite-time correlations can have
+$M(t)=4D_\infty t+B+o(1)$.  What is not justified is interpreting the two
+terms in Eq.~\eqref{eq:empirical_msd_revised} as independent transport
+channels that are both active from the initial time.  The correlation
+formulation above provides the physically controlled replacement.
+
+The projection algebra, tilted-operator derivatives, arbitrary-initial-state
+spectrum, and parity regularization are given in
+Appendixes~\ref{app:exact_operator_details} and
+\ref{app:frozen_spectral_details}.  These details are retained in the present
+working draft and can be shortened substantially after the numerical
+identities have been verified.
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Static cluster geometry and localization}
+
+Before considering renewal, we establish the static geometric reference under
+periodic boundary conditions. Figure~\ref{fig:wrapping_probability} shows
+that the probability of a wrapping open cluster changes sharply around
+$p_{\mathrm c}=1/2$ and obeys the expected finite-size scaling.  This
+crossing is more than a numerical check of the percolation threshold: it
+separates the finite-cluster regime, where a frozen walker must localize, from
+the system-spanning connectivity that can sustain unbounded motion without
+renewal.  It therefore fixes the geometry against which the dynamic escape
+process should be interpreted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/perc_prob_vs_p.pdf}
+\caption{Static periodic-boundary-condition reference. The probability
+$P_{\mathrm{wrap}}$ of finding a wrapping open cluster is shown as a
+function of bond occupation probability for several system sizes. The upper
+inset resolves the crossing region near $p_{\mathrm c}=1/2$, and the lower
+inset shows the finite-size collapse against
+$(p-p_{\mathrm c})M^{1/\nu}$ with $\nu=4/3$.}
+\label{fig:wrapping_probability}
+\end{figure}
+
+\subsection{Equal-time finite-cluster statistics under renewal}
+
+The renewal process changes the temporal persistence of a cluster but not the
+stationary equal-time bond ensemble: the heat-bath rule in
+Eq.~\eqref{eq:heat_bath_rule} leaves every bond independently open with
+probability $p$.  Consequently, the instantaneous finite-cluster statistics
+provide the geometric baseline for the dynamical results, rather than a
+separate dynamical order parameter.  Figure~\ref{fig:dynamic_cluster_sizes}
+shows the number density $n_s=\langle N_s\rangle/M^2$ of finite clusters of
+size $s$ on the renewing lattice.  As $p$ approaches $p_{\mathrm c}$ from
+below, the range of observable cluster sizes broadens strongly before the
+finite-size cutoff.  This is the growth of the geometric pool from which a
+walker can be temporarily confined.
+
+The black line segments isolate the intermediate-size power-law portions of
+the distributions.  Their fitted exponents are effective finite-window
+descriptors: they are not estimates of a new renewal exponent, and the
+symbol $\mu$ must not be confused with the renewal time
+$\tau_{\mathrm{bond}}$.  The exact two-dimensional static-percolation value
+$\mu=187/91$ is included as the critical reference.  Small clusters and the
+large-$s$ cutoff are excluded from these local fits, so the figure is used
+here to establish the available finite-cluster geometry, not to claim a new
+critical-exponent measurement.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/ns_dynamic_fits.pdf}
+\caption{Finite-cluster size distribution on the dynamically renewing
+lattice.  The symbols show $n_s=\langle N_s\rangle/M^2$ for a square lattice
+of size $M=200$ at $\tau_{\mathrm{bond}}=10^4$, for the listed bond
+probabilities.  Each $N_s$ counts finite, non-wrapping clusters of size $s$
+in an instantaneous configuration.  Black line segments are least-squares
+fits of $n_s\propto s^{-\mu}$ over the displayed intermediate-size windows:
+$8\leq s\leq70$, $160$, $450$, and $900$ for $p=0.470$, $0.480$, $0.490$,
+and $0.500$, respectively.  The labelled $\mu$ values are finite-window
+distribution exponents; they are distinct from $\tau_{\mathrm{bond}}$.  The
+upper-right annotation gives the static two-dimensional percolation reference
+$\mu=187/91\simeq2.055$.}
+\label{fig:dynamic_cluster_sizes}
+\end{figure*}
+
+\subsection{Renewal-induced escape from finite clusters}
+
+Network renewal changes permanent confinement into a dynamical crossover.
+Figure~\ref{fig:dynamic_msd_fit} compares the radial mean-squared
+displacement (MSD) and the associated effective exponent for two
+representative bond probabilities.  At $p=0.380$, increasing
+$\tau_{\mathrm{bond}}$ makes the intermediate low-exponent window both
+deeper and longer lived: the walker has time to explore and nearly saturate
+within a finite cluster before an escape-relevant update occurs.  The
+subsequent recovery to $\alpha_{\mathrm{eff}}\simeq1$ identifies the
+renewal-enabled long-time transport tail.  At $p=0.500$, the effective
+exponent remains substantially larger over the same time range, consistent
+with the broader critical connectivity available for confined exploration.
+
+The confined-plus-escape expression does not claim to solve the microscopic
+joint dynamics.  Its role is to separate the localization scale $\xi^2$, the
+filling scale $t_\xi$, the intermediate exponent $\alpha_0$, and the
+asymptotic transport coefficient $D_\infty$.  Panel (e) shows that these
+scales change systematically with both $p$ and the renewal clock: increasing
+$p$ increases the accessible localization and filling scales, while faster
+renewal enhances the long-time transport coefficient.  The comparison thus
+distinguishes geometry-controlled confinement from escape enabled by network
+renewal.
+
+% IMPORTANT: the currently embedded MSD/alpha panel labels in the source
+% figures use a +2 D_infty t tail.  With the radial 2D definition
+% D_infty = <Delta r^2>/(4t), the consistent tail is +4 D_infty t,
+% equivalently +kappa_infty t with kappa_infty=4D_infty. Regenerate the
+% plotted annotations (and check the reported fit parameter convention).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/msd_M200_p0p380_fitting.pdf}\hfill
+\includegraphics[width=0.45\textwidth]{figures/msd_M200_p0p500_fitting.pdf}\\
+\includegraphics[width=0.45\textwidth]{figures/alpha_M200_p0p380_fitting.pdf}\hfill
+\includegraphics[width=0.45\textwidth]{figures/alpha_M200_p0p500_fitting.pdf}\\
+\includegraphics[width=0.92\textwidth]{figures/fit_params_Dinf_vs_p_M200_pmax0p500.pdf}
+\caption{Dynamic transport and effective fit parameters. (a,b) Radial MSD
+at $p=0.380$ and $p=0.500$, respectively; solid lines are simulation data
+and dashed lines are fits. (c,d) Corresponding effective exponents
+$\alpha_{\mathrm{eff}}(t)=d\ln\langle\Delta r^2(t)\rangle/d\ln t$.
+Different colours indicate different microscopic bond-renewal times
+$\tau_{\mathrm{bond}}$. The fits use the minimal effective form
+$\langle\Delta r^2(t)\rangle=\xi^2[1-\exp[-(t/t_\xi)^{\alpha_0}]]
++\kappa_\infty t$, which combines confined exploration with a long-time
+escape tail. (e) The resulting effective fit parameters as functions of
+$p$ for $M=200$.}
+\label{fig:dynamic_msd_fit}
+\end{figure*}
+
+The individual MSD curves identify the crossover at selected parameters;
+Figure~\ref{fig:transport_regime_map} summarizes its extent over the sampled
+$(p,\tau_{\mathrm{bond}})$ plane.  Each marker is coloured by the smallest
+effective exponent reached along its MSD trajectory,
+$\min_t\alpha_{\mathrm{eff}}(t)$.  Rapid renewal produces a direct crossover
+toward ordinary diffusion and hence values close to one.  In contrast,
+slow renewal below and near $p_{\mathrm c}$ allows a pronounced minimum in
+$\alpha_{\mathrm{eff}}$, signalling that the walker has time to resolve the
+finite-cluster landscape before an escape-producing renewal occurs.  The
+grey-to-red band around the reference value $2/d_w$ is the intermediate
+fractal-exploration regime.
+
+The red and purple dashed contours make this crossover operational by
+interpolating the sampled loci at $\min\alpha_{\mathrm{eff}}=0.40$ and $0.65$,
+respectively.  They are visual guides to transport regimes, not independently
+established phase boundaries.  In particular, the stationary equal-time bond
+ensemble remains the same on both sides of a contour; what changes is the
+competition between cluster exploration and renewal.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{figures/regime_coolwarm_c.pdf}
+\caption{Dynamic transport-regime map.  Each marker represents one simulated
+pair $(p,\tau_{\mathrm{bond}})$ and is coloured by the minimum instantaneous
+MSD exponent $\min_t\alpha_{\mathrm{eff}}(t)$.  The vertical dashed line is
+$p_{\mathrm c}=0.5$.  Red and purple dashed contours interpolate the
+operational thresholds $\min\alpha_{\mathrm{eff}}=0.40$ and $0.65$;
+corresponding dashes on the colour bar identify the same thresholds.  The
+dotted mark indicates the two-dimensional critical-walk reference
+$2/d_w\simeq0.695$.  The contours delineate the measured crossover between
+deep trapping, intermediate fractal exploration, and fast diffusion, and do
+not by themselves establish thermodynamic phase-transition lines.}
+\label{fig:transport_regime_map}
+\end{figure*}
+
+The same competition has a direct spatial signature in the localization
+scale.  Figure~\ref{fig:xi2_vs_tau} collects the fitted $\xi^2$ values over
+the renewal-time sweep and compares them with two independent frozen-network
+benchmarks.  Below $p_c$, $\xi^2$ grows with $\tau_{\mathrm{bond}}$ and
+approaches the frozen-lattice value $\xi_\infty^2$; the latter agrees with
+the cluster-geometric estimate $\xi_{\mathrm{geo}}^2$.  A short-lived
+topology therefore truncates a walk before it fills its eventual finite
+cluster, whereas a sufficiently persistent topology permits the full
+cluster-scale excursion.  By contrast, the $p=p_c$ points continue to grow
+over the accessible range and have no thermodynamic finite-cluster plateau.
+
+At the level of an effective exploration window $\tau_{\mathrm{win}}$, this
+crossover is summarized by
+\begin{equation}
+\xi_{\mathrm{eff}}^2(\tau_{\mathrm{win}})
+\simeq \xi_\infty^2
+\left\{1-\exp\left[-\left(\frac{\tau_{\mathrm{win}}}
+{t_{\xi,\infty}}\right)^{\alpha_0}\right]\right\}.
+\label{eq:effective_xi_window}
+\end{equation}
+Here $\tau_{\mathrm{win}}$ denotes the duration for which the local
+accessible topology remains relevant to the walker; it need not equal the
+microscopic $\tau_{\mathrm{bond}}$ because only escape-relevant renewals
+matter.  Equation~\eqref{eq:effective_xi_window} is thus a crossover
+interpretation of the trend, not a fit-free identity between the two clocks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/xi2_vs_tau_submission.pdf}
+\caption{Renewal-controlled localization scale for $M=200$.  Circles are
+$\xi^2$ values extracted from the dynamic-lattice MSD fits as functions of
+the microscopic bond-renewal time $\tau_{\mathrm{bond}}$ (the axis label
+uses $\tau$); only fits with $R^2\geq0.90$ are retained.  For each
+subcritical $p$, the coloured dashed line is the independently fitted
+frozen-lattice limit $\xi_\infty^2$, while the diamond is the independent
+cluster-geometric estimate
+$\xi_{\mathrm{geo}}^2=\sum_c 2s_cR_{g,c}^2/\sum_c s_c$.  Their agreement
+identifies the saturation scale with the size of the walker-weighted finite
+clusters.  The $p=p_c$ black points do not show a finite plateau; the upper
+black dashed guide and arrow are schematic indications of the divergent
+thermodynamic limit, not a fit.  The grey vertical line marks the largest
+renewal time sampled.}
+\label{fig:xi2_vs_tau}
+\end{figure*}
+
+Figure~\ref{fig:fit_parameters} tests the size dependence of these effective
+transport scales at fixed $\tau_{\mathrm{bond}}$. The near-collapse of the
+curves over the displayed sizes shows that the trends reported at $M=200$ are
+not dominated by the finite simulation box over this range.  In particular,
+the growth of $\xi^2$ and $t_\xi$ on approaching $p_c$, together with the
+increase of $\alpha_0$, identifies a geometrically widening confined-
+exploration window.  The strong variation of $D_\infty$ with the renewal
+clock shows, in contrast, that long-time transport cannot be inferred from
+the static cluster geometry alone.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/comparison_params_vs_p_Dinf_tau1000.pdf}
+\caption{Effective valley parameters as functions of bond occupation
+probability at $\tau_{\mathrm{bond}}=10^3$ for $M=200$, $500$, and $800$.
+The panels show the localization scale $\xi^2$, filling time $t_\xi$,
+subdiffusive exponent $\alpha_0$, and long-time transport coefficient
+extracted from the confined-plus-escape MSD form in
+Fig.~\ref{fig:dynamic_msd_fit}. The close agreement between system sizes in
+this range provides a reference for the subsequent cluster-resolved analysis.}
+\label{fig:fit_parameters}
+\end{figure*}
+
+
+\subsection{Walker-centred cluster sensitivity}
+\label{sec:results_cluster_sensitivity}
+
+The transport curves establish that the microscopic bond clock alone does not
+identify when the region available to the walker is actually renewed.  We now
+measure that missing intermediate step directly using the observables in
+Sec.~\ref{sec:cluster_observables}.
+
+The required measurement has two parts.  First, the distributions
+$P(G_+)$, $P(G_-)$, and $P(d_J)$ resolve the structure of individual
+walker-centred events.  Second, $P_{\mathrm{chg}}(s)$, $I_J(s)$, and
+$\mathcal S_J(s)$ identify whether their frequency, their impact, or both
+select particular cluster sizes.  The escape-efficiency curves
+$\eta_{\mathrm{esc}}(g_+)$ and $\eta_{\mathrm{esc}}(d_J)$ then determine
+which structural statistic actually predicts escape.  Any broad distribution,
+event exponent, or scaling collapse must be established from these
+measurements; it cannot be inherited from monotonic bond-addition
+percolation.
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=0.95\textwidth]{figures/cluster_sensitivity.pdf}
+\fbox{\parbox[c][4.2cm][c]{0.90\textwidth}{
+\centering
+Placeholder for walker-centred cluster-event figure.\\[0.5em]
+Suggested panels: (a) example $C_t^-\rightarrow C_t^+$ event;
+(b) $P(G_+)$, $P(G_-)$, and $P(d_J)$;
+(c) $P_{\mathrm{chg}}(s)$, $I_J(s)$, and $\mathcal S_J(s)$;
+(d) $\eta_{\mathrm{esc}}(g_+)$ or $\eta_{\mathrm{esc}}(d_J)$.
+}}
+\caption{Walker-centred event statistics, structural sensitivity, and escape
+efficiency of the accessible cluster.  The figure should separate the
+frequency of cluster-changing events from their magnitude and from their
+probability of producing actual escape.  Event distributions may broaden near
+$p_c$, but an exponent or scaling collapse should only be reported after a
+measured scaling window and finite-size stability have been established.}
+\label{fig:cluster_sensitivity}
+\end{figure*}
+
+
+\subsection{Effective cluster-renewal time and timescale competition}
+\label{sec:results_renewal_time}
+
+The pair $Q_{\mathrm{topo}}(\Delta t)$ and
+$Q_{\mathrm{Lag}}(\Delta t)$ distinguishes the renewal of topology at a fixed
+site from the persistence of the topology sampled by a moving walker.  The
+Lagrangian time $\tau_{\mathrm{ren}}$ can then be compared with the frozen
+exploration scale, using either $\tau_{\mathrm{spec}}$ or the fitted
+frozen-lattice filling time $t_\xi$.  This gives
+$\Lambda=t_{\mathrm{explore}}/\tau_{\mathrm{ren}}$ without identifying
+$\tau_{\mathrm{ren}}$ with $\tau_{\mathrm{bond}}$ by assumption.  A separate
+successful-escape waiting-time distribution supplies $\tau_{\mathrm{esc}}$
+and the independent transport diagnostic $D_{\mathrm{esc}}$.
+
+\begin{figure*}[t]
+\centering
+% \includegraphics[width=0.95\textwidth]{figures/effective_renewal_time.pdf}
+\fbox{\parbox[c][4.2cm][c]{0.90\textwidth}{
+\centering
+Placeholder for effective-renewal-time figure.\\[0.5em]
+Suggested panels: (a) $Q_{\mathrm{topo}}(\Delta t)$ and
+$Q_{\mathrm{Lag}}(\Delta t)$;
+(b) $\tau_{\mathrm{ren}}/\tau_{\mathrm{bond}}$;
+(c) $\xi_{\mathrm{eff}}^2/\xi_\infty^2$ versus
+$\tau_{\mathrm{ren}}/t_\xi$ or a valley observable versus $\Lambda$;
+(d) $\tau_{\mathrm{esc}}$ and $D_{\mathrm{esc}}$ versus $D_\infty$.
+}}
+\caption{From microscopic bond renewal to topological renewal and eventual
+escape.  Fixed-anchor and Lagrangian persistence distinguish environmental
+reorganization from the topology sampled along the walker trajectory.  The
+resulting $\tau_{\mathrm{ren}}$ is compared with the cluster-exploration time
+through $\Lambda=t_{\mathrm{explore}}/\tau_{\mathrm{ren}}$.  The final panel
+should test whether independently measured escape events reproduce the
+long-time MSD coefficient through $D_{\mathrm{esc}}\approx D_\infty$.}
+\label{fig:effective_renewal}
+\end{figure*}
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+The established evidence fixes the first half of the mechanism.  Frozen
+clusters determine the spatial and temporal scales required for confined
+exploration: the spectral gap independently tracks the filling time, and the
+localization scale under slow renewal approaches both the frozen-random-walk
+and the cluster-geometric benchmark.  The dynamic MSD then shows how this
+exploration is interrupted.  A developed low-$\alpha_{\mathrm{eff}}$ window
+requires a topology that persists long enough to be sampled, whereas rapid
+renewal truncates the crossover and restores a long-time diffusive tail.
+These results establish that $\tau_{\mathrm{bond}}$ is not itself an escape
+time.
+
+What remains unresolved is which local changes actually release the walker.
+The walker-centred observables isolate this missing layer.  The pair
+$P_{\mathrm{chg}}(s)$ and $I_J(s)$ separates the frequency of a structural
+event from its topological impact, while $g_+$ distinguishes changes that
+create new accessible space from those that merely reshuffle or remove it.
+The escape efficiency $\eta_{\mathrm{esc}}$ then asks the decisive question:
+which structural events are converted into a first exit from the original
+accessible cluster?  Thus $\mathcal S_J$ is a geometric sensitivity, whereas
+$\mathcal S_{\mathrm{esc}}$ is the corresponding transport-relevant
+sensitivity.
+
+The associated clocks also have distinct physical roles.
+$Q_{\mathrm{topo}}$ measures the renewal of the environment at a fixed
+anchor, while $Q_{\mathrm{Lag}}$ measures the persistence of the topology
+sampled along the walker trajectory and defines $\tau_{\mathrm{ren}}$.
+Successful escapes define a further time $\tau_{\mathrm{esc}}$.  The
+competition parameter
+$\Lambda=t_{\mathrm{explore}}/\tau_{\mathrm{ren}}$ organizes the
+confinement crossover: $\Lambda\ll1$ permits cluster filling,
+$\Lambda\sim1$ gives competing timescales, and $\Lambda\gg1$ interrupts
+exploration.  The independent test of the final transport step is whether
+$D_{\mathrm{esc}}$, reconstructed from escape displacements and waiting
+times, reproduces the MSD coefficient $D_\infty$.
+
+This separation also specifies the required safeguards.  An update attempt,
+an actual bond flip, a change of the accessible cluster, and a successful
+escape are four distinct events and must not be conflated.  At or near $p_c$,
+wrapping clusters require separate reporting or a verified walker-local
+overlap, because a system-spanning component can dominate a global Jaccard
+measure.  Likewise, broadened event distributions near criticality should
+first be reported as measurements; any power law, cutoff scaling, or collapse
+must be demonstrated rather than imported from monotonic percolation growth.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have organized transport on a renewing percolation network around the
+competition between cluster exploration and structural release.  Frozen
+clusters set the localization and filling scales, while renewal converts
+permanent confinement into a transient crossover followed by long-time
+diffusion.  The present MSD and spectral evidence establishes the
+confined-exploration side of this picture.
+
+The remaining test is event-resolved: a topological change must first alter
+the walker-accessible cluster, then generate a successful escape, and finally
+accumulate into macroscopic diffusion.  Measuring this chain will determine
+whether $\tau_{\mathrm{ren}}$ and $\tau_{\mathrm{esc}}$ provide the missing
+transport clocks and whether $D_{\mathrm{esc}}\approx D_\infty$.  The central
+conclusion is therefore sharper than a statement about bond-update frequency:
+diffusion is controlled by the lifetime and escape efficiency of the topology
+actually experienced by the moving particle.
+
+\clearpage
+
+
+\appendix
+
+\section{Exact operator details}
+\label{app:exact_operator_details}
+
+\subsection{Poisson splitting and net bond changes}
+
+Conditional on the total Poisson count $K$, the selected bond labels are
+independent uniform draws.  The Poisson-splitting theorem therefore yields
+independent counts
+\begin{equation}
+N_e
+\sim
+\operatorname{Poisson}
+\left(
+\tau_{\mathrm{bond}}^{-1}
+\right)
+\label{eq:app_poisson_split}
+\end{equation}
+for the individual bonds.  This proves
+Eq.~\eqref{eq:full_exact_renewal_kernel}.  For the centered variable
+$\delta b_e=b_e-p$,
+\begin{equation}
+\mathbb E[
+\delta b_e(t+1)\mid\delta b_e(t)
+]
+=
+q_{\mathrm b}\delta b_e(t),
+\label{eq:app_conditional_bond_decay}
+\end{equation}
+and hence
+\begin{equation}
+\left\langle
+\delta b_e(t)\delta b_e(0)
+\right\rangle
+=
+p(1-p)e^{-t/\tau_{\mathrm{bond}}}.
+\label{eq:app_exact_bond_correlation}
+\end{equation}
+
+It is useful to distinguish the number of flip events occurring during all
+individual update attempts from the net Hamming distance between
+$\mathbf b_t^-$ and $\mathbf b_t^+$.  In the stationary ensemble, the
+expected number of flip events is
+\begin{equation}
+\langle F_t^{\mathrm{attempt}}\rangle
+=
+\frac{
+2p(1-p)N_b
+}{
+\tau_{\mathrm{bond}}
+},
+\label{eq:app_attempt_flip_count}
+\end{equation}
+whereas the expected number of bonds whose final state differs from their
+pre-renewal state is
+\begin{equation}
+\boxed{
+\langle F_t^{\mathrm{net}}\rangle
+=
+2p(1-p)N_b
+\left[
+1-e^{-1/\tau_{\mathrm{bond}}}
+\right].
+}
+\label{eq:app_net_changed_bonds}
+\end{equation}
+The two expressions agree to leading order only when
+$\tau_{\mathrm{bond}}\gg1$.
+
+\subsection{Moment recursions from the tilted operator}
+
+Define
+\begin{align}
+(\mathsf J_\mu)_{(j,\mathbf b),(i,\mathbf b')}
+&=
+d_{ji,\mu}
+\mathsf T_{(j,\mathbf b),(i,\mathbf b')},
+\label{eq:app_J_operator}\\
+(\mathsf H)_{(j,\mathbf b),(i,\mathbf b')}
+&=
+|\mathbf d_{ji}|^2
+\mathsf T_{(j,\mathbf b),(i,\mathbf b')}.
+\label{eq:app_H_operator}
+\end{align}
+The state-resolved first and second moments are
+\begin{align}
+m_t^\mu(i,\mathbf b)
+&=
+\left\langle
+(Y_{t,\mu}-Y_{0,\mu})
+\mathbf 1_{\{X_t=i,\mathbf b_t=\mathbf b\}}
+\right\rangle,
+\label{eq:app_first_moment}\\
+s_t(i,\mathbf b)
+&=
+\left\langle
+|\mathbf Y_t-\mathbf Y_0|^2
+\mathbf 1_{\{X_t=i,\mathbf b_t=\mathbf b\}}
+\right\rangle.
+\label{eq:app_second_moment}
+\end{align}
+Expanding
+$\mathbf Y_{t+1}-\mathbf Y_0
+=
+(\mathbf Y_t-\mathbf Y_0)+\mathbf d$
+gives
+\begin{align}
+\bm m_{t+1}^{\mu}
+&=
+\mathsf T\bm m_t^\mu
++
+\mathsf J_\mu\bm\Pi_t,
+\label{eq:app_first_moment_recursion}\\
+\bm s_{t+1}
+&=
+\mathsf T\bm s_t
++
+2\sum_{\mu=x,y}
+\mathsf J_\mu\bm m_t^\mu
++
+\mathsf H\bm\Pi_t.
+\label{eq:app_second_moment_recursion}
+\end{align}
+With zero initial displacement,
+\begin{equation}
+\left\langle\Delta r^2(t)\right\rangle
+=
+\mathbf 1^{\mathsf T}\bm s_t.
+\label{eq:app_msd_moment_vector}
+\end{equation}
+These recursions provide a direct small-system check of
+Eq.~\eqref{eq:exact_msd_tilted_operator_revised}.
+
+\subsection{Exact projected memory equation}
+
+Let $\mathsf M$ marginalize over the bond configurations,
+\begin{equation}
+(\mathsf M\bm\Pi)_i
+=
+\sum_{\mathbf b}\Pi(i,\mathbf b),
+\label{eq:app_marginalization}
+\end{equation}
+and let $\mathsf E$ lift a position density into the equilibrium bond
+ensemble,
+\begin{equation}
+(\mathsf E\bm\rho)(i,\mathbf b)
+=
+\mu(\mathbf b)\rho_i.
+\label{eq:app_lifting}
+\end{equation}
+Since $\mathsf M\mathsf E=\mathsf I$, define
+\begin{equation}
+\mathsf P=\mathsf E\mathsf M,
+\qquad
+\mathsf Q=\mathsf I-\mathsf P.
+\label{eq:app_PQ}
+\end{equation}
+Writing
+$\bm\Pi_t=\mathsf P\bm\Pi_t+\mathsf Q\bm\Pi_t$ and iterating the
+$\mathsf Q$ component gives
+\begin{align}
+\mathsf Q\bm\Pi_t
+={}&
+(\mathsf Q\mathsf T\mathsf Q)^t
+\mathsf Q\bm\Pi_0
+\nonumber\\
+&+
+\sum_{s=0}^{t-1}
+(\mathsf Q\mathsf T\mathsf Q)^{t-1-s}
+\mathsf Q\mathsf T\mathsf E\bm\rho_s.
+\label{eq:app_Q_solution}
+\end{align}
+Substitution into
+$\bm\rho_{t+1}=\mathsf M\mathsf T\bm\Pi_t$ yields
+\begin{equation}
+\boxed{
+\bm\rho_{t+1}
+=
+\mathsf A\bm\rho_t
++
+\sum_{s=0}^{t-1}
+\mathsf K_{t-1-s}\bm\rho_s
++
+\bm I_{t+1},
+}
+\label{eq:app_projected_master}
+\end{equation}
+where
+\begin{align}
+\mathsf A
+&=
+\mathsf M\mathsf T\mathsf E,
+\label{eq:app_A}\\
+\mathsf K_n
+&=
+\mathsf M\mathsf T\mathsf Q
+(\mathsf Q\mathsf T\mathsf Q)^n
+\mathsf Q\mathsf T\mathsf E,
+\label{eq:app_K}\\
+\bm I_{t+1}
+&=
+\mathsf M\mathsf T\mathsf Q
+(\mathsf Q\mathsf T\mathsf Q)^t
+\mathsf Q\bm\Pi_0.
+\label{eq:app_initial_slip}
+\end{align}
+The initial-slip term does not generally vanish for
+Eq.~\eqref{eq:initial_joint_distribution}.  Moreover,
+\begin{equation}
+\mathsf A_{ji}
+=
+\sum_{\mathbf b}\mu(\mathbf b)W_{ji}[\mathbf b]
+=
+\overline W_{ji},
+\label{eq:app_A_annealed}
+\end{equation}
+so the instantaneous projected operator is independent of
+$\tau_{\mathrm{bond}}$.  All finite-renewal-time dependence of the projected
+position process is carried by $\mathsf K_n$ and $\bm I_t$.
+
+\section{Frozen-cluster spectral details}
+\label{app:frozen_spectral_details}
+
+\subsection{Stationary spectrum}
+
+The symmetric representative
+\begin{equation}
+S_C
+=
+D_C^{-1/2}A_CD_C^{-1/2}
+=
+D_C^{1/2}P_CD_C^{-1/2}
+\label{eq:app_symmetric_representative}
+\end{equation}
+has the same eigenvalues as $P_C$.  If
+$S_Cu_n=\nu_nu_n$ and $u_n^Tu_m=\delta_{nm}$, then
+\begin{equation}
+\phi_n(i)
+=
+\frac{u_n(i)}{\sqrt{\pi_i^{(C)}}}
+\label{eq:app_phi_conversion}
+\end{equation}
+is normalized in $L^2(\pi_C)$.  Expanding the centered coordinates as
+\begin{equation}
+f_\mu
+=
+\sum_{n\ge1}
+a_{\mu n}\phi_n,
+\qquad
+a_{\mu n}
+=
+\langle f_\mu,\phi_n\rangle_{\pi_C},
+\label{eq:app_coordinate_expansion}
+\end{equation}
+gives
+\begin{equation}
+\left\langle
+f_\mu(X_t)f_\mu(X_0)
+\right\rangle_{\pi_C}
+=
+\sum_{n\ge1}
+a_{\mu n}^2\nu_n^t.
+\label{eq:app_position_autocorrelation}
+\end{equation}
+Equation~\eqref{eq:exact_stationary_cluster_msd} follows by subtracting this
+correlator from the stationary variance.  Parseval's identity gives
+\begin{equation}
+\sum_{n\ge1}A_n(C)
+=
+R_{\pi,C}^2.
+\label{eq:app_parseval}
+\end{equation}
+
+\subsection{Arbitrary initial distribution}
+
+For an arbitrary initial distribution $\rho$ on the same cluster,
+\begin{equation}
+m_{\rho,C}(t)
+=
+\sum_{i,j}
+\rho_i(P_C^t)_{ij}
+|\mathbf r_j-\mathbf r_i|^2.
+\label{eq:app_arbitrary_initial_msd}
+\end{equation}
+The reversible spectral propagator gives
+\begin{equation}
+m_{\rho,C}(t)
+=
+\xi_{\rho\rightarrow\pi,C}^2
++
+\sum_{n\ge1}
+B_n^{(\rho,C)}\nu_n^t,
+\label{eq:app_arbitrary_initial_spectrum}
+\end{equation}
+where
+\begin{equation}
+B_n^{(\rho,C)}
+=
+\sum_{i,j}
+\rho_i\pi_j^{(C)}
+\phi_n(i)\phi_n(j)
+|\mathbf r_j-\mathbf r_i|^2.
+\label{eq:app_arbitrary_coefficients}
+\end{equation}
+Unlike $A_n(C)$, these coefficients need not be positive.  The parity-averaged
+long-time endpoint is
+\begin{equation}
+\boxed{
+\xi_{\rho\rightarrow\pi,C}^2
+=
+R_{\rho,C}^2
++
+R_{\pi,C}^2
++
+|\mathbf r_{\rho,C}-\mathbf r_{\pi,C}|^2.
+}
+\label{eq:app_arbitrary_plateau}
+\end{equation}
+Setting $\rho_i=1/s_C$ gives
+Eq.~\eqref{eq:uniform_to_stationary_plateau_revised}.
+
+\subsection{Parity and the localization sum rule}
+
+A connected non-wrapping square-lattice cluster is bipartite.  The transition
+matrix therefore has an eigenvalue $\nu=-1$, although a given observable need
+not have nonzero weight on that mode.  When it does, the raw MSD has an
+even--odd component.  The adjacent-time average
+\begin{equation}
+\overline m_C(t)
+=
+\frac12
+\left[
+m_C(t)+m_C(t+1)
+\right]
+\label{eq:app_adjacent_average}
+\end{equation}
+removes the pure $\nu=-1$ contribution.  Similarly, the Abel-regularized
+Green--Kubo sum is
+\begin{align}
+S_C(z)
+={}&
+C_C(0)
++
+2\sum_{\ell=1}^{\infty}
+z^\ell C_C(\ell)
+\nonumber\\
+={}&
+C_C(0)
+-
+2\sum_{n\ge1}
+A_n(C)(1-\nu_n)^2
+\frac{z}{1-z\nu_n}.
+\label{eq:app_Abel_sum}
+\end{align}
+Using
+\begin{equation}
+C_C(0)
+=
+2\sum_{n\ge1}
+A_n(C)(1-\nu_n)
+=
+1
+\label{eq:app_C0_sum_rule}
+\end{equation}
+gives
+$\lim_{z\uparrow1}S_C(z)=0$.
+
+\subsection{Critical scale mixing}
+
+At the critical point, use
+\begin{equation}
+n_s\sim s^{-\tau_F},
+\qquad
+R_s^2\sim s^{2/d_f},
+\qquad
+t_s\sim s^{d_w/d_f}.
+\label{eq:app_critical_scaling}
+\end{equation}
+The cluster size whose relaxation time matches $t$ is
+\begin{equation}
+s_t\sim t^{d_f/d_w}.
+\label{eq:app_st}
+\end{equation}
+For site-weighted sampling over all finite clusters,
+\begin{align}
+M(t)
+\sim{}&
+\int_1^{s_t}
+ds\,
+s n_s R_s^2
+\nonumber\\
+&+
+t^{2/d_w}
+\int_{s_t}^{s_\xi}
+ds\,
+s n_s.
+\label{eq:app_scale_mixing_integral}
+\end{align}
+In two dimensions,
+$\tau_F=1+2/d_f$, and each term scales as
+$t^{d_f/d_w}$.  This all-cluster exponent differs from the conditioned
+critical-cluster exponent $2/d_w$.
+
+
+\section{Renewal windows and the long-time escape tail}
+\label{app:renewal_tail}
+
+At a coarse-grained level, suppose successive exploration windows are
+independent and identically distributed, have duration density $\psi(s)$,
+produce zero-mean displacement increments, and have conditional displacement
+variance $m_{\mathrm{conf}}(s)$.  Under these explicit assumptions, cross
+terms between different windows vanish and the renewal-reward construction
+gives the long-time radial MSD slope
+
+\begin{equation}
+\kappa_\infty=
+\frac{\int_0^\infty\psi(s)m_{\mathrm{conf}}(s)\,ds}
+{\int_0^\infty s\,\psi(s)\,ds}.
+\label{eq:renewal_reward_slope}
+\end{equation}
+
+For exponentially distributed effective windows with mean $\tau_R$, this
+becomes
+
+\begin{equation}
+\kappa_\infty=
+\tau_R^{-2}\int_0^\infty
+e^{-s/\tau_R}m_{\mathrm{conf}}(s)\,ds.
+\label{eq:exponential_window_slope}
+\end{equation}
+
+In the slow-renewal regime, where a typical window is long enough to sample
+the localization plateau, this reduces parametrically to
+
+\begin{equation}
+\kappa_\infty\sim\frac{\xi_{\mathrm{eff}}^2}{\tau_R},
+\qquad
+\tau_R\sim\tau_{\mathrm{ren}}.
+\label{eq:slow_renewal_tail}
+\end{equation}
+
+The first relation is exact only for the specified coarse-grained renewal
+model, and the identification of $\tau_R$ with the measured
+$\tau_{\mathrm{ren}}$ is a physical closure to be tested. The stage-level event-counting clocks in
+Eq.~\eqref{eq:effective_renewal_time} provide a second independent
+comparison: agreement among these timescales
+would indicate nearly renewal-like events, whereas systematic separation
+would quantify the accumulation of weak or reversible cluster changes.
+
+
+\begin{acknowledgments}
+
+% Add funding and acknowledgments here.
+
+\end{acknowledgments}
+
+
+% Add the following entry to references.bib before compiling this draft:
+% @article{Fang2026,
+%   author  = {Fang, Sheng and Meng, Jun and Lin, Qing and others},
+%   title   = {Temporal self-similarity reveals percolation universality classes in complex networks},
+%   journal = {Nature Communications},
+%   year    = {2026},
+%   doi     = {10.1038/s41467-026-75436-4}
+% }
+\bibliography{references}
+
+\end{document}
