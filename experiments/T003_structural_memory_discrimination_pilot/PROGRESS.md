@@ -24,4 +24,4 @@ NEXT STEP: Independent scientific review; do not promote this pilot to an escape
 
 GIT BRANCH: agent/physics-research-codex/29017cb9eaee
 
-LATEST COMMIT: pending final T003 analysis commit
+LATEST COMMIT: d5de2c521950ebb35c4d7c9d62d867cb7282cb72 (T003 runner, reduction, processed result, and review packet)
