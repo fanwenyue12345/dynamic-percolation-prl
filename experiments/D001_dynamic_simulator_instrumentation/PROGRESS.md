@@ -18,15 +18,16 @@ COMPLETED MILESTONES:
 - M7 — final instrumentation validation report completed; no Green--Kubo interpretation performed.
 - M8 — local immutable legacy reference baseline added; its SHA256 is now verified by the automated regression before compilation, eliminating the external Desktop-path dependency.
 - M9 — full self-contained D001 regression rerun: all six tests passed, including reference SHA256, legacy-byte invariance with recording disabled and enabled, reader/writer, and exact-static controls.
+- M10 — independent correction audit passed; audited D001 commit fast-forwarded into main. D001 remains a technical instrumentation validation, not a transport result.
 
-CURRENT MILESTONE: Reviewed minor corrections completed; awaiting human scientific review.
+CURRENT MILESTONE: D001 integrated; T002 is the active scientific gate.
 
 CURRENT NUMERICAL RESULT: The six-test regression passed. The immutable reference SHA256 is `920f937cbb6aabfeae7262c3d2081ed7c505e49cd57829eaa6ad1d63861a526d`; pilot files remain unchanged at 2048 bytes = 64 steps × 16 walkers × 2 int8 components.
 
 BLOCKERS: None for D001 instrumentation. T002 still requires a separately scoped statistical analysis plan.
 
-NEXT STEP: Human scientific review, then decide whether to start T002 analysis using the validated recorder.
+NEXT STEP: Run the separately scoped T002 statistical validation using the recorder, with an immutable source ID embedded in every production trajectory.
 
-GIT BRANCH: `agent/physics-research-codex/1556af8c73e4`
+GIT BRANCH: `main`
 
-LATEST COMMIT: current branch HEAD after the reviewed-corrections commit.
+LATEST COMMIT: pending program-state/decision-log integration commit.
