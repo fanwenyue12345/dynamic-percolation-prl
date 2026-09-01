@@ -15,15 +15,16 @@ COMPLETED MILESTONES:
 - M4 — binary reader, shape/byte-count, velocity-domain, reconstruction, and run-ID/seed tests passed.
 - M5 — explicit `--static` path verified: metadata records zero bond-update attempts while the normal walker update is retained.
 - M6 — small M=200, p=0.38 pilot generated: two independent runs each for static, tau=100, tau=1000, and tau=10000; raw trajectories are ignored locally and checksummed in the committed manifest.
+- M7 — final instrumentation validation report completed; no Green--Kubo interpretation performed.
 
-CURRENT MILESTONE: M7 — complete reproducibility/limitation report.
+CURRENT MILESTONE: Scientific review of D001 instrumentation.
 
 CURRENT NUMERICAL RESULT: Eight pilot velocity files each contain 2048 bytes = 64 steps × 16 walkers × 2 int8 components. Static runs have zero renewal attempts; dynamic runs have recorded selected-bond attempt counts consistent with their tau values.
 
-BLOCKERS: None.
+BLOCKERS: None for D001 instrumentation. T002 still requires a separately scoped statistical analysis plan.
 
-NEXT STEP: Finalize the D001 validation report. No Green--Kubo interpretation is in scope.
+NEXT STEP: Human scientific review, then decide whether to start T002 analysis using the validated recorder.
 
 GIT BRANCH: `agent/physics-research-codex/e3de206c4ab4`
 
-LATEST COMMIT: Pending M6 pilot-manifest commit.
+LATEST COMMIT: `95c1093` (M6 pilot-manifest commit; M7 report commit follows).

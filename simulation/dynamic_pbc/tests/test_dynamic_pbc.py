@@ -127,6 +127,21 @@ class DynamicPBCTests(unittest.TestCase):
         self.assertEqual((one["run_id"], two["run_id"]), (1, 2))
         self.assertNotEqual(one["seed"], two["seed"])
 
+    def test_static_mode_matches_original_tau_zero_walker_rule(self):
+        original_output = self.work / "tau-zero-original"
+        static_output = self.work / "explicit-static"
+        base = ["--m", "10", "--p", "0.38", "--tau", "0", "--gamma", "1",
+                "--run", "1", "--max-time", "12", "--n-particles", "8"]
+        subprocess.run(
+            [str(self.original), *base, "--runs-dir", str(original_output)],
+            check=True, capture_output=True, text=True,
+        )
+        subprocess.run(
+            [str(self.binary), *base, "--runs-dir", str(static_output), "--static"],
+            check=True, capture_output=True, text=True,
+        )
+        self.assertEqual(self.files_under(original_output), self.files_under(static_output))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
