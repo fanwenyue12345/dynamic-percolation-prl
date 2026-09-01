@@ -40,7 +40,7 @@ because MSD ~ 4Dt.
 Run from the repository root:
 
 ~~~
-experiments/T002_dynamic_green_kubo_pilot/run_pilot.sh
+bash experiments/T002_dynamic_green_kubo_pilot/run_pilot.sh
 ~~~
 
 It refuses to overwrite raw trajectories. The numerical review packet is
@@ -52,3 +52,10 @@ This is a smallest adequate pilot, not a thermodynamic-limit transport result.
 tau=10 is fast relative to the tau=100 target but is not an instantaneous
 independent-lattice redraw. The finite correlation cutoff (256) and eight outer
 replicates limit the precision of the diffusion comparison.
+
+The exact static control also exposes an intrinsic discrete-time bipartite
+parity structure: its C(1) is negative while even-lag correlations remain
+positive at lag 256. A raw finite-cutoff Green--Kubo integral therefore does
+not equal the static long-lag MSD slope. This is reported as evidence requiring
+an explicit static Green--Kubo regularization decision, not as an escape or
+structural-memory effect.

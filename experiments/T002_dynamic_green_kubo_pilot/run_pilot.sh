@@ -30,11 +30,16 @@ for condition in static dynamic_tau100 fast_tau10; do
     trajectory="$TASK_DIR/data/raw/$condition/$run_tag"
     legacy="$TASK_DIR/data/legacy/$condition/$run_tag"
     if [ -e "$trajectory" ]; then
-      echo "Refusing to overwrite existing trajectory: $trajectory" >&2
+      if [ -f "$TASK_DIR/data/processed/per_run/${condition}_${run_tag}.csv" ] && [ -f "$TASK_DIR/data/processed/per_run/${condition}_${run_tag}_summary.csv" ]; then
+        continue
+      fi
+      echo "Refusing to overwrite incomplete trajectory: $trajectory" >&2
       exit 1
     fi
     mkdir -p "$(dirname "$trajectory")" "$legacy"
+    set +u
     command=("$SIM_BINARY" --m 100 --p 0.38 --tau "$tau" --gamma 1 --run "$run_id" --max-time "$MAX_TIME" --n-particles 64 --seed-base 7 --runs-dir "$legacy" --no-emsd --record-start "$RECORD_START" --record-length "$RECORD_LENGTH" --record-walkers 16 --record-stride 1 --trajectory-output "$trajectory" "${static_flag[@]}")
+    set -u
     printf '%s\t%s\t' "$condition" "$run_id" >> "$TASK_DIR/logs/commands.tsv"
     printf '%q ' "${command[@]}" >> "$TASK_DIR/logs/commands.tsv"
     printf '\n' >> "$TASK_DIR/logs/commands.tsv"
