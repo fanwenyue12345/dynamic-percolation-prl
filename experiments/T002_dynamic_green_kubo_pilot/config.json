@@ -1,0 +1,25 @@
+{
+  "task": "T002 stationary dynamic Green--Kubo pilot",
+  "source_commit": "b119684905ff497460881cca964a90167dbcfa82",
+  "compile_source_id": "b119684905ff497460881cca964a90167dbcfa82",
+  "M": 100,
+  "p": 0.38,
+  "gamma": 1,
+  "n_particles": 64,
+  "recorded_walkers": 16,
+  "burn_in_steps": 2048,
+  "record_length": 4096,
+  "max_lag": 256,
+  "seed_base": 7,
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+  "conditions": [
+    {"label": "static", "tau_bond": 100, "static": true},
+    {"label": "dynamic_tau100", "tau_bond": 100, "static": false},
+    {"label": "fast_tau10", "tau_bond": 10, "static": false}
+  ],
+  "analysis": {
+    "diffusion_fit_lags": [128, 256],
+    "outer_replicate": "run_id",
+    "walker_note": "Walkers within one run share a lattice/RNG history and are averaged within that run only."
+  }
+}
