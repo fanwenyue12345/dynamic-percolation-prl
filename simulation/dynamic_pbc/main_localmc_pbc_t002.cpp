@@ -28,6 +28,7 @@
 #include <cstring>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <random>
 #include <set>
@@ -87,6 +88,21 @@ static int  g_gs_max_live      = 50;
 // Ensemble MSD (single origin t=0, average over N walkers per lattice history)
 static bool g_do_emsd          = true;   // default ON; use --no-emsd to disable
 static std::string g_out_dir_emsd = "outputs_dynamic_mu/emsd_all_localmc_pbc";
+
+static bool g_static_mode = false;
+struct TrajectoryOptions {
+    int64_t record_start = 0;
+    int64_t record_length = 0;
+    int record_walkers = 0;
+    int record_stride = 1;
+    std::string output_dir;
+    bool enabled() const { return !output_dir.empty(); }
+};
+static TrajectoryOptions g_trajectory;
+
+#ifndef D001_SOURCE_CODE_ID
+#define D001_SOURCE_CODE_ID "unversioned-build"
+#endif
 
 // ======================================================================
 // Utility: create directory tree (POSIX)
@@ -220,14 +236,14 @@ static std::vector<uint8_t> build_edges(int M, double p, std::mt19937_64& rng) {
 // Closed edge: flip to open   with prob q_close = gamma*p
 // Mirrors Python local_mc_update().
 // ======================================================================
-static void local_mc_update(std::vector<uint8_t>& edges,
+static int local_mc_update(std::vector<uint8_t>& edges,
                              int total_edges,
                              double n_update_mean,
                              double p_target,
                              double gamma,
                              std::mt19937_64& rng) {
     const int k = std::poisson_distribution<int>(n_update_mean)(rng);
-    if (k == 0) return;
+    if (k == 0) return 0;
     std::uniform_int_distribution<int> pick_edge(0, total_edges - 1);
     std::uniform_real_distribution<double> uni(0.0, 1.0);
     const double q_open  = gamma * (1.0 - p_target);
@@ -238,6 +254,7 @@ static void local_mc_update(std::vector<uint8_t>& edges,
         if (edges[idx] && r < q_open)   { edges[idx] = 0; }
         else if (!edges[idx] && r < q_close) { edges[idx] = 1; }
     }
+    return k;
 }
 
 // ======================================================================
@@ -670,6 +687,92 @@ static void save_emsd(const std::vector<std::pair<int64_t,double> >& data,
     std::cerr << "[emsd] saved " << fname << "\n";
 }
 
+// D001 recorder: no RNG reference and only a fixed 64 KiB output buffer.
+class TrajectoryWriter {
+public:
+    TrajectoryWriter(const TrajectoryOptions& options, int64_t steps, int walkers)
+        : options_(options), steps_(steps), walkers_(walkers) {
+        if (steps_ < 0 || walkers_ < 0 ||
+            (walkers_ > 0 && steps_ > std::numeric_limits<int64_t>::max() / walkers_ / 2))
+            throw std::runtime_error("trajectory output size overflows int64");
+        expected_bytes_ = steps_ * walkers_ * 2;
+        const size_t fixed_buffer_bytes = 64 * 1024;
+        const int64_t working_bytes = static_cast<int64_t>(fixed_buffer_bytes)
+            + 2LL * walkers_ * static_cast<int64_t>(sizeof(int32_t));
+        std::cerr << "[trajectory] expected velocity output=" << expected_bytes_
+                  << " bytes (steps=" << steps_ << " * walkers=" << walkers_
+                  << " * 2 bytes); fixed writer + pre-step working memory="
+                  << working_bytes << " bytes\n";
+        ensure_dir(options_.output_dir.c_str());
+        velocity_.open((options_.output_dir + "/velocity.bin").c_str(),
+                       std::ios::binary | std::ios::out | std::ios::trunc);
+        if (!velocity_.is_open()) throw std::runtime_error("cannot open trajectory velocity.bin");
+        buffer_.reserve(fixed_buffer_bytes);
+    }
+
+    void write_walker_ids() const {
+        std::ofstream ids((options_.output_dir + "/walker_ids.txt").c_str());
+        if (!ids.is_open()) throw std::runtime_error("cannot open walker_ids.txt");
+        for (int a = 0; a < walkers_; ++a) ids << a << "\n";
+    }
+
+    void append(int32_t dx, int32_t dy) {
+        if (dx < -1 || dx > 1 || dy < -1 || dy > 1 || (dx != 0 && dy != 0))
+            throw std::runtime_error("recorded displacement is not a one-step lattice velocity");
+        if (buffer_.size() + 2 > buffer_.capacity()) flush();
+        buffer_.push_back(static_cast<char>(static_cast<int8_t>(dx)));
+        buffer_.push_back(static_cast<char>(static_cast<int8_t>(dy)));
+        bytes_written_ += 2;
+    }
+
+    void finish() {
+        flush();
+        velocity_.close();
+        if (bytes_written_ != expected_bytes_)
+            throw std::runtime_error("trajectory byte count differs from pre-run estimate");
+    }
+
+    void write_metadata(const Combo& c, int run_idx, uint64_t seed,
+                        int total_walkers, int64_t bond_attempts) const {
+        std::ofstream meta((options_.output_dir + "/metadata.json").c_str());
+        if (!meta.is_open()) throw std::runtime_error("cannot open trajectory metadata.json");
+        meta << "{\n"
+             << "  \"run_id\": " << run_idx + 1 << ",\n"
+             << "  \"M\": " << c.m << ",\n"
+             << "  \"p\": " << c.p << ",\n"
+             << "  \"tau_bond\": " << c.flip_every << ",\n"
+             << "  \"gamma\": " << c.gamma << ",\n"
+             << "  \"seed\": " << seed << ",\n"
+             << "  \"number_of_walkers_total\": " << total_walkers << ",\n"
+             << "  \"number_of_walkers_recorded\": " << walkers_ << ",\n"
+             << "  \"record_start\": " << options_.record_start << ",\n"
+             << "  \"record_length\": " << steps_ << ",\n"
+             << "  \"record_stride\": " << options_.record_stride << ",\n"
+             << "  \"max_time\": " << g_max_time << ",\n"
+             << "  \"update_order\": \"bond renewal; walker update; trajectory write\",\n"
+             << "  \"static_mode\": " << (g_static_mode ? "true" : "false") << ",\n"
+             << "  \"bond_update_attempts\": " << bond_attempts << ",\n"
+             << "  \"trajectory_array_shape\": [" << steps_ << ", " << walkers_ << ", 2],\n"
+             << "  \"trajectory_dtype\": \"int8\",\n"
+             << "  \"velocity_file_bytes\": " << expected_bytes_ << ",\n"
+             << "  \"source_code_commit_or_hash\": \"" << D001_SOURCE_CODE_ID << "\"\n"
+             << "}\n";
+    }
+
+private:
+    void flush() {
+        if (buffer_.empty()) return;
+        velocity_.write(buffer_.data(), static_cast<std::streamsize>(buffer_.size()));
+        if (!velocity_) throw std::runtime_error("failed to write trajectory velocity buffer");
+        buffer_.clear();
+    }
+    TrajectoryOptions options_;
+    int64_t steps_, expected_bytes_ = 0, bytes_written_ = 0;
+    int walkers_;
+    std::ofstream velocity_;
+    std::vector<char> buffer_;
+};
+
 // ======================================================================
 // Main simulation
 // ======================================================================
@@ -726,6 +829,24 @@ static void simulate_one_run(const Combo& c, int run_idx) {
     std::vector<int32_t> wdx(N, 0), wdy(N, 0);
     init_walkers(pi, pj, edges, M, N, rng);
 
+    std::unique_ptr<TrajectoryWriter> trajectory;
+    std::vector<int32_t> record_before_dx, record_before_dy;
+    int64_t recorded_steps = 0;
+    if (g_trajectory.enabled()) {
+        if (g_trajectory.record_start < 1 || g_trajectory.record_length < 1 ||
+            g_trajectory.record_walkers < 1 || g_trajectory.record_walkers > N ||
+            g_trajectory.record_stride != 1)
+            throw std::runtime_error("recording requires start>=1, length>=1, 1<=walkers<=N, stride=1");
+        const int64_t available = (g_trajectory.record_start <= g_max_time)
+            ? g_max_time - g_trajectory.record_start + 1 : 0;
+        recorded_steps = std::min(g_trajectory.record_length, available);
+        if (recorded_steps < 1) throw std::runtime_error("recording window does not overlap simulation");
+        trajectory.reset(new TrajectoryWriter(g_trajectory, recorded_steps, g_trajectory.record_walkers));
+        trajectory->write_walker_ids();
+        record_before_dx.resize(g_trajectory.record_walkers);
+        record_before_dy.resize(g_trajectory.record_walkers);
+    }
+
     // --- register t=0 with accumulators ---
     if (mmsd_accum) mmsd_accum->begin_run(wdx, wdy);
     if (gs_accum)   gs_accum->begin_run(wdx, wdy);
@@ -745,13 +866,28 @@ static void simulate_one_run(const Combo& c, int run_idx) {
 
     fprintf(stderr, "[run %d] starting main loop...\n", run_idx + 1);
 
+    int64_t bond_update_attempts = 0;
     for (int64_t t = 1; t <= g_max_time; ++t) {
         // 1) Local MC bond update
-        if (n_update_mean > 0.0)
-            local_mc_update(edges, total_edges, n_update_mean, c.p, c.gamma, rng);
+        if (!g_static_mode && n_update_mean > 0.0)
+            bond_update_attempts += local_mc_update(edges, total_edges, n_update_mean, c.p, c.gamma, rng);
+
+        const bool record_now = trajectory && t >= g_trajectory.record_start &&
+            t < g_trajectory.record_start + recorded_steps;
+        if (record_now) {
+            for (int a = 0; a < g_trajectory.record_walkers; ++a) {
+                record_before_dx[a] = wdx[a];
+                record_before_dy[a] = wdy[a];
+            }
+        }
 
         // 2) Walker step
         walkers_step(pi, pj, wdx, wdy, edges, M, N, rng);
+
+        if (record_now) {
+            for (int a = 0; a < g_trajectory.record_walkers; ++a)
+                trajectory->append(wdx[a] - record_before_dx[a], wdy[a] - record_before_dy[a]);
+        }
 
         // 3) Multi-origin MSD and G_s on-the-fly
         if (mmsd_accum) mmsd_accum->on_timestep(t, wdx, wdy);
@@ -784,6 +920,10 @@ static void simulate_one_run(const Combo& c, int run_idx) {
         if (!results.empty()) save_gs(results, c, run_idx);
         else fprintf(stderr, "[gs] warning: no valid results\n");
     }
+    if (trajectory) {
+        trajectory->finish();
+        trajectory->write_metadata(c, run_idx, seed, N, bond_update_attempts);
+    }
 }
 
 // ======================================================================
@@ -808,6 +948,12 @@ static void print_usage(const char* prog) {
         "  --n-particles N  number of walkers (default: 1000)\n"
         "  --runs-dir DIR   output base dir (default: outputs_dynamic_mu)\n"
         "  --seed-base S  RNG seed base (default: 7)\n"
+        "  --static       disable all bond renewal; walker rule and seed hash unchanged\n"
+        "  --record-start T  first post-walker timestep to record\n"
+        "  --record-length N number of contiguous one-step records\n"
+        "  --record-walkers N deterministic walker IDs 0..N-1\n"
+        "  --record-stride N must be 1 for one-step velocity output\n"
+        "  --trajectory-output DIR directory for velocity.bin and metadata\n"
         "  --no-emsd      disable ensemble MSD from t=0 (default: enabled)\n"
         "  --no-mmsd      disable multi-origin MMSD (default: disabled)\n"
         "  --do-mmsd      enable multi-origin MMSD\n"
@@ -856,6 +1002,12 @@ int main(int argc, char* argv[]) {
         else if (a == "--n-particles")    { g_n_particles    = std::atoi(next()); }
         else if (a == "--runs-dir")    { runs_dir          = next(); }
         else if (a == "--seed-base")   { g_seed_base       = std::atoi(next()); }
+        else if (a == "--static")      { g_static_mode     = true; }
+        else if (a == "--record-start") { g_trajectory.record_start = std::atoll(next()); }
+        else if (a == "--record-length") { g_trajectory.record_length = std::atoll(next()); }
+        else if (a == "--record-walkers") { g_trajectory.record_walkers = std::atoi(next()); }
+        else if (a == "--record-stride") { g_trajectory.record_stride = std::atoi(next()); }
+        else if (a == "--trajectory-output") { g_trajectory.output_dir = next(); }
         else if (a == "--no-mmsd")     { g_do_mmsd         = false; }
         else if (a == "--do-mmsd")     { g_do_mmsd         = true;  }
         else if (a == "--no-gs")       { g_do_gs           = false; }
@@ -876,6 +1028,11 @@ int main(int argc, char* argv[]) {
     if (!got_m || !got_p || !got_tau || !got_gamma || !got_run) {
         fprintf(stderr, "[error] missing required arguments.\n");
         print_usage(argv[0]);
+        return 1;
+    }
+    if (g_trajectory.enabled() && (g_trajectory.record_start == 0 ||
+        g_trajectory.record_length == 0 || g_trajectory.record_walkers == 0)) {
+        fprintf(stderr, "[error] trajectory output requires --record-start, --record-length, and --record-walkers\n");
         return 1;
     }
 
