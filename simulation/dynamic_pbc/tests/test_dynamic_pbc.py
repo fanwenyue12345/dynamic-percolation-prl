@@ -3,6 +3,7 @@
 
 import json
 import importlib.util
+import hashlib
 import pathlib
 import shutil
 import subprocess
@@ -12,7 +13,9 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp"
-ORIGINAL = pathlib.Path("/Users/fanwenyue/Desktop/localmc_pbc_cpp no_analysis/main_localmc_pbc.cpp")
+REFERENCE = ROOT / "simulation/dynamic_pbc/reference/main_localmc_pbc_original.cpp"
+ORIGINAL = REFERENCE
+AUDITED_LEGACY_SHA256 = "920f937cbb6aabfeae7262c3d2081ed7c505e49cd57829eaa6ad1d63861a526d"
 READER = ROOT / "simulation/dynamic_pbc/scripts/read_velocity.py"
 
 
@@ -58,6 +61,11 @@ class DynamicPBCTests(unittest.TestCase):
             path.relative_to(directory): path.read_bytes()
             for path in directory.rglob("*") if path.is_file()
         }
+
+    def test_repository_reference_is_the_audited_pristine_legacy_source(self):
+        self.assertEqual(ORIGINAL, REFERENCE)
+        self.assertTrue(REFERENCE.is_file())
+        self.assertEqual(hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), AUDITED_LEGACY_SHA256)
 
     def test_opt_in_recorder_writes_compact_unit_step_velocities(self):
         output = self.work / "recorded"
