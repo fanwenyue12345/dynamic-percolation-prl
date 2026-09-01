@@ -1,0 +1,6 @@
+/bin/
+/data/raw/
+/data/legacy/
+/logs/
+__pycache__/
+tests/__pycache__/

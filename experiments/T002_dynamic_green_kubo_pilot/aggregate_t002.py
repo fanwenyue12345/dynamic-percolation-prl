@@ -88,6 +88,7 @@ def main(task_dir):
     (task_dir / "data/processed/provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
     status = "PASS" if all(gk_z <= 2.0 and d_z <= 2.0 for _, gk_z, d_z in review_rows) else "INCONCLUSIVE"
     static_c1 = next(row for row in curve_rows if row["condition"] == "static" and row["lag"] == 1)
+    static_c256 = next(row for row in curve_rows if row["condition"] == "static" and row["lag"] == 256)
     dynamic_c1 = next(row for row in curve_rows if row["condition"] == "dynamic_tau100" and row["lag"] == 1)
     with (task_dir / "REVIEW.md").open("w") as review:
         review.write("# T002 pilot independent-review packet\n\n")
@@ -100,6 +101,7 @@ def main(task_dir):
             review.write(f"| {condition} | {gk_z:.3g} | {d_z:.3g} |\n")
         review.write("\n")
         review.write(f"One-step return correlations: static C(1)={static_c1['C_mean']:.6g} +/- {static_c1['C_sem_outer_run']:.3g}; dynamic tau=100 C(1)={dynamic_c1['C_mean']:.6g} +/- {dynamic_c1['C_sem_outer_run']:.3g}.\n\n")
+        review.write(f"The static even-lag correlation remains C(256)={static_c256['C_mean']:.6g} +/- {static_c256['C_sem_outer_run']:.3g}; its undamped parity structure makes an unregularized finite-cutoff static D_GK unsuitable for comparison with the zero long-lag MSD slope.\n\n")
         review.write("Interpretation is limited to this T002 transport check; no structural-memory observable was measured or inferred.\n")
 
 
