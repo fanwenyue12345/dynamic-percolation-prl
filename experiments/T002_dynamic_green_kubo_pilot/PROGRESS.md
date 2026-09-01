@@ -15,15 +15,16 @@ COMPLETED MILESTONES:
 - Verified every production metadata source ID and SHA256, and verified zero bond-update attempts in all exact-static controls.
 - Aggregated C(lag), direct stationary MSD, Green--Kubo MSD, and diffusion estimates using run IDs as the only outer replicates.
 - Audited pre-specified parity-aware static Green--Kubo estimators at T=256 with independent-run SEMs.  The unweighted two-step zero-frequency cutoff is not accepted (z=2.59 against its zero-asymptote diagnostic); one-step and two-step Fejer/Cesaro sums each pass against direct exact-static MSD(256)/(4*256) with paired z=0.710.
+- Applied the editor-directed reporting correction without new trajectories: D_F(256) paired with MSD_direct(256)/(4*256) is now the sole common finite-time comparison across frozen-network, tau=100, and tau=10 conditions. Raw cutoff and 128--256 slope values are diagnostics only.
 
-CURRENT MILESTONE: Independent review of the T002 packet with the static regularization control attached.
+CURRENT MILESTONE: Return the corrected finite-time T002 packet for independent re-review.
 
-CURRENT NUMERICAL RESULT: At lag 256, direct/GK MSD agreement is within 0.067 outer-run SEM for all conditions. D_GK versus D_MSD agrees for dynamic tau=100 (paired z=0.418) and fast tau=10 (z=0.623).  The raw static cutoff is rejected because of bipartite parity, but the pre-specified Fejer/Cesaro finite-time GK reconstruction passes the exact-static direct MSD endpoint with paired z=0.710 (eight independent runs). Static C(1)=-0.3841 +/- 0.0177; dynamic tau=100 C(1)=-0.3915 +/- 0.00362.
+CURRENT NUMERICAL RESULT: The common finite-time Fejer reconstruction D_F(256) agrees with the matching direct MSD endpoint across the eight independent runs: frozen-network control paired z=0.710, dynamic tau=100 z=0.350, and fast tau=10 z=0.592. The raw cutoff and 128--256 MSD slope are diagnostics, not common finite-time transport estimates. D_F(256) is not D_\infty and does not establish either a nonzero static diffusion constant or an asymptotic dynamic diffusion coefficient. Static C(1)=-0.3841 +/- 0.0177; dynamic tau=100 C(1)=-0.3915 +/- 0.00362.
 
-BLOCKERS: Overall T002 still awaits independent scientific review of the chosen finite-time convention; no structural-memory work is authorized.
+BLOCKERS: Overall T002 still awaits independent re-review of the corrected finite-time reporting packet; no structural-memory work is authorized.
 
-NEXT STEP: Obtain independent judgment on the Fejer/Cesaro static control and whether the T002 dynamic comparison can advance; do not start structural-memory analysis.
+NEXT STEP: Obtain independent judgment on the corrected all-condition Fejer/endpoint comparison; do not start structural-memory analysis.
 
-GIT BRANCH: agent/physics-research-codex/7eebb5f6bf17
+GIT BRANCH: agent/physics-research-codex/1aec4b7246fe-t002-editor-fix
 
-LATEST COMMIT: 4b88b897999f2f8c3e7f969ca0f06addc48ea467 (static-regularization audit)
+LATEST COMMIT: pending editor-correction commit

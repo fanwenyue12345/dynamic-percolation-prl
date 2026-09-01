@@ -30,10 +30,16 @@ walkers within a run. The reconstructed discrete Green--Kubo MSD is
 
 MSD_GK(s)=s C(0)+2 sum_(u=1)^(s-1) (s-u) C(u).
 
-The finite-lag Green--Kubo diffusion estimate is
-D_GK(256)=[C(0)+2 sum_(u=1)^256 C(u)]/4, while D_MSD is one quarter of the
-least-squares direct-MSD slope over lags 128--256. In 2D the factor is four
-because MSD ~ 4Dt.
+The sole common finite-time comparison is the Fejer/Cesaro reconstruction
+
+~~~
+D_F(256) = [C(0) + 2 sum_(s=1)^255 (1-s/256) C(s)] / 4
+~~~
+
+paired per run with the direct endpoint `MSD_direct(256)/(4*256)`. In 2D the
+factor is four. The raw cutoff `D_GK(256)=[C(0)+2 sum_(s=1)^256 C(s)]/4` and
+the least-squares direct-MSD slope over lags 128--256 remain diagnostics only;
+neither is a common finite-time transport estimate.
 
 ## Reproduction
 
@@ -46,19 +52,31 @@ bash experiments/T002_dynamic_green_kubo_pilot/run_pilot.sh
 It refuses to overwrite raw trajectories. The numerical review packet is
 REVIEW.md, with aggregate tables in tables/.
 
+To regenerate only the committed reporting tables from the archived processed
+per-run curves (without raw trajectories and without changing provenance), run:
+
+~~~
+python3 experiments/T002_dynamic_green_kubo_pilot/aggregate_t002.py \
+  experiments/T002_dynamic_green_kubo_pilot --report-only
+~~~
+
 ## Limitations
 
 This is a smallest adequate pilot, not a thermodynamic-limit transport result.
 tau=10 is fast relative to the tau=100 target but is not an instantaneous
-independent-lattice redraw. The finite correlation cutoff (256) and eight outer
-replicates limit the precision of the diffusion comparison.
+independent-lattice redraw. The finite horizon (256) and eight outer replicates
+limit the precision of the finite-time transport comparison. D_F(256) is a
+finite-time MSD-derived transport coefficient, not D_\infty or an asymptotic
+diffusion coefficient. The pilot therefore neither establishes a nonzero
+static diffusion constant nor an asymptotic dynamic D_\infty; the latter
+would require stability across a longer time window with independent-run
+uncertainty.
 
 The exact static control also exposes an intrinsic discrete-time bipartite
 parity structure: its C(1) is negative while even-lag correlations remain
 positive at lag 256. A raw finite-cutoff Green--Kubo integral therefore does
-not equal the static long-lag MSD slope. This is reported as evidence requiring
-an explicit static Green--Kubo regularization decision, not as an escape or
-structural-memory effect.
+not equal the static long-lag MSD slope. This is reported as a diagnostic, not
+as an escape or structural-memory effect.
 
 ## Static parity-regularization audit
 
@@ -93,7 +111,7 @@ D_F(T) = [C(0) + 2 sum_(s=1)^(T-1) (1-s/T) C(s)] / 4.
 
 For a stationary discrete trajectory this is the finite-time Green--Kubo
 identity D_F(T)=MSD_direct(T)/(4T), including the bipartite parity terms rather
-than truncating them.  At T=256, its paired difference from the exact-static
+than truncating them.  At T=256, its paired difference from the frozen-network
 direct stationary-MSD endpoint is -4.53e-05 +/- 6.38e-05 (z=0.710).  Applying
 the same Fejer kernel after two-step blocking gives the same result to the
 reported precision.  The predeclared acceptance criterion is |z| <= 2.
