@@ -24,6 +24,7 @@ __pycache__/
 
 # Raw walker-resolved trajectories are reproducible but intentionally not versioned.
 data/raw_dynamic_t002/
+simulation/dynamic_pbc/dynamic_pbc_t002
 
 # Editor temporary files
 *.swp
