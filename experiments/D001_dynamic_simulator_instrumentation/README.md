@@ -19,3 +19,14 @@ The simulator, reader, tests, configurations, raw-file manifests, and final
 validation report are under this task directory and `simulation/dynamic_pbc/`.
 Raw binary trajectories are generated in `data/raw_dynamic_t002/`, which is
 intentionally ignored by Git.
+
+## Reproduction
+
+From the repository root:
+
+```bash
+cd simulation/dynamic_pbc
+python3 -m unittest tests/test_trajectory_reader.py tests/test_simulator_instrumentation.py -v
+cd ../..
+bash simulation/dynamic_pbc/scripts/run_t002_pilot.sh
+```
