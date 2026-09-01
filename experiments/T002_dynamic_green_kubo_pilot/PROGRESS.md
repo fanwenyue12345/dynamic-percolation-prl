@@ -26,4 +26,4 @@ NEXT STEP: Obtain independent judgment on the Fejer/Cesaro static control and wh
 
 GIT BRANCH: agent/physics-research-codex/7eebb5f6bf17
 
-LATEST COMMIT: pending static-regularization audit commit
+LATEST COMMIT: 4b88b897999f2f8c3e7f969ca0f06addc48ea467 (static-regularization audit)
