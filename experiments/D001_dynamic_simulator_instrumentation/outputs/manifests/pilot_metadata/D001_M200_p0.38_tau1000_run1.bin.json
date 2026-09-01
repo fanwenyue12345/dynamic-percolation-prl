@@ -1,0 +1,21 @@
+{
+  "run_id": "run_000001",
+  "M": 200,
+  "p": 0.38,
+  "tau_bond": 1000,
+  "gamma": 1,
+  "seed": 2762537968252159438,
+  "number_of_walkers_total": 64,
+  "number_of_walkers_recorded": 4,
+  "recorded_walker_ids": [0, 1, 2, 3],
+  "record_start": 0,
+  "record_length": 4096,
+  "record_stride": 1,
+  "max_time": 4096,
+  "update_order": "bond_renewal_then_walkers_then_observation",
+  "bond_update_calls": 4096,
+  "trajectory_shape": [4096, 4, 2],
+  "trajectory_dtype": "int8_le_interleaved_xy",
+  "source_code_hash": "920f937cbb6aabfeae7262c3d2081ed7c505e49cd57829eaa6ad1d63861a526d",
+  "shared_lattice_note": "Walkers in this run share one evolving bond network and are not independent statistical runs."
+}
