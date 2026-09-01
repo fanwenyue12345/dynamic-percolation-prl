@@ -42,9 +42,12 @@ For `tau_bond > 0`, the number of selected stored directed East/South bonds is
 `2 M^2` stored bonds uniformly, with replacement.  A selected open bond is
 closed with probability `gamma (1-p)`; a selected closed bond is opened with
 probability `gamma p`.  This is a local Markov update, not a deterministic
-flip and not an unconditional Bernoulli redraw.  Repeated selection in one
-step is allowed.  At `k=0`, no bond-selection or renewal draws occur and the
-bond array is unchanged.
+flip.  For the pilot's `gamma=1`, each selection is independently redrawn
+from `Bernoulli(p)`: its final open probability is `p` whether it was open or
+closed before selection.  For general `gamma != 1`, an unconditional Bernoulli
+redraw is false; the stated local Markov rule applies.  Repeated selection in
+one step is allowed.  At `k=0`, no bond-selection or renewal draws occur and
+the bond array is unchanged.
 
 For `tau_bond <= 0`, `n_update_mean` is exactly zero, the bond-update function
 is skipped, and no renewal RNG calls occur.  This is the exact frozen-network
