@@ -2,7 +2,7 @@
 
 TASK: Instrument dynamic PBC simulator for T002 trajectories
 
-STATUS: RUNNING
+STATUS: COMPLETED
 
 LAST UPDATE: 2026-09-01 Asia/Shanghai
 
@@ -17,15 +17,16 @@ COMPLETED MILESTONES:
 - M6 — small M=200, p=0.38 pilot generated: two independent runs each for static, tau=100, tau=1000, and tau=10000; raw trajectories are ignored locally and checksummed in the committed manifest.
 - M7 — final instrumentation validation report completed; no Green--Kubo interpretation performed.
 - M8 — local immutable legacy reference baseline added; its SHA256 is now verified by the automated regression before compilation, eliminating the external Desktop-path dependency.
+- M9 — full self-contained D001 regression rerun: all six tests passed, including reference SHA256, legacy-byte invariance with recording disabled and enabled, reader/writer, and exact-static controls.
 
-CURRENT MILESTONE: Rerun the complete D001 validation suite after reviewed minor corrections.
+CURRENT MILESTONE: Reviewed minor corrections completed; awaiting human scientific review.
 
-CURRENT NUMERICAL RESULT: Eight pilot velocity files each contain 2048 bytes = 64 steps × 16 walkers × 2 int8 components. Static runs have zero renewal attempts; dynamic runs have recorded selected-bond attempt counts consistent with their tau values.
+CURRENT NUMERICAL RESULT: The six-test regression passed. The immutable reference SHA256 is `920f937cbb6aabfeae7262c3d2081ed7c505e49cd57829eaa6ad1d63861a526d`; pilot files remain unchanged at 2048 bytes = 64 steps × 16 walkers × 2 int8 components.
 
 BLOCKERS: None for D001 instrumentation. T002 still requires a separately scoped statistical analysis plan.
 
-NEXT STEP: Run the corrected self-contained regression, record its result, and return the issue for human scientific review.
+NEXT STEP: Human scientific review, then decide whether to start T002 analysis using the validated recorder.
 
-GIT BRANCH: `agent/physics-research-codex/e3de206c4ab4`
+GIT BRANCH: `agent/physics-research-codex/1556af8c73e4`
 
-LATEST COMMIT: `95c1093` (M6 pilot-manifest commit; M7 report commit follows).
+LATEST COMMIT: current branch HEAD after the reviewed-corrections commit.
