@@ -27,4 +27,4 @@ NEXT STEP: Obtain independent judgment on the corrected all-condition Fejer/endp
 
 GIT BRANCH: agent/physics-research-codex/1aec4b7246fe-t002-editor-fix
 
-LATEST COMMIT: pending editor-correction commit
+LATEST COMMIT: 505297b19d71b51722ebc0eca26104ebbb6447ee (standardize finite-time comparison)
