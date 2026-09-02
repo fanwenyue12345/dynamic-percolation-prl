@@ -1,0 +1,42 @@
+{
+  "task": "T010 frozen-inventory alpha-valley reassessment",
+  "source_task": "T002_dynamic_green_kubo_pilot",
+  "source_commit_checked_out": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "inventory": {
+    "p": 0.38,
+    "M": 100,
+    "horizon_lag": 256,
+    "outer_replicate": "run_id",
+    "runs_per_condition": 8,
+    "conditions": ["static", "fast_tau10", "dynamic_tau100"]
+  },
+  "frozen_split": {
+    "training": "fast_tau10",
+    "holdout": "dynamic_tau100",
+    "static_role": "validated baseline only"
+  },
+  "master_law": {
+    "formula": "(K(t)-K_infinity)/(K(0)-K_infinity)=Phi(t/t_m)",
+    "global_scale": "t_m=b*tau_bond",
+    "b_calibration": "first downward half-height crossing of training Phi",
+    "shape": "piecewise-linear interpolation of the single training Phi curve",
+    "forbidden": ["condition-specific replacement functions", "holdout shape fit", "new trajectories"]
+  },
+  "parity_treatment": {
+    "time": "2m+1",
+    "K": "[M(2m+2)-M(2m)]/2",
+    "M": "[M(2m+2)+M(2m)]/2",
+    "alpha": "t*K/M"
+  },
+  "tail_normalization_diagnostic": {
+    "window": "midpoint times 193 through 255",
+    "status": "not a validated D_infinity or 4D_infinity estimate"
+  },
+  "uncertainty": {"method": "run-ID bootstrap", "resamples": 2000, "seed": 20260902},
+  "source_sha256": {
+    "t002_config": "e7653c40b54a2e5d621de8b63718072ba5b32b6cddc296e8c83f3ba7da023e36",
+    "t002_stationary_curves": "5f2e69584cb892dfcdb5559500677c127357c6c97ee27adced6bbd27044df83a",
+    "fast_tau10_run01": "ee442088bee647e6b4007412ac8a88e3a0d887fc980c7dfd0c9f9c9a7343b142",
+    "dynamic_tau100_run01": "88640481e6c1ac9ecb6c07842b7aed4f4804b3bf23e420363a201b70ddf1d799"
+  }
+}
