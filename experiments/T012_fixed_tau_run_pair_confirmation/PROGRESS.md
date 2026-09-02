@@ -60,12 +60,25 @@ COMPLETED MILESTONES:
 - Complete regression coverage is 27 tests: the existing 21 inference/adapter
   tests passed in 21.788 seconds and the six producer tests passed in 13.073
   seconds. Physical execution remained uninvoked.
+- The pre-launch cost envelope now separately freezes the all-grid pair-kernel
+  workload: 4,097 grid points (including zero) times 276 unordered pairs times
+  80,000 stored-edge states, exactly 90,461,760,000 edge-state terms. This is
+  distinct from the 157,286,400 expected local-MC attempts.
+- A focused constants-derived regression test rejects a changed horizon, run
+  count, or lattice edge count that would desynchronize the configured
+  pair-kernel cost. The seven producer tests passed in 12.595 seconds; no
+  physical execution mode was invoked.
+- The complete 28-test regression passed after the correction: 7 adapter
+  tests in 7.485 s, 2 synthetic-preflight tests in 14.850 s, 12 inference
+  tests in 0.002 s, and 7 producer tests in 13.187 s. All commands remained
+  fixture-only or configuration-only.
 
 CURRENT MILESTONE:
 
-- Canonical-local-MC recorder correction implemented; complete regression
-  verification and independent review are pending. No physical production was
-  launched.
+- Complete cost-envelope correction recorded in the immutable configuration,
+  contract, and preflight. Full regression verification is complete; independent
+  review and major-computation authorization are pending. No physical production
+  was launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -78,17 +91,18 @@ CURRENT NUMERICAL RESULT:
 
 BLOCKERS:
 
-- Independent review is required before irreversible production. The canonical
-  recorder has been exercised only through an outcome-blind deterministic
-  protocol probe and synthetic fixture handoff; no physical raw artifact has
-  been read or created.
+- The 90,461,760,000-term all-grid pair-kernel workload and the associated
+  four-hour/single-process resource reservation require independent checking
+  and major-computation authorization. The canonical recorder has been
+  exercised only through an outcome-blind deterministic protocol probe and
+  synthetic fixture handoff; no physical raw artifact has been read or created.
 
 NEXT STEP:
 
-- Reviewer must inspect the C++ source extension, canonical update/seed parity,
-  frozen horizon/cost envelope, directed-kernel finalization, and execution
-  guard before run allocation.
+- Reviewer must inspect the fixed-constant pair-kernel budget, conservative
+  resource reservation, retained no-horizon-override guard, and full
+  regression before deciding whether to seek production authorization.
 
-GIT BRANCH: agent/physics-research-codex/250a7d536f6a
+GIT BRANCH: agent/physics-research-codex/22ac95b95472
 
-LATEST COMMIT: 71d63105bdfbcf383236ef24412b8c77cf2a7c78 (canonical-local-MC recorder correction)
+LATEST COMMIT: pending cost-envelope correction commit

@@ -36,6 +36,18 @@ FIXED_WALKERS = 64
 # structural-persistence windows and 512 return-persistence windows without
 # looking at any T012 physical value to choose it.
 PRODUCTION_HORIZON = 4_096
+PAIR_KERNEL_GRID_POINTS = PRODUCTION_HORIZON + 1
+UNORDERED_RUN_PAIRS_PER_GRID_POINT = len(REQUIRED_IDS) * (len(REQUIRED_IDS) - 1) // 2
+EDGE_STATE_TERMS_PER_CENTERED_CORRELATION = 2 * FIXED_M * FIXED_M
+PAIR_KERNEL_CENTERED_CORRELATIONS = (
+    PAIR_KERNEL_GRID_POINTS * UNORDERED_RUN_PAIRS_PER_GRID_POINT
+)
+PAIR_KERNEL_EDGE_STATE_TERMS = (
+    PAIR_KERNEL_CENTERED_CORRELATIONS * EDGE_STATE_TERMS_PER_CENTERED_CORRELATION
+)
+# Planning rate only, deliberately far below a hardware benchmark. It makes
+# the authorization-facing reservation explicit without running a trajectory.
+CONSERVATIVE_PAIR_KERNEL_TERMS_PER_SECOND = 10_000_000
 CANONICAL_SIMULATOR = (
     pathlib.Path(__file__).resolve().parents[3] / "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp"
 )
@@ -88,7 +100,19 @@ def production_configuration() -> Dict[str, Any]:
         "seed_protocol": "canonical build_run_seed(seed_base=7, run_index=0..23)",
         "cost_budget": {
             "expected_local_mc_attempts": 24 * PRODUCTION_HORIZON * (2 * FIXED_M * FIXED_M) // FIXED_TAU_BOND,
-            "pair_kernel_evaluations": PRODUCTION_HORIZON * (24 * 23 // 2),
+            "pair_kernel_grid_points": PAIR_KERNEL_GRID_POINTS,
+            "unordered_run_pairs_per_grid_point": UNORDERED_RUN_PAIRS_PER_GRID_POINT,
+            "edge_state_terms_per_centered_correlation": EDGE_STATE_TERMS_PER_CENTERED_CORRELATION,
+            "pair_kernel_centered_correlations": PAIR_KERNEL_CENTERED_CORRELATIONS,
+            "pair_kernel_edge_state_terms": PAIR_KERNEL_EDGE_STATE_TERMS,
+            "conservative_pair_kernel_terms_per_second": CONSERVATIVE_PAIR_KERNEL_TERMS_PER_SECOND,
+            "conservative_pair_kernel_wall_seconds": math.ceil(
+                PAIR_KERNEL_EDGE_STATE_TERMS / CONSERVATIVE_PAIR_KERNEL_TERMS_PER_SECOND
+            ),
+            "single_process_wall_time_reservation_hours": 4,
+            "single_process_cpu_time_reservation_hours": 4,
+            "artifact_and_transient_storage_reservation_mib": 512,
+            "estimate_scope": "authorization planning only; not a physical-run benchmark or override",
             "maximum_runs": 24,
             "launch_requires_independent_production_authorization": True,
         },

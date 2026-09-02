@@ -57,10 +57,21 @@ The immutable production grid is every integer tick from 0 through
 512 return-persistence windows (span 8). It is not a command-line override.
 
 For the fixed 24-run batch, the expected number of canonical local-MC edge
-attempts is `24*4096*(2*200^2/50)=157,286,400`. The producer additionally
-calculates the fixed all-distinct ordered donor-kernel representation (276
-unique symmetric dot products per tick, emitted twice as directed values).
-This is a pre-launch compute budget, not a result-derived stopping rule. The
+attempts is `24*4096*(2*200^2/50)=157,286,400`. This is separate from the
+all-grid pair-kernel calculation. At each of the `4096+1=4097` grid points,
+including tick zero, the recorder evaluates one 80,000-edge centred
+correlation for each of `24 choose 2 = 276` unordered run pairs (then emits it
+twice as directed values). Its exact outcome-blind workload is therefore
+`4097*276*80000=90,461,760,000` edge-state terms across
+`4097*276=1,130,772` centred correlations.
+
+For production authorization planning only, the immutable configuration uses a
+deliberately conservative throughput assumption of 10,000,000 edge-state terms
+per second. The pair-kernel calculation alone is consequently budgeted as
+9,047 seconds (2.52 hours); the single-process reservation is four wall-clock
+hours/four CPU-hours with 512 MiB for raw-artifact and transient storage. This
+is a planning reservation, not a physical-run benchmark, completion guarantee,
+or result-derived stopping rule. The horizon has no command-line override. The
 explicit production command remains authorization-gated and was not invoked.
 
 ## Persistent crossings and censoring

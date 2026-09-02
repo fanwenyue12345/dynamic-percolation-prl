@@ -85,6 +85,22 @@ class RawProducerTests(unittest.TestCase):
         self.assertEqual(configuration["cost_budget"]["expected_local_mc_attempts"], 157286400)
         self.assertTrue(configuration["requires_explicit_execute_physical"])
 
+    def test_pair_kernel_cost_is_derived_from_the_immutable_grid_and_geometry(self):
+        configuration = producer.production_configuration()
+        budget = configuration["cost_budget"]
+        run_count = len(configuration["run_ids"])
+        grid_points = configuration["time_horizon"] + 1
+        unordered_pairs = run_count * (run_count - 1) // 2
+        edge_terms = 2 * configuration["M"] * configuration["M"]
+        centered_correlations = grid_points * unordered_pairs
+
+        self.assertEqual(budget["pair_kernel_grid_points"], grid_points)
+        self.assertEqual(budget["unordered_run_pairs_per_grid_point"], unordered_pairs)
+        self.assertEqual(budget["edge_state_terms_per_centered_correlation"], edge_terms)
+        self.assertEqual(budget["pair_kernel_centered_correlations"], centered_correlations)
+        self.assertEqual(budget["pair_kernel_edge_state_terms"], centered_correlations * edge_terms)
+        self.assertEqual(budget["pair_kernel_edge_state_terms"], 90461760000)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

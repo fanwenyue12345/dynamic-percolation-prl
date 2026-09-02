@@ -19,8 +19,13 @@ The frozen physical configuration is `M=200`, `p=0.38`, `gamma=1`,
 `tau_bond=50`, 64 walkers, IDs 201--224, and all integer ticks through the
 immutable `H=4096` horizon. `H=4096` is 81.92 renewal times and was selected
 before any physical output, independently of association values. Its expected
-batch renewal cost is 157,286,400 local-MC edge attempts; the directed-kernel
-pass is part of the separately reviewed cost envelope. The producer keeps edge
+batch renewal cost is 157,286,400 local-MC edge attempts. Separately, the
+all-grid pair-kernel pass evaluates `4097*276=1,130,772` centred correlations,
+each over `2*200^2=80,000` edge states, for exactly 90,461,760,000 edge-state
+terms (including tick zero). The guarded configuration reserves four
+single-process wall-clock/CPU hours and 512 MiB storage from a deliberately
+conservative 10,000,000-terms/s planning assumption; it is not a benchmark or
+completion guarantee. The horizon has no override. The producer keeps edge
 signatures only in memory while finalizing the batch; no staging artifacts form
 part of the raw contract.
 

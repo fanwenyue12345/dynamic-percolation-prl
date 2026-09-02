@@ -20,9 +20,17 @@ physical association.
 - The deterministic probe reports two selections of stored edge 1 and zero
   selections of stored edge 0. This cannot be represented by an all-edge sweep
   and tests the repeat/no-selection behavior directly.
-- The horizon is frozen at `H=4096` prior to production. The configuration
-  reports 157,286,400 expected local-MC attempts for 24 runs; this is a
-  resource envelope and not an outcome-based stopping criterion.
+- The horizon is frozen at `H=4096` prior to production, with no command-line
+  override. The configuration reports 157,286,400 expected local-MC attempts
+  for 24 runs, separately from the exact all-grid pair-kernel workload:
+  `(4096+1)*(24 choose 2)*(2*200^2) = 90,461,760,000` edge-state terms. This
+  includes tick zero and corresponds to 1,130,772 80,000-edge centred
+  correlations.
+- The authorization-facing, conservative planning assumption is 10,000,000
+  pair-kernel edge-state terms/s, so the pair-kernel pass alone is budgeted at
+  9,047 s (2.52 h). The immutable reservation is four wall-clock hours/four
+  CPU-hours for one process plus 512 MiB artifact/transient storage. This is
+  not a physical benchmark or an outcome-based stopping rule.
 
 ## Contract handoff evidence
 
@@ -40,9 +48,9 @@ physical association.
 | --- | --- |
 | canonical local-MC source | `bb9e35267b773279374e862df606dee56a693d66a6e15ef06561a1c62a58e137` |
 | canonical recorder extension | `ef96b07ceb87246aa491ce3c25810a13c6a9f7570b0acb5cb0fbad1be6d32383` |
-| producer launcher/finalizer | `3ccd71dbb9d7fbb20fdcd21284d284c559c0d86a0653d1812303cb1a59456039` |
+| producer launcher/finalizer | `c4dab37888769aedbbd38546677ad275cdb5f9aa5e50146debd4afe2d62c80bd` |
 | producer CLI | `5da7767351921acde6f32d955e6a3bf8f2c97fa95e8c1687ab5634880ab46273` |
-| producer tests | `d2143ad719eeb96cac046ff6eb842de3a5598f04d7a8cd7f00ec8b8be631185b` |
+| producer tests | `ac700f73ebaddbcd434fd4916692755b7e29f478f308827d0ea23d08499f36fe` |
 | sealed estimator | `3be67d18272728e1b1d0163a8706faea7b90a989fa4e6ade3959031921cee18a` |
 
 ## Reproduction
