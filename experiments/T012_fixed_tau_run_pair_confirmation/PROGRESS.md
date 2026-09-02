@@ -38,11 +38,18 @@ COMPLETED MILESTONES:
   malformed-ID, missing-file, SHA-256 mismatch, and right-censoring failures.
 - The full 19-test suite passed in 21.810 seconds. The synthetic raw-shaped
   fixture ran the fixed 10,000-bootstrap / 20,000-permutation output path.
+- The independent adapter review identified a pre-production integrity gap:
+  runtime estimator bytes were recorded but not asserted against the sealed
+  SHA-256, and physical outcome labels were ambiguous.
+- New red tests showed both gaps. The correction now verifies the inference
+  hash before manifest/raw access and maps physical results to `PASS` or
+  `FAIL_INCONCLUSIVE`; synthetic fixtures remain `SYNTHETIC_FIXTURE_ONLY`.
+- The full 21-test T012 suite passed in 21.642 seconds after the correction.
 
 CURRENT MILESTONE:
 
-- Separate physical recorder-reader-runner and raw contract are ready for
-  independent review. No physical production was launched.
+- Integrity correction implemented; complete regression verification and
+  independent re-review are pending. No physical production was launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -61,9 +68,9 @@ BLOCKERS:
 
 NEXT STEP:
 
-- Reviewer must inspect the contract, source pin, output schema, and fail-closed
-  cases before authorizing any physical recorder or run allocation.
+- Reviewer must verify the pre-load runtime source pin and unambiguous physical
+  decision mapping before authorizing any physical recorder or run allocation.
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: 6cf3d9289aeeb2d72c5392db7bd1fbfc2ae8c6e4 (physical adapter and contract)
+LATEST COMMIT: 6cf3d9281c7441438b92ec3982125e44d0d5562e (physical adapter and contract)

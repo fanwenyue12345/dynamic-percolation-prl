@@ -9,11 +9,13 @@ import sys
 import tempfile
 import unittest
 from typing import Optional
+from unittest import mock
 
 PACKAGE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE))
 
 from scripts import t012_physical_adapter as adapter  # noqa: E402
+from scripts import run_physical_t012 as runner  # noqa: E402
 from scripts.run_physical_t012 import run_manifest  # noqa: E402
 
 
@@ -87,6 +89,18 @@ def fixture_manifest(root: pathlib.Path, censored_run: Optional[int] = None) -> 
 
 
 class PhysicalAdapterTests(unittest.TestCase):
+    def test_runtime_estimator_hash_mismatch_stops_before_manifest_loading(self):
+        with tempfile.TemporaryDirectory(prefix="t012-raw-fixture-") as temporary:
+            root = pathlib.Path(temporary)
+            with mock.patch.object(runner, "_runtime_inference_sha256", return_value="0" * 64, create=True):
+                with self.assertRaisesRegex(adapter.ContractError, "runtime sealed estimator sha256 mismatch"):
+                    runner.run_manifest(root / "not-a-manifest.json", root / "out")
+            self.assertFalse((root / "out").exists())
+
+    def test_physical_result_mapping_is_explicit_without_raw_input(self):
+        self.assertEqual(runner.classify_physical_result("physical", True), "PASS")
+        self.assertEqual(runner.classify_physical_result("physical", False), "FAIL_INCONCLUSIVE")
+        self.assertEqual(runner.classify_physical_result("synthetic_raw_shaped_fixture", True), "SYNTHETIC_FIXTURE_ONLY")
     def test_valid_exact_manifest_builds_24_deterministic_run_packets(self):
         with tempfile.TemporaryDirectory(prefix="t012-raw-fixture-") as temporary:
             manifest = fixture_manifest(pathlib.Path(temporary))
@@ -121,7 +135,9 @@ class PhysicalAdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="t012-raw-fixture-") as temporary:
             root = pathlib.Path(temporary)
             decision = run_manifest(fixture_manifest(root, censored_run=201), root / "out")
-            self.assertEqual(decision["decision"], "NOT_ELIGIBLE_FOR_PRODUCTION")
+            self.assertEqual(decision["decision"], "SYNTHETIC_FIXTURE_ONLY")
+            self.assertEqual(decision["physical_result"], "SYNTHETIC_FIXTURE_ONLY")
+            self.assertFalse(decision["statistical_gates_pass"])
             self.assertEqual(decision["observed_failure"], "CENSORED_OR_UNDEFINED_CROSSING")
 
     def test_runner_emits_preregistered_audit_schema_for_raw_shaped_fixture(self):
@@ -129,6 +145,7 @@ class PhysicalAdapterTests(unittest.TestCase):
             root = pathlib.Path(temporary)
             decision = run_manifest(fixture_manifest(root), root / "out")
             self.assertEqual(decision["decision"], "SYNTHETIC_FIXTURE_ONLY")
+            self.assertEqual(decision["physical_result"], "SYNTHETIC_FIXTURE_ONLY")
             self.assertEqual(decision["bootstrap_seed"], 12011)
             self.assertEqual(decision["permutation_seed"], 12012)
             for name in ("manifest.json", "estimator_table.json", "bootstrap_draws.csv", "permutation_draws.csv", "source_hashes.json", "decision.json"):

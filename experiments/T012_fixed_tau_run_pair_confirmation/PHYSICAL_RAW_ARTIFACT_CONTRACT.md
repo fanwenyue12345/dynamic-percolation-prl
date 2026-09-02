@@ -68,7 +68,11 @@ does not discover files.
 imports the unchanged sealed estimator. For a valid uncensored input it writes
 the immutable manifest copy, estimator table, 10,000 fixed-seed bootstrap
 draws, 20,000 fixed-seed full permutations, seeds, raw/source hashes, and the
-`t012-decision-v1` decision. Synthetic fixtures are explicitly labelled
-`SYNTHETIC_FIXTURE_ONLY`, never a physical result. Malformed, missing, and
+`t012-decision-v1` decision. Before manifest access, the CLI verifies that the
+runtime bytes of `t012_inference.py` match its sealed SHA-256 pin. For physical
+inputs, both `decision` and `physical_result` are exactly `PASS` or
+`FAIL_INCONCLUSIVE` under the frozen gates. Synthetic fixtures are explicitly
+labelled `SYNTHETIC_FIXTURE_ONLY`, never a physical result. Malformed, missing, and
 hash-mismatched inputs terminate before estimator evaluation; censored inputs
-write only a fail-closed decision with the observed failure.
+write a fail-closed decision with `statistical_gates_pass: false` and the
+observed failure.

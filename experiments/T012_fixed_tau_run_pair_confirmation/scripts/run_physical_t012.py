@@ -15,7 +15,7 @@ from scripts.t012_inference import (
     full_permutation_pvalue, full_permutations,
 )
 from scripts.t012_physical_adapter import (
-    REQUIRED_IDS, RETURN_SPAN, SEALED_INFERENCE_SHA256, STRUCTURAL_SPAN,
+    ContractError, REQUIRED_IDS, RETURN_SPAN, SEALED_INFERENCE_SHA256, STRUCTURAL_SPAN,
     load_run_packets, validate_manifest,
 )
 
@@ -28,6 +28,27 @@ RUNNER = pathlib.Path(__file__).resolve()
 
 def _sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _runtime_inference_sha256() -> str:
+    """Return the bytes actually about to be imported by this runner."""
+    return _sha256(INFERENCE)
+
+
+def _assert_sealed_runtime_inference() -> None:
+    actual = _runtime_inference_sha256()
+    if actual != SEALED_INFERENCE_SHA256:
+        raise ContractError(
+            "runtime sealed estimator sha256 mismatch: "
+            f"expected {SEALED_INFERENCE_SHA256}, got {actual}"
+        )
+
+
+def classify_physical_result(data_class: str, statistical_gates_pass: bool) -> str:
+    """Map frozen gates to an unambiguous physical-result classification."""
+    if data_class == "synthetic_raw_shaped_fixture":
+        return "SYNTHETIC_FIXTURE_ONLY"
+    return "PASS" if statistical_gates_pass else "FAIL_INCONCLUSIVE"
 
 
 def _write_json(path: pathlib.Path, value: Any) -> None:
@@ -46,10 +67,15 @@ def _source_hashes(validated: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _decision_payload(observed: Any, data_class: str, failure: Optional[str] = None) -> dict[str, Any]:
+def _decision_payload(
+    observed: Any, data_class: str, statistical_gates_pass: bool,
+    failure: Optional[str] = None,
+) -> dict[str, Any]:
+    physical_result = classify_physical_result(data_class, statistical_gates_pass)
     return {
         "decision_schema": "t012-decision-v1",
-        "decision": "NOT_ELIGIBLE_FOR_PRODUCTION" if failure else ("SYNTHETIC_FIXTURE_ONLY" if data_class == "synthetic_raw_shaped_fixture" else "PENDING_STATISTICAL_GATES"),
+        "decision": physical_result,
+        "physical_result": physical_result,
         "input_data_class": data_class,
         "observed_rho_even": observed.rho_even,
         "observed_rho_odd": observed.rho_odd,
@@ -58,6 +84,7 @@ def _decision_payload(observed: Any, data_class: str, failure: Optional[str] = N
         "permutation_seed": PERMUTATION_SEED,
         "bootstrap_draws": 10_000,
         "full_permutations": 20_000,
+        "statistical_gates_pass": statistical_gates_pass,
         "structural_persistence_span": STRUCTURAL_SPAN,
         "return_persistence_span": RETURN_SPAN,
     }
@@ -65,6 +92,7 @@ def _decision_payload(observed: Any, data_class: str, failure: Optional[str] = N
 
 def run_manifest(manifest_path: pathlib.Path, output: pathlib.Path) -> dict[str, Any]:
     """Validate one manifest, invoke the unchanged estimator, and write audit data."""
+    _assert_sealed_runtime_inference()
     validated = validate_manifest(manifest_path)
     packets = load_run_packets(validated)
     output = output.resolve()
@@ -77,7 +105,9 @@ def run_manifest(manifest_path: pathlib.Path, output: pathlib.Path) -> dict[str,
     observed = evaluate_slots(packets, REQUIRED_IDS, STRUCTURAL_SPAN, RETURN_SPAN)
     _write_json(output / "estimator_table.json", {"estimates": [item.__dict__ for item in observed.estimates]})
     if observed.failure:
-        decision = _decision_payload(observed, validated["manifest"]["data_class"], observed.failure)
+        decision = _decision_payload(
+            observed, validated["manifest"]["data_class"], False, observed.failure,
+        )
         _write_json(output / "decision.json", decision)
         return decision
 
@@ -102,17 +132,16 @@ def run_manifest(manifest_path: pathlib.Path, output: pathlib.Path) -> dict[str,
     lower_even = None if failures else sorted(draw.rho_even for draw in bootstrap if draw.rho_even is not None)[249]
     lower_odd = None if failures else sorted(draw.rho_odd for draw in bootstrap if draw.rho_odd is not None)[249]
     statistical_pass = not failures and observed.rho_even is not None and observed.rho_odd is not None and observed.rho_even >= .40 and observed.rho_odd >= .40 and lower_even is not None and lower_odd is not None and lower_even > 0.0 and lower_odd > 0.0 and p_even <= .025 and p_odd <= .025
-    decision = _decision_payload(observed, validated["manifest"]["data_class"])
+    decision = _decision_payload(
+        observed, validated["manifest"]["data_class"], statistical_pass,
+    )
     decision.update({
         "bootstrap_lower_95_even": lower_even,
         "bootstrap_lower_95_odd": lower_odd,
         "bootstrap_undefined_draws": len(failures),
         "full_permutation_p_even": p_even,
         "full_permutation_p_odd": p_odd,
-        "statistical_gates_pass": statistical_pass,
     })
-    if validated["manifest"]["data_class"] == "physical":
-        decision["decision"] = "ELIGIBLE_FOR_INDEPENDENT_PRODUCTION_REVIEW" if statistical_pass else "NOT_ELIGIBLE_FOR_PRODUCTION"
     _write_json(output / "decision.json", decision)
     return decision
 
@@ -127,7 +156,7 @@ def main() -> int:
     except (ValueError, OSError) as error:
         parser.error(str(error))
     print(json.dumps(decision, sort_keys=True))
-    return 0 if decision["decision"] in {"SYNTHETIC_FIXTURE_ONLY", "ELIGIBLE_FOR_INDEPENDENT_PRODUCTION_REVIEW"} else 1
+    return 0 if decision["decision"] in {"SYNTHETIC_FIXTURE_ONLY", "PASS"} else 1
 
 
 if __name__ == "__main__":
