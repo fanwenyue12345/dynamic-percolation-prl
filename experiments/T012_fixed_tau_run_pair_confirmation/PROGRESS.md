@@ -2,7 +2,7 @@
 
 TASK: T012_fixed_tau_run_pair_confirmation synthetic-only preflight
 
-STATUS: RUNNING
+STATUS: COMPLETED
 
 LAST UPDATE: 2026-09-03
 
@@ -20,27 +20,30 @@ COMPLETED MILESTONES:
   decision failure, and a fixed PCG-XSL-RR reference vector.
 - The corrected 14-test suite passes in 14.595 seconds before the complete
   artifact regeneration gate.
+- The corrected complete 10,000-bootstrap and 20,000-full-permutation gate
+  ran twice in 14.253524708 seconds, producing 77 artifacts per tree with
+  byte-identical hashes.
 
 CURRENT MILESTONE:
 
-- Regenerate and hash the complete two-run synthetic preflight using the
-  corrected pair kernel and PCG stream.
+- Corrected synthetic preflight delivered for independent review.
 
 CURRENT NUMERICAL RESULT:
 
-- Unit-level synthetic contract only: all 14 tests pass. The complete corrected
-  performance and byte-identical result is pending regeneration.
+- Synthetic positive fixture: rho_E=rho_O=1, lower bootstrap bounds=1,
+  full-permutation p_E=p_O=1/20001, and zero undefined bootstrap draws. The
+  pair-aware, PCG-corrected two-run tree is byte-identical. These values are
+  fixture validation only, not physical evidence.
 
 BLOCKERS:
 
-- Gate D remains INCONCLUSIVE until the corrected complete performance and
-  byte-identical artifact evidence is independently reviewed.
+- Gate D remains INCONCLUSIVE until independent review of the corrected
+  synthetic preflight; no production authorization is implied.
 
 NEXT STEP:
 
-- Run the complete corrected synthetic preflight twice, commit/push its exact
-  artifacts and hashes, then request independent review.
+- Independent reviewer assesses the corrected synthetic-only evidence.
 
 GIT BRANCH: agent/physics-research-codex/2eb8e01cdca7
 
-LATEST COMMIT: pending correction-fixture commit
+LATEST COMMIT: pending corrected-artifact commit

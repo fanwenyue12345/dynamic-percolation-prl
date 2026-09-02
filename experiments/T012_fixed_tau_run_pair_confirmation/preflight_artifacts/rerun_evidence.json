@@ -2,11 +2,11 @@
   "artifact_count": 77,
   "byte_identical": true,
   "first_hashes": {
-    "bootstrap_draws.csv": "2de0ae795d5ef7e5c840d47ec650756a93f62efa02c7f13187ec364057acf1bc",
+    "bootstrap_draws.csv": "0ef5f6d9d9234c683c9dd95553a3c6acb92a792f5978d2bd49dca44b4c869cf0",
     "decision.json": "0fb1687a474fa03a150683924abc9899ebf48a0f52f8830fc60d3efd65154386",
     "estimator_table.json": "be02eff458d82564fab30eb82eb1d26653eb4aeb767c5456e989590d01381c28",
     "manifest.json": "924ac4e1ab48203d431896a9d2dc4b6412699281904c1c02f0c7488309551ecf",
-    "permutation_draws.csv": "547174dbd32357647f70f164a721977a37d3ef6a8b9cc5c73fb25459455126e0",
+    "permutation_draws.csv": "9d3f5553838a44f5436709847778ae3c7e12d3fa08163eaa0b5d6e50df27a64a",
     "synthetic_raw/run201/metadata.json": "44153bc0ce88d002680c06ebc6e313df6ea458dec6814f0ace4b3de66dc4fb3d",
     "synthetic_raw/run201/probe_masks.bin": "8e44b3ce67c5e529faaf5937fd539d1b8c5f9fdb7d61e2b0f3e3231b5f89ebe4",
     "synthetic_raw/run201/velocities.bin": "4cce878da82542892246090ac9151257c4c41c3eb6e2f9a920a5ec77af997cfb",
@@ -81,11 +81,11 @@
     "synthetic_raw/run224/velocities.bin": "4515a59ed4fd9dbe15ed9590084c33cd6960b6f71f514112edef63aae3a5ff14"
   },
   "second_hashes": {
-    "bootstrap_draws.csv": "2de0ae795d5ef7e5c840d47ec650756a93f62efa02c7f13187ec364057acf1bc",
+    "bootstrap_draws.csv": "0ef5f6d9d9234c683c9dd95553a3c6acb92a792f5978d2bd49dca44b4c869cf0",
     "decision.json": "0fb1687a474fa03a150683924abc9899ebf48a0f52f8830fc60d3efd65154386",
     "estimator_table.json": "be02eff458d82564fab30eb82eb1d26653eb4aeb767c5456e989590d01381c28",
     "manifest.json": "924ac4e1ab48203d431896a9d2dc4b6412699281904c1c02f0c7488309551ecf",
-    "permutation_draws.csv": "547174dbd32357647f70f164a721977a37d3ef6a8b9cc5c73fb25459455126e0",
+    "permutation_draws.csv": "9d3f5553838a44f5436709847778ae3c7e12d3fa08163eaa0b5d6e50df27a64a",
     "synthetic_raw/run201/metadata.json": "44153bc0ce88d002680c06ebc6e313df6ea458dec6814f0ace4b3de66dc4fb3d",
     "synthetic_raw/run201/probe_masks.bin": "8e44b3ce67c5e529faaf5937fd539d1b8c5f9fdb7d61e2b0f3e3231b5f89ebe4",
     "synthetic_raw/run201/velocities.bin": "4cce878da82542892246090ac9151257c4c41c3eb6e2f9a920a5ec77af997cfb",

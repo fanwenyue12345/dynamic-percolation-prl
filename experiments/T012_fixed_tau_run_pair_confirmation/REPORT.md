@@ -33,11 +33,15 @@ byte-identical rerun evidence.
 
 ## Preflight result
 
-The synthetic positive fixture passed all statistical gates in both parities:
+The corrected synthetic positive fixture passed all statistical gates in both
+parities:
 `rho_E=rho_O=1`, lower bootstrap bounds `=1`, and full-permutation
 `p_E=p_O=1/20001`, with zero retained undefined draws. The two complete output
-trees have identical hashes. The recorded one-process end-to-end time was
-72.80604725 seconds, below 30 minutes.
+trees have 77 artifacts each and identical hashes. The recorded one-process
+end-to-end time was 14.253524708 seconds, below 30 minutes. The corrected
+contract suite has 14 tests, including the asymmetric duplicate-slot donor
+kernel, single-ID and censored retained failures, anti-paired decision failure,
+and fixed PCG-XSL-RR vector/full-permutation validity checks.
 
 ## Interpretation and limitation
 
