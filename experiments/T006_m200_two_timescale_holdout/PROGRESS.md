@@ -11,8 +11,9 @@ COMPLETED MILESTONES:
 - Inspected the documented projected-dynamics / confined-exploration hypothesis and retained only a finite-horizon return-memory test.
 - Frozen a static geometry input, additive-rate primary predictor, equal-parameter common-clock null, independent-run bootstrap, and binary PASS/FAIL rule before any static or held-out raw trajectories.
 - Added test-first unit coverage for the primary and null predictor arithmetic.
+- Preregistered recorder/analysis boundary committed and pushed before any T006 raw trajectory generation.
 
-CURRENT MILESTONE: Commit and push preregistered recorder/analysis boundary before trajectory generation.
+CURRENT MILESTONE: Generate the frozen static and independently seeded held-out cohorts.
 
 CURRENT NUMERICAL RESULT: None; no T006 static or `tau_bond=200` held-out trajectory has been generated.
 
@@ -22,4 +23,4 @@ NEXT STEP: Generate the frozen static and independently seeded held-out cohorts,
 
 GIT BRANCH: agent/physics-research-codex/b8f3c0d0396d-1788322310
 
-LATEST COMMIT: 21474e35ed61b522359490191e20a394f584feae
+LATEST COMMIT: 3e5ee75
