@@ -1,0 +1,7 @@
+{
+  "p038_size_agree": false,
+  "p050_size_agree": false,
+  "overall_size_agree": false,
+  "recommendation": "Use M200 for all subsequent scientific tests; M100 is insufficient for the production mechanism.",
+  "t004_scope": "T004 remains accepted only within its frozen temporal-surrogate scope; this audit does not restore the fixed-probe predictor."
+}

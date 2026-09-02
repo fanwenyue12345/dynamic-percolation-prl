@@ -1,0 +1,13 @@
+condition,M,p,metric,observed,ci95_low_uncensored,ci95_high_uncensored,bootstrap_censored
+M100_p038,100,0.38,t_struct,82,80,85,0
+M100_p038,100,0.38,t_ret_even,40,40,42,0
+M100_p038,100,0.38,t_ret_odd,17,15,19,0
+M200_p038,200,0.38,t_struct,83,82,84,0
+M200_p038,200,0.38,t_ret_even,40,38,42,0
+M200_p038,200,0.38,t_ret_odd,17,15,19,0
+M100_p050,100,0.5,t_struct,82,81,83,0
+M100_p050,100,0.5,t_ret_even,24,22,30,0
+M100_p050,100,0.5,t_ret_odd,7,7,7,0
+M200_p050,200,0.5,t_struct,82,81,82,0
+M200_p050,200,0.5,t_ret_even,28,24,30,0
+M200_p050,200,0.5,t_ret_odd,7,7,9,0

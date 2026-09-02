@@ -47,7 +47,7 @@ def read_reduced(path: Path, n_runs: int, max_lag: int):
                     raise ValueError(f"invalid structural reduced row in {path}")
                 structural[source][target][lag] = value
             elif row["kind"] == "velocity":
-                if target != 0 or velocity[source][lag] is not None:
+                if target != -1 or velocity[source][lag] is not None:
                     raise ValueError(f"invalid velocity reduced row in {path}")
                 velocity[source][lag] = value
             else:
