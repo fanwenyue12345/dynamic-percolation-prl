@@ -1,8 +1,8 @@
 # T012 progress
 
-TASK: T012_fixed_tau_run_pair_confirmation synthetic-only preflight
+TASK: T012_fixed_tau_run_pair_confirmation physical production readiness audit
 
-STATUS: COMPLETED
+STATUS: BLOCKED
 
 LAST UPDATE: 2026-09-03
 
@@ -23,10 +23,17 @@ COMPLETED MILESTONES:
 - The corrected complete 10,000-bootstrap and 20,000-full-permutation gate
   ran twice in 14.253524708 seconds, producing 77 artifacts per tree with
   byte-identical hashes.
+- The independently reviewed sealed commit `27ab949b351f21376938f72166f99c0a38c536f6`
+  was materialized without modification and inspected for the authorized
+  physical-production interface.
+- The audit confirmed that the sealed package contains only the synthetic
+  preflight runner and its 72 synthetic fixture files; it contains neither a
+  physical raw-data reader nor a production command that constructs physical
+  `RunPacket` inputs for the estimator.
 
 CURRENT MILESTONE:
 
-- Corrected synthetic preflight delivered for independent review.
+- Production readiness audit completed; no physical production was launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -34,16 +41,25 @@ CURRENT NUMERICAL RESULT:
   full-permutation p_E=p_O=1/20001, and zero undefined bootstrap draws. The
   pair-aware, PCG-corrected two-run tree is byte-identical. These values are
   fixture validation only, not physical evidence.
+- No T012 physical raw manifest, crossing, bootstrap, permutation, or decision
+  value exists.
 
 BLOCKERS:
 
-- Gate D remains INCONCLUSIVE until independent review of the corrected
-  synthetic preflight; no production authorization is implied.
+- The reviewed source explicitly declares itself synthetic-only and exposes no
+  physical-input reader. The preflight runner itself writes fabricated raw
+  records and cannot be pointed at physical paths. Constructing physical
+  `RunPacket`s, generating raw records, or emitting the requested production
+  artifacts would require a new production runner/loader and an artifact schema
+  that were not frozen or independently reviewed. The current instruction
+  forbids that source change.
 
 NEXT STEP:
 
-- Independent reviewer assesses the corrected synthetic-only evidence.
+- Reviewer must either provide/identify the separately sealed physical runner
+  and artifact contract, or explicitly authorize an implementation-and-review
+  step before any irreversible raw production.
 
-GIT BRANCH: agent/physics-research-codex/2eb8e01cdca7
+GIT BRANCH: agent/physics-research-codex/4b4d928b9cc6
 
-LATEST COMMIT: 90ded671a10662fa8295ada0d3d8a296bdb34023
+LATEST COMMIT: 27ab949b351f21376938f72166f99c0a38c536f6
