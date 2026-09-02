@@ -1,0 +1,20 @@
+{
+  "task": "T004 paired temporal-surrogate intervention",
+  "source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "M": 100,
+  "p": 0.38,
+  "gamma": 1,
+  "tau_bond": 100,
+  "n_walkers": 64,
+  "burn_in_steps": 512,
+  "record_length": 1024,
+  "max_lag": 512,
+  "probe_spacing": 10,
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20260902,
+  "outer_replicate": "paired_run_id",
+  "surrogate": "seeded_fisher_yates_derangement_of_all_full_frames",
+  "structural_bootstrap_min_fraction": 0.8,
+  "return_bootstrap_min_fraction": 0.8
+}

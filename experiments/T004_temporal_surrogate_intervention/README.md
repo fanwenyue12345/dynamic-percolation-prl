@@ -1,0 +1,54 @@
+# T004 paired temporal-surrogate intervention — preregistration
+
+## Scientific question
+
+At fixed renewal time `tau_bond=100`, is the temporal ordering of otherwise
+identical full bond-network frames necessary for the fixed-probe memory and
+parity-resolved return-memory persistence observed in T003?
+
+## Frozen intervention
+
+For each of eight run IDs, generate a post-burn-in sequence of 1,024 complete
+periodic bond frames at `M=100`, `p=0.38`, and `gamma=1`.  The chronological
+arm moves walkers through the frames in their generated order.  The surrogate
+arm moves cloned walkers through a deterministic seeded Fisher--Yates
+derangement of exactly the same frames.  Each arm therefore sees each spatial
+configuration exactly once.  Both arms start from the same positions and use
+the same pre-generated uniform movement decisions, one per walker per frame.
+
+The raw runner writes the frame sequence, permutation, both velocity records,
+and metadata before reduction.  It refuses to overwrite an existing raw run.
+
+## Analysis
+
+T003's degree-normalized, five-component probe kernel; all-distinct-run null;
+parity-separated smoothed return envelopes; persistence rules; and
+right-censoring are reused without modification.  The outer unit is the paired
+run ID.  Every one of 2,000 bootstrap draws uses the same run-ID
+multiplicities in chronological and surrogate arms, and recomputes each arm's
+cross-run structural null.
+
+## Pre-registered signature
+
+The temporal-necessity signature is reported only when (i) chronological
+structural decay is uncensored and the surrogate has `t_struct=1`; (ii)
+surrogate structural decay is lower in at least 0.80 of paired bootstrap draws;
+and (iii) both parity-resolved surrogate return times are lower jointly in at
+least 0.80 of paired bootstrap draws.  All observed times and censoring are
+reported regardless of this outcome.
+
+This nonphysical temporal surrogate is evidence only about temporal structural
+persistence under this intervention.  It does not establish a complete causal
+mechanism, escape, topology change, or asymptotic diffusion.
+
+## Raw data boundary and reproduction
+
+Raw files in `data/raw/` are ignored by Git.  Versioned provenance records
+their SHA-256 values, dimensions, seeds, and source identity; byte-level audit
+requires delivery of the raw directories.  After the preregistration commit,
+reproduce with:
+
+```bash
+bash experiments/T004_temporal_surrogate_intervention/run_pilot.sh
+python3 -m unittest experiments/T004_temporal_surrogate_intervention/tests/test_t004_analysis.py -v
+```
