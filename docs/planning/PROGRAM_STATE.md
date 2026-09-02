@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-01
+Last updated: 2026-09-02
 
 ## Validated foundations
 
@@ -15,11 +15,11 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is ready to be separately scoped. Its protocol must pre-register an observable and a null/control comparison that distinguishes structural memory from the finite-time transport reconstruction already validated in T002. It must use independent-run uncertainty and may not use the T002 finite-time PASS as evidence for \(D_\infty\), escape, or structural memory.
+**T008 — local incident-bond causal intervention: terminal FAIL; route closed.** The independently reviewed outcome at `dbfbdd798fcb984a593cbf20a8474027b77e7422` is technically valid and follows the frozen local event definition, selected-bond-only no-op, matched future-RNG schedule, run-ID bootstrap, and two-\(\tau\) decision rule. Its scientific result is a preregistered negative outcome.
 
-Before a Gate-2 claim can be evaluated, the new task must define its structural observable, its renewal-matched null, its analysis horizon, and its acceptance criterion. The frozen-network and dynamic controls remain controls rather than exact numerical identities or asymptotic transport results.
+Within the exact T008 production regime (`M=200`, `p=0.50`, `gamma=1`, \(\tau_{\rm bond}=100,200\), `H=64`), a local one-step-kernel gain/loss does **not** exhibit the preregistered sign-definite paired endpoint response. The local-neutral control is exactly null; gain and loss means have the opposite signs to the proposed directions at both \(\tau\) values. This is not merely an underpowered positive claim.
 
-No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been evaluated or interpreted.
+This result does **not** establish local causal transport enhancement or suppression, the effective-renewal causal mechanism, or an explanation of the \(\alpha(t)\) valley. It also does not generalize to untested parameters, horizons, or observables. The effective-renewal causal-mechanism route is closed without a substitute experiment: no replacement causal test, parameter scan, horizon change, endpoint change, or manuscript mechanism integration is authorized.
 
 ## T002 production-data provenance requirement
 
