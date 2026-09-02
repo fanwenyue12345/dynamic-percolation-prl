@@ -1,0 +1,2 @@
+run_id,walker_count,completed_episode_count,censored_episode_count,censoring_fraction,duration_q10,duration_q50,duration_q90,wall_seconds
+1,32,1979,32,0.0159125,209.8,856,3513.2,0.0975185

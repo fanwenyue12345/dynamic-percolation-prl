@@ -1,6 +1,6 @@
 TASK: T010_cluster_episode_escape_transport
 
-STATUS: RUNNING
+STATUS: REVIEW
 
 LAST UPDATE: 2026-09-02 Asia/Shanghai
 
@@ -8,15 +8,16 @@ COMPLETED MILESTONES:
 
 - M0 — The authorized T010 scope and the closed T007/T008/T009 boundaries were reconstructed from the controller issue.
 - M1 — Implemented an opt-in simulator-consistent frozen-component episode clock. Periodic toy tests cover bond opening, closing, immediate exit, delayed exit, re-entry, periodic-boundary membership, censoring, and off-by-one timing. The full D001/T010 simulator suite passes with episode mode disabled and enabled.
+- M2 — Completed the permitted outcome-blind scout at tau=1000 and 10000 with four independent run IDs per condition. Frozen the common horizon, sampling plan, censoring treatment, uncertainty unit, correlation regularization, direct-D window, and PASS/FAIL rule before production outcomes.
 
-CURRENT MILESTONE: Run the permitted outcome-blind two-\(\tau\) scout and freeze the Phase-B protocol.
+CURRENT MILESTONE: Independent review of the frozen Phase-B protocol; production is explicitly not started.
 
-CURRENT NUMERICAL RESULT: No transport outcome has been calculated. The test suite has nine passing tests, including five episode-clock toy cases and output-format tests.
+CURRENT NUMERICAL RESULT: Blind scout only: mean censoring is 0.00271 (tau=1000) and 0.01578 (tau=10000). No transport outcome has been calculated. The test suite has nine passing tests, including five episode-clock toy cases and output-format tests.
 
 BLOCKERS: None.
 
-NEXT STEP: Aggregate only episode count, completed-duration quantiles, censoring fraction, initial-cluster-size histogram, and wall-clock cost from the scout; use these to fix the horizon and sampling design.
+NEXT STEP: Reviewer audits the time indexing, censoring, run-level uncertainty plan, and diffusion closure before any Phase-B production command.
 
 GIT BRANCH: `agent/physics-research-codex/0a0b532f1984`
 
-LATEST COMMIT: pending first T010 recorder milestone commit
+LATEST COMMIT: pending scout/preregistration milestone commit
