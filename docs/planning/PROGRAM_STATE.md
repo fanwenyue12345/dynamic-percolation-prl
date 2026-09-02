@@ -34,15 +34,36 @@ were varied only by \(\tau_{\rm bond}\).  It therefore does not establish a
 general structural-memory mechanism, escape, topology-change control, or
 asymptotic diffusion.
 
-**Next decisive gate:** preregister and run the smallest fixed-clock density
-control at \(\tau_{\rm bond}=50\), retaining the frozen probe/null, parity
-separation, run-ID bootstrap, and \(M=100\) protocol.  Add the planned
-\(p=0.32\) and \(p=0.44\) conditions (eight independent run IDs each) to the
-existing \(p=0.38\) reference.  Its acceptance analysis must be specified
-before trajectories are generated and must test whether a structural/return
-association remains when the shared renewal clock is held fixed.  A null or
-discordant result narrows the manuscript back to the established
-correlation-level statement rather than invalidating T001/D001/T002.
+**Gate 3 — fixed-clock density control:** independently reviewed on
+`agent/physics-research-codex/8d586b1e25df` (commit `f12c70a`).  With
+\(\tau_{\rm bond}=50\), \(M=100\), and the frozen T003 probe/null, the
+pre-registered three-density criterion was not supported.  At
+\(p=(0.32,0.38,0.44)\), the observed times are
+\(t_{\rm struct}=(42,42,40)\), \(t_{\rm ret,even}=(28,24,20)\), and
+\(t_{\rm ret,odd}=(17,11,9)\).  The structural rank is undefined because
+of the \(p=0.32/0.38\) tie, while the two return ranks agree; the frozen
+joint matching-rank support is \(0.102\), below the pre-registered \(0.80\)
+threshold.  All 24 raw records, including the retained T003 reference, and
+all three reductions were independently byte-verified.
+
+The selected fixed-probe structural memory time is therefore **NOT SUPPORTED**
+as a robust fixed-clock predictor of the parity-resolved return-memory times.
+T003 remains a valid renewal-sequence correlation, but it cannot be promoted
+to a quantitative structural-control mechanism.  This negative control does
+not invalidate T001, D001, or T002, and it does not prove that every possible
+structural observable is irrelevant.
+
+## Human decision gate — PRL research direction
+
+No validated central mechanism remains that is both discriminating and
+PRL-level: the surviving T003 result is an expected shared-clock correlation,
+and T004 rejects its fixed-clock extension.  Do not launch additional density
+or system-size scans, or replace the observable post hoc, to repair this
+outcome.  A credible route back to PRL requires a new, independently motivated
+and pre-registered causal/mechanistic intervention rather than an incremental
+robustness test.  The researcher must decide whether to authorize that
+substantive pivot or to stop the present PRL-mechanism program; no manuscript
+integration is currently justified.
 
 ## T002 production-data provenance requirement
 
