@@ -9,15 +9,17 @@ LAST UPDATE: 2026-09-02
 COMPLETED MILESTONES:
 
 - Fixed scientific scope, conditions, burn-in rationale, censoring, and scale decision rule before trajectory generation.
+- Frozen and pushed the tested recorder/reducer/configuration boundary before trajectories.
+- Generated the overwrite-protected M100_p038 run-01 smoke record; metadata and expected 200,000-byte probe / 256,000-byte velocity streams validated.
 
-CURRENT MILESTONE: Commit and push the tested recorder/reducer and provenance boundary before trajectories.
+CURRENT MILESTONE: Generate the remaining independent raw records and reduce all four conditions.
 
-CURRENT NUMERICAL RESULT: No trajectories generated; no result claimed.
+CURRENT NUMERICAL RESULT: Smoke record only; no condition or scale result claimed.
 
 BLOCKERS: None.
 
-NEXT STEP: Run the one-condition overwrite-protected smoke recorder after the frozen protocol commit.
+NEXT STEP: Complete the remaining 31 raw records without overwrite, reduce at max_lag=1000, and aggregate run-ID uncertainty.
 
 GIT BRANCH: agent/physics-research-codex/79225742b487
 
-LATEST COMMIT: uncommitted preregistration
+LATEST COMMIT: aa24d47 (frozen T005 protocol)
