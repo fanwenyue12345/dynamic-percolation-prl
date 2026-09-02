@@ -1,0 +1,96 @@
+#!/bin/bash
+# localmc_pbc.sub — SLURM batch script for ONE (M, p, mode, tau, gamma) combination
+# Called by submit_sweep.sh via sbatch --array=1-N_RUNS
+#
+# Environment variables expected (exported by submit_sweep.sh):
+#   m             lattice size
+#   p             bond probability
+#   mode          mode label (slow/medium/fast1/fast/custom)
+#   tau           local MC update interval
+#   gamma         MC rate factor
+#   runs_dir      output base directory
+#   max_time      total simulation steps  (default: 100000000)
+#   n_particles   number of walkers       (default: 1000)
+#   linear_cutoff linear segment upper bound (default: 256)
+#   log_samples   number of log-spaced points after cutoff (default: 800)
+#
+# SLURM_ARRAY_TASK_ID is used as run index (1-based).
+
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+
+set -euo pipefail
+
+cd "${SLURM_SUBMIT_DIR}"
+
+# ── defaults ──
+m=${m:-500}
+p=${p:-0.500}
+mode=${mode:-custom}
+tau=${tau:-1000}
+gamma=${gamma:-1}
+runs_dir=${runs_dir:-$(realpath -m ./outputs_dynamic_mu)}
+max_time=${max_time:-100000000}
+n_particles=${n_particles:-1000}
+linear_cutoff=${linear_cutoff:-256}
+log_samples=${log_samples:-800}
+do_gs=${do_gs:-0}
+do_mmsd=${do_mmsd:-0}
+do_emsd=${do_emsd:-0}
+gs_rmax_factor=${gs_rmax_factor:-5.0}
+gs_rmax_exp=${gs_rmax_exp:-0.5}
+gs_log_bins=${gs_log_bins:-1}
+gs_n_origins=${gs_n_origins:-10000}
+gs_n_lags=${gs_n_lags:-30}
+gs_max_live=${gs_max_live:-50}
+
+RUN_IDX="${SLURM_ARRAY_TASK_ID:-1}"
+JOB_TAG="localmc_pbc-M${m}-p${p}-mode${mode}-tau${tau}-gamma${gamma}"
+
+echo "# [$(date)] JOBID=${SLURM_JOB_ID}  TASK=${RUN_IDX}"
+echo "# M=${m}, p=${p}, mode=${mode}, tau=${tau}, gamma=${gamma}, run=${RUN_IDX}"
+echo "# runs_dir=${runs_dir}  max_time=${max_time}  n_particles=${n_particles}  linear_cutoff=${linear_cutoff}  log_samples=${log_samples}"
+
+# ── select binary ──
+WORKDIR="${repo_root:-${SLURM_SUBMIT_DIR}}"
+GNU_BIN="${WORKDIR}/build/gnu-linux/localmc_pbc"
+INTEL_BIN="${WORKDIR}/build/intel-linux/localmc_pbc"
+INTEL_SIF="${LATTICE_INTEL_SIF:-/home/containers/intel/intel-farfalla.sif}"
+
+if [ -x "${INTEL_BIN}" ] && [ -f "${INTEL_SIF}" ]; then
+    echo "# using Intel build"
+    BIN_CMD="apptainer exec ${INTEL_SIF} ${INTEL_BIN}"
+elif [ -x "${GNU_BIN}" ]; then
+    echo "# using GNU build"
+    BIN_CMD="${GNU_BIN}"
+else
+    echo "[error] No binary found. Run: bash build.sh" >&2
+    exit 1
+fi
+
+# ── build optional flags ──
+OPT_FLAGS=""
+[ "${do_emsd}" != "1" ] && OPT_FLAGS="${OPT_FLAGS} --no-emsd"
+[ "${do_mmsd}" = "1" ] && OPT_FLAGS="${OPT_FLAGS} --do-mmsd"
+if [ "${do_gs}" = "1" ]; then
+    OPT_FLAGS="${OPT_FLAGS} --do-gs"
+    OPT_FLAGS="${OPT_FLAGS} --gs-rmax-factor ${gs_rmax_factor} --gs-rmax-exp ${gs_rmax_exp}"
+    OPT_FLAGS="${OPT_FLAGS} --gs-origins ${gs_n_origins} --gs-lags ${gs_n_lags} --gs-max-live ${gs_max_live}"
+    [ "${gs_log_bins}" = "1" ] && OPT_FLAGS="${OPT_FLAGS} --gs-log-bins"
+fi
+
+# ── run ──
+srun ${BIN_CMD} \
+    --m "${m}" \
+    --p "${p}" \
+    --mode "${mode}" \
+    --tau "${tau}" \
+    --gamma "${gamma}" \
+    --run "${RUN_IDX}" \
+    --runs-dir "${runs_dir}" \
+    --max-time "${max_time}" \
+    --n-particles "${n_particles}" \
+    --linear-cutoff "${linear_cutoff}" \
+    --log-samples "${log_samples}" \
+    ${OPT_FLAGS}
