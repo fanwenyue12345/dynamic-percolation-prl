@@ -10,13 +10,13 @@ COMPLETED MILESTONES:
 
 - Fixed scientific scope, conditions, burn-in rationale, censoring, and scale decision rule before trajectory generation.
 
-CURRENT MILESTONE: Freeze tested recorder/reducer and provenance boundary before trajectories.
+CURRENT MILESTONE: Commit and push the tested recorder/reducer and provenance boundary before trajectories.
 
 CURRENT NUMERICAL RESULT: No trajectories generated; no result claimed.
 
 BLOCKERS: None.
 
-NEXT STEP: Test and implement the parameterized T003-derived recorder/analysis workflow, then freeze it in Git before any raw generation.
+NEXT STEP: Run the one-condition overwrite-protected smoke recorder after the frozen protocol commit.
 
 GIT BRANCH: agent/physics-research-codex/79225742b487
 

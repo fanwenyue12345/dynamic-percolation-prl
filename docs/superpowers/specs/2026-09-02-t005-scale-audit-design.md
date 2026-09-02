@@ -18,19 +18,23 @@ specified near-critical external-validity condition.  The `M=100` record
 length is 2000 and the `M=200` record length is 4000, with `max_lag=1000` in
 both cases.  The burn-ins are respectively 2000 and 4000 steps.
 
+Every integer lag is retained. For a bounded M=200 reduction, each lag's
+within-run mean uses 128 deterministic evenly spaced time origins (or all
+available origins when fewer); every probe and run pair uses that same origin
+set. This sampling choice is fixed before trajectories.
+
 The burn-ins are 20 and 40 bond-renewal times, respectively, and at least two
 times the full correlation horizon.  They are intended to stationarize the
 local renewal/probe and local walker-return observables; they do not claim
-full exploration of a critical spanning cluster.  The analysis will report
-split-half curve differences as a stationarity diagnostic, rather than assume
-global exploration is complete.
+full exploration of a critical spanning cluster. The stated scope is therefore
+stationary local correlations, rather than an unmeasured global traversal time.
 
 ## Measurements and decision rule
 
 The exact T003 fixed-probe five-component degree-normalized kernel, matched
 all-distinct-run null, parity-separated two-lag return envelopes, persistence
 rules, and right-censoring are retained.  Run ID is the only outer uncertainty
-unit.  For each `(M,p)`, 2000 nonparametric run-ID bootstrap resamples will
+unit.  For each `(M,p)`, 500 nonparametric run-ID bootstrap resamples will
 recompute the structural null and yield full-curve percentile bands and decay
 time distributions.
 

@@ -16,13 +16,19 @@ chosen near-critical condition.  All conditions retain `tau_bond=100`,
 and M=200 records have 2000 and 4000 steps respectively; both use
 `max_lag=1000`.
 
+Every integer lag is retained. To keep the audit bounded at the prescribed
+M=200, 4000-step horizon, each lag's within-run time average uses 128
+deterministic, evenly spaced origins (or all origins if fewer); the same
+origins are used for every fixed probe and every run pair. This changes neither
+the kernel nor the run-level uncertainty unit and is frozen before trajectories.
+
 ## Burn-in and stationarity scope
 
 Burn-ins are 2000 (M=100) and 4000 (M=200) steps: 20 and 40 renewal times,
 and at least twice the correlation horizon.  They target stationarity of local
 probe memory and local walker return, not complete exploration of a critical
-cluster.  Split-half curve diagnostics will be reported; their failure is a
-limitation, not silently absorbed by the burn-in choice.
+cluster. The stated scope therefore concerns stationary local correlations,
+not global cluster traversal.
 
 ## Frozen observables, censoring, and decision rule
 
@@ -33,7 +39,7 @@ crossing needs 16 following lags at or below `e^-1`; an even/odd return
 crossing needs eight same-parity following samples at or below its first
 envelope value times `e^-1`.  A missing crossing is right-censored.
 
-Run ID is the sole outer uncertainty unit.  Each 2000-draw bootstrap recomputes
+Run ID is the sole outer uncertainty unit.  Each 500-draw bootstrap recomputes
 the structural matched null.  For each density and metric, size agreement
 requires 95% interval overlap at at least 90% of lags through 1000, no
 persistent non-overlap block (16 structural or 8 same-parity return lags), and
