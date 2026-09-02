@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/scripts/t012_inference.py",
+      "sha256": "3be67d18272728e1b1d0163a8706faea7b90a989fa4e6ade3959031921cee18a"
+    },
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/scripts/run_synthetic_preflight.py",
+      "sha256": "b47df19ff11a17f745352eb88b39dfcf6bc4a5b93f714e913bf23ec8ddf85421"
+    },
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/tests/test_t012_inference.py",
+      "sha256": "8edd9bef547b459accbd49a40e922f6918c92b249d218fdec22d13bfd495efd4"
+    },
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/tests/test_preflight_runner.py",
+      "sha256": "c1fcde1321c3025895d4298633d912e5761b08223c4e2317c64a0bc3e49ac759"
+    }
+  ]
+}

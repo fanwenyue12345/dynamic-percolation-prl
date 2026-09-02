@@ -1,0 +1,9 @@
+{
+  "cpu_count": 10,
+  "elapsed_seconds": 14.253524707999999,
+  "limit_seconds": 1800,
+  "platform": "macOS-10.16-x86_64-i386-64bit",
+  "python": "3.9.1 (v3.9.1:1e5d33e9b9, Dec  7 2020, 12:10:52) \n[Clang 6.0 (clang-600.0.57)]",
+  "single_analysis_process": true,
+  "within_limit": true
+}

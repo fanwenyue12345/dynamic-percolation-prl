@@ -1,0 +1,15 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_lower_95_even": 1.0,
+  "bootstrap_lower_95_odd": 1.0,
+  "bootstrap_seed": 12011,
+  "bootstrap_undefined_draws": 0,
+  "decision": "ELIGIBLE_FOR_INDEPENDENT_PRODUCTION_REVIEW",
+  "full_permutation_p_even": 4.999750012499375e-05,
+  "full_permutation_p_odd": 4.999750012499375e-05,
+  "full_permutations": 20000,
+  "observed_rho_even": 1.0,
+  "observed_rho_odd": 1.0,
+  "permutation_seed": 12012,
+  "synthetic_only": true
+}
