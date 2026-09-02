@@ -1,0 +1,16 @@
+{
+  "mode": "outcome_blind_local_event_scout",
+  "M": 200,
+  "p": 0.5,
+  "gamma": 1,
+  "tau_bond": 100,
+  "run_id": 6,
+  "seed": 15409790499930949603,
+  "burn_in_steps": 4000,
+  "search_steps": 4000,
+  "selected_updates": 3199851,
+  "incident_selected_updates": 140,
+  "local_gain_events": 30,
+  "local_loss_events": 43,
+  "local_neutral_events": 67
+}
