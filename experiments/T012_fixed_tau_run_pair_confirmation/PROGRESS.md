@@ -45,20 +45,27 @@ COMPLETED MILESTONES:
   hash before manifest/raw access and maps physical results to `PASS` or
   `FAIL_INCONCLUSIVE`; synthetic fixtures remain `SYNTHETIC_FIXTURE_ONLY`.
 - The full 21-test T012 suite passed in 21.642 seconds after the correction.
-- Added the missing simulator-side PBC raw producer and safe launcher. It
-  records initial then post-renewal/post-walker integer ticks, finalizes
-  directed ordered donor kernels, writes exactly three files per run, and
-  emits the immutable 72-hash manifest.
-- New red tests first established the missing producer boundary. The focused
-  producer suite now covers clock ordering, all artifact roles, manifest hash
-  handoff, reader/runner interoperability, and non-executing CLI configuration.
-- The complete 26-test T012 suite passed in 29.393 seconds with physical
-  execution uninvoked.
+- A first producer implementation was independently found model-incompatible:
+  it scanned every edge once per tick instead of executing the canonical
+  Poisson-with-replacement local-MC process. It was not used for production.
+- Replaced that executable physical path with `cpp/t012_localmc_raw_recorder.cpp`,
+  an extension translation unit that includes the canonical PBC source and
+  directly calls its seed builder, bond update, and walker update.
+- The immutable physical horizon is now `H=4096` (81.92 renewal times), with a
+  preproduction expected renewal budget of 157,286,400 attempts across 24
+  runs. This choice was made without reading any physical T012 value.
+- The focused six-test producer suite passed, including a compiled deterministic
+  probe that proves repeated and absent selected edges, source/protocol parity,
+  the three-artifact/72-hash fixture handoff, and reader/runner interoperability.
+- Complete regression coverage is 27 tests: the existing 21 inference/adapter
+  tests passed in 21.788 seconds and the six producer tests passed in 13.073
+  seconds. Physical execution remained uninvoked.
 
 CURRENT MILESTONE:
 
-- Raw producer implemented; complete regression verification and independent
-  review are pending. No physical production was launched.
+- Canonical-local-MC recorder correction implemented; complete regression
+  verification and independent review are pending. No physical production was
+  launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -71,15 +78,17 @@ CURRENT NUMERICAL RESULT:
 
 BLOCKERS:
 
-- Independent review is required before irreversible production. The new
-  adapter has been exercised only with synthetic fixtures; no physical raw
-  artifact has been read or created.
+- Independent review is required before irreversible production. The canonical
+  recorder has been exercised only through an outcome-blind deterministic
+  protocol probe and synthetic fixture handoff; no physical raw artifact has
+  been read or created.
 
 NEXT STEP:
 
-- Reviewer must inspect the simulator-side producer, post-renewal clock,
-  directed-kernel finalization, and execution guard before run allocation.
+- Reviewer must inspect the C++ source extension, canonical update/seed parity,
+  frozen horizon/cost envelope, directed-kernel finalization, and execution
+  guard before run allocation.
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: 639ccd22941a3116c2fbb2791ab511396b1efb7e (simulator-side raw producer)
+LATEST COMMIT: pending canonical-local-MC recorder correction commit

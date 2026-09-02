@@ -36,10 +36,32 @@ An absent key is exactly the zero curve. `return_curves.json` stores
 `return_even[t]` and `return_odd[t]`. All arrays match `time_grid` exactly and
 are finite.
 
-The recorder uses the same post-renewal walker state convention as the dynamic
-PBC simulation: at tick `t`, renew bonds, perform the walker update, then
-sample the correlations. No interpolation or rebinning is permitted. All 24
-runs must have identical grids.
+The recorder is a separately instrumented C++ extension that includes
+`simulation/dynamic_pbc/main_localmc_pbc_t002.cpp` and directly calls its
+`build_run_seed`, `build_edges`, `local_mc_update`, `init_walkers`, and
+`walkers_step` functions. At every positive tick it draws
+`K ~ Poisson(2*M*M/tau_bond)`, then performs `K` sequential uniform selections
+from the stored edge array **with replacement**. Each selected edge uses the
+canonical gamma=1 heat-bath transition: open-to-closed with probability
+`1-p`, closed-to-open with probability `p`. It then performs the canonical
+walker update and samples the correlations. No interpolation, rebinning, or
+independent full-edge sweep is permitted. The canonical seed base is 7 and
+external IDs 201--224 map to canonical run indices 0--23. All 24 runs must
+have identical grids.
+
+## Frozen pre-production horizon and cost envelope
+
+The immutable production grid is every integer tick from 0 through
+`H=4096`; it was selected before any T012 physical artifact exists. This is
+`81.92*tau_bond`, contains 256 structural-persistence windows (span 16), and
+512 return-persistence windows (span 8). It is not a command-line override.
+
+For the fixed 24-run batch, the expected number of canonical local-MC edge
+attempts is `24*4096*(2*200^2/50)=157,286,400`. The producer additionally
+calculates the fixed all-distinct ordered donor-kernel representation (276
+unique symmetric dot products per tick, emitted twice as directed values).
+This is a pre-launch compute budget, not a result-derived stopping rule. The
+explicit production command remains authorization-gated and was not invoked.
 
 ## Persistent crossings and censoring
 
@@ -64,11 +86,13 @@ hashes and fields before constructing `RunPacket(run_id, same_run,
 donor_pair_components, return_even, return_odd)`. It starts no simulation and
 does not discover files.
 
-`scripts/t012_raw_producer.py` is the simulator-side writer. It samples tick
-zero once, then samples each integer grid point only after independent bond
-renewal and the walker step. It creates all 24 in-memory run records before
-writing the final three-file-per-run raw tree, so the directed ordered kernels
-can be finalized without an extra raw staging format.
+`cpp/t012_localmc_raw_recorder.cpp` is the simulator-side writer. It samples
+tick zero once, then samples each integer grid point only after canonical
+local-MC renewal and the canonical walker step. It creates all 24 in-memory
+run records before writing the final three-file-per-run raw tree, so the
+directed ordered kernels can be finalized without an extra raw staging format.
+`scripts/t012_raw_producer.py` compiles that recorder and then writes the
+immutable 72-hash manifest; it does not contain a physical dynamics model.
 
 `scripts/run_physical_t012.py --manifest <manifest> --output <empty-dir>`
 imports the unchanged sealed estimator. For a valid uncensored input it writes

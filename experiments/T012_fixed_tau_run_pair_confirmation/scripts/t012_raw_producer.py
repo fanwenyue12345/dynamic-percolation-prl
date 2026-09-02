@@ -13,7 +13,9 @@ import hashlib
 import json
 import math
 import pathlib
-import random
+import shutil
+import subprocess
+import tempfile
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from scripts.t012_inference import RunPacket, evaluate_slots, first_persistent_crossing
@@ -23,13 +25,21 @@ from scripts.t012_physical_adapter import (
 )
 
 
-PRODUCER_PROTOCOL = "T012 PBC raw producer v1"
+PRODUCER_PROTOCOL = "T012 canonical-localmc recorder v2"
 FIXED_M = 200
 FIXED_P = 0.38
 FIXED_GAMMA = 1
 FIXED_TAU_BOND = 50
 FIXED_WALKERS = 64
-DEFAULT_HORIZON = 100_000
+# This is intentionally not a CLI default.  It is the immutable, reviewed
+# production grid: 4096 integer ticks = 81.92 tau_bond.  It provides 256
+# structural-persistence windows and 512 return-persistence windows without
+# looking at any T012 physical value to choose it.
+PRODUCTION_HORIZON = 4_096
+CANONICAL_SIMULATOR = (
+    pathlib.Path(__file__).resolve().parents[3] / "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp"
+)
+CANONICAL_RECORDER = pathlib.Path(__file__).resolve().parents[1] / "cpp/t012_localmc_raw_recorder.cpp"
 
 
 @dataclass(frozen=True)
@@ -66,127 +76,27 @@ def production_configuration() -> Dict[str, Any]:
         "gamma": FIXED_GAMMA,
         "tau_bond": FIXED_TAU_BOND,
         "number_of_walkers": FIXED_WALKERS,
-        "time_horizon": DEFAULT_HORIZON,
+        "time_horizon": PRODUCTION_HORIZON,
         "time_grid": "all_integer_ticks_0_through_time_horizon",
-        "update_order": "initial sample; bond renewal; walker step; post-walker sample",
+        "update_order": "initial sample; Poisson local-MC renewal; walker step; post-walker sample",
+        "renewal_protocol": {
+            "attempt_count": "Poisson(2*M*M/tau_bond) per positive tick",
+            "edge_selection": "uniform stored-edge selection with replacement, sequential",
+            "transition": "gamma=1 heat-bath: open->closed 1-p; closed->open p",
+            "source": "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp",
+        },
+        "seed_protocol": "canonical build_run_seed(seed_base=7, run_index=0..23)",
+        "cost_budget": {
+            "expected_local_mc_attempts": 24 * PRODUCTION_HORIZON * (2 * FIXED_M * FIXED_M) // FIXED_TAU_BOND,
+            "pair_kernel_evaluations": PRODUCTION_HORIZON * (24 * 23 // 2),
+            "maximum_runs": 24,
+            "launch_requires_independent_production_authorization": True,
+        },
         "run_ids": list(REQUIRED_IDS),
         "requires_explicit_execute_physical": True,
     }
 
 
-class PbcRecorder:
-    """Exact discrete-time renewing-bond PBC recorder.
-
-    At every positive integer tick each open/closed bond is independently
-    switched with probabilities (1-p)/tau and p/tau respectively.  Structural
-    and return curves are sampled only after that renewal and the walker step.
-    """
-
-    def __init__(self, m: int, p: float, gamma: int, tau_bond: int,
-                 walkers: int, seed: int):
-        if m < 2 or not 0.0 < p < 1.0 or gamma != 1 or tau_bond <= 0 or walkers < 2:
-            raise ValueError("invalid PBC recorder configuration")
-        self.m = m
-        self.p = p
-        self.tau_bond = tau_bond
-        self.walkers = walkers
-        self.rng = random.Random(seed)
-        self.edges = [self.rng.random() < p for _ in range(2 * m * m)]
-        self.positions = [(index % m, (index // m) % m) for index in range(walkers)]
-        self.initial_positions = list(self.positions)
-        self.events: Optional[List[str]] = None
-
-    def _edge_index(self, row: int, column: int, direction: int) -> int:
-        return 2 * (row * self.m + column) + direction
-
-    def _neighbors(self, row: int, column: int) -> List[Tuple[int, int]]:
-        neighbors: List[Tuple[int, int]] = []
-        if self.edges[self._edge_index(row, column, 0)]:
-            neighbors.append((row, (column + 1) % self.m))
-        if self.edges[self._edge_index(row, (column - 1) % self.m, 0)]:
-            neighbors.append((row, (column - 1) % self.m))
-        if self.edges[self._edge_index(row, column, 1)]:
-            neighbors.append(((row + 1) % self.m, column))
-        if self.edges[self._edge_index((row - 1) % self.m, column, 1)]:
-            neighbors.append(((row - 1) % self.m, column))
-        return neighbors
-
-    def renew_bonds(self) -> None:
-        if self.events is not None:
-            self.events.append("renew_bonds")
-        open_to_closed = (1.0 - self.p) / self.tau_bond
-        closed_to_open = self.p / self.tau_bond
-        for index, open_bond in enumerate(self.edges):
-            threshold = open_to_closed if open_bond else closed_to_open
-            if self.rng.random() < threshold:
-                self.edges[index] = not open_bond
-
-    def step_walkers(self) -> None:
-        if self.events is not None:
-            self.events.append("walker_step")
-        moved: List[Tuple[int, int]] = []
-        for row, column in self.positions:
-            neighbors = self._neighbors(row, column)
-            moved.append(neighbors[self.rng.randrange(len(neighbors))] if neighbors else (row, column))
-        self.positions = moved
-
-    def _signature(self) -> Tuple[float, ...]:
-        return tuple((1.0 - self.p) if bond else -self.p for bond in self.edges)
-
-    def _returns(self) -> Tuple[float, float]:
-        even = [index for index in range(self.walkers) if index % 2 == 0]
-        odd = [index for index in range(self.walkers) if index % 2 == 1]
-        return (
-            sum(self.positions[index] == self.initial_positions[index] for index in even) / len(even),
-            sum(self.positions[index] == self.initial_positions[index] for index in odd) / len(odd),
-        )
-
-    def record(self, run_id: int, horizon: int, event_log: Optional[List[str]] = None) -> RecordedRun:
-        if horizon < 1:
-            raise ValueError("horizon must be positive")
-        self.events = event_log
-        signatures: List[Tuple[float, ...]] = []
-        returns_even: List[float] = []
-        returns_odd: List[float] = []
-        if self.events is not None:
-            self.events.append("initial_sample")
-        initial = self._signature()
-        signatures.append(initial)
-        even, odd = self._returns()
-        returns_even.append(even)
-        returns_odd.append(odd)
-        normalization = len(initial) * self.p * (1.0 - self.p)
-        same_run = [1.0]
-        for _time in range(1, horizon + 1):
-            self.renew_bonds()
-            self.step_walkers()
-            if self.events is not None:
-                self.events.append("post_walker_sample")
-            signature = self._signature()
-            signatures.append(signature)
-            same_run.append(sum(left * right for left, right in zip(initial, signature)) / normalization)
-            even, odd = self._returns()
-            returns_even.append(even)
-            returns_odd.append(odd)
-        return RecordedRun(
-            run_id=run_id,
-            time_grid=tuple(range(horizon + 1)),
-            same_run=tuple(same_run),
-            return_even=tuple(returns_even),
-            return_odd=tuple(returns_odd),
-            edge_signatures=tuple(signatures),
-            run_seed=0,
-        )
-
-
-def record_toy_pbc_run(run_id: int, horizon: int, event_log: Optional[List[str]] = None) -> RecordedRun:
-    """Small deterministic recorder path used solely for ordering tests."""
-    seed = 900_000 + run_id
-    recorder = PbcRecorder(m=4, p=FIXED_P, gamma=FIXED_GAMMA, tau_bond=FIXED_TAU_BOND,
-                           walkers=8, seed=seed)
-    result = recorder.record(run_id, horizon, event_log)
-    return RecordedRun(result.run_id, result.time_grid, result.same_run, result.return_even,
-                       result.return_odd, result.edge_signatures, seed)
 
 
 def _cross_kernel(left: RecordedRun, right: RecordedRun, p: float) -> Tuple[float, ...]:
@@ -326,13 +236,67 @@ def write_synthetic_raw_fixture(output: pathlib.Path) -> pathlib.Path:
     return write_raw_batch(records, output, "synthetic_raw_shaped_fixture")
 
 
-def write_physical_raw_batch(output: pathlib.Path, horizon: int = DEFAULT_HORIZON) -> pathlib.Path:
-    """Execute the fixed physical PBC recorder; callers must enforce explicit authorization."""
-    records = []
+def _manifest_for_existing_raw_artifacts(output: pathlib.Path) -> pathlib.Path:
+    """Hash only the exact raw tree produced by the canonical C++ recorder."""
+    if not output.is_dir():
+        raise ValueError("canonical recorder did not create an output directory")
+    runs = []
     for run_id in REQUIRED_IDS:
-        seed = 1_200_000 + run_id
-        recorder = PbcRecorder(FIXED_M, FIXED_P, FIXED_GAMMA, FIXED_TAU_BOND, FIXED_WALKERS, seed)
-        result = recorder.record(run_id, horizon)
-        records.append(RecordedRun(result.run_id, result.time_grid, result.same_run, result.return_even,
-                                   result.return_odd, result.edge_signatures, seed))
-    return write_raw_batch(records, output, "physical")
+        directory = output / f"run{run_id}"
+        artifacts = [
+            _artifact_entry(output, directory / "run_metadata.json", "metadata"),
+            _artifact_entry(output, directory / "structural_curves.json", "structural"),
+            _artifact_entry(output, directory / "return_curves.json", "returns"),
+        ]
+        if not all((directory / f).is_file() for f in ("run_metadata.json", "structural_curves.json", "return_curves.json")):
+            raise ValueError(f"canonical recorder omitted a required artifact for run {run_id}")
+        runs.append({"run_id": run_id, "artifacts": artifacts})
+    unexpected = [path for path in output.iterdir() if path.name != "t012_manifest.json" and path.name not in {f"run{x}" for x in REQUIRED_IDS}]
+    if unexpected:
+        raise ValueError("canonical recorder created a non-contract raw artifact")
+    manifest = output / "t012_manifest.json"
+    _write_json(manifest, {
+        "schema_version": MANIFEST_SCHEMA_VERSION,
+        "data_class": "physical",
+        "immutable": True,
+        "sealed_estimator_sha256": SEALED_INFERENCE_SHA256,
+        "run_ids": list(REQUIRED_IDS),
+        "runs": runs,
+    })
+    return manifest
+
+
+def _compile_canonical_recorder(binary: pathlib.Path) -> None:
+    compiler = shutil.which("g++")
+    if compiler is None:
+        raise RuntimeError("g++ is required to build the source-faithful T012 recorder")
+    subprocess.run(
+        [compiler, "-std=c++11", "-O3", str(CANONICAL_RECORDER), "-o", str(binary)],
+        check=True,
+    )
+
+
+def write_physical_raw_batch(output: pathlib.Path) -> pathlib.Path:
+    """Explicitly run the canonical C++ recorder, then pin its 72 raw hashes.
+
+    This is intentionally never used by synthetic tests or preflight.  It is
+    the only execution path capable of creating physical T012 raw artifacts.
+    """
+    if output.exists() and any(output.iterdir()):
+        raise ValueError("physical producer output must be absent or empty")
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="t012-canonical-recorder-") as temporary:
+        binary = pathlib.Path(temporary) / "t012_localmc_raw_recorder"
+        _compile_canonical_recorder(binary)
+        subprocess.run([
+            str(binary), "--execute", "--output", str(output),
+            "--simulator-sha", _sha256(CANONICAL_SIMULATOR),
+            "--recorder-sha", _sha256(CANONICAL_RECORDER),
+        ], check=True)
+    manifest = _manifest_for_existing_raw_artifacts(output)
+    # Fail closed before returning a nominally physical product: this reads the
+    # raw tree only through the fixed contract reader and catches any schema or
+    # crossing inconsistency from the separately compiled producer.
+    from scripts.t012_physical_adapter import validate_manifest
+    validate_manifest(manifest)
+    return manifest

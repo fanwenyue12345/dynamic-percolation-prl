@@ -26,17 +26,27 @@ class RawProducerTests(unittest.TestCase):
         self.assertEqual(payload["tau_bond"], 50)
         self.assertTrue(payload["requires_explicit_execute_physical"])
 
-    def test_toy_recorder_samples_only_after_renewal_then_walker_step(self):
-        events = []
-        record = producer.record_toy_pbc_run(run_id=1, horizon=3, event_log=events)
-        self.assertEqual(
-            events,
-            ["initial_sample"] + ["renew_bonds", "walker_step", "post_walker_sample"] * 3,
-        )
-        self.assertEqual(record.time_grid, (0, 1, 2, 3))
-        self.assertEqual(len(record.same_run), 4)
-        self.assertEqual(len(record.return_even), 4)
-        self.assertEqual(len(record.return_odd), 4)
+    def test_small_lattice_protocol_allows_repeated_and_absent_edge_selection(self):
+        with tempfile.TemporaryDirectory(prefix="t012-localmc-build-") as temporary:
+            binary = pathlib.Path(temporary) / "recorder"
+            producer._compile_canonical_recorder(binary)
+            completed = subprocess.run([str(binary), "--toy-protocol"], check=True,
+                                       capture_output=True, text=True)
+        payload = json.loads(completed.stdout)
+        self.assertEqual(payload["canonical_update"], "Poisson_then_with_replacement")
+        self.assertEqual(payload["selection_count"], 2)
+        self.assertEqual(payload["repeated_edge"], 1)
+        self.assertEqual(payload["unselected_edge"], 0)
+        self.assertEqual(payload["final_edges"], [0, 1])
+        self.assertEqual(payload["all_edge_sweep_would_touch"], 2)
+
+    def test_canonical_source_extension_uses_source_update_seed_and_walker_protocol(self):
+        source = producer.CANONICAL_RECORDER.read_text(encoding="utf-8")
+        self.assertIn('main_localmc_pbc_t002.cpp', source)
+        self.assertIn('build_run_seed(combo, run_index)', source)
+        self.assertIn('local_mc_update(state.edges, 2 * kM * kM', source)
+        self.assertIn('walkers_step(state.pi, state.pj, state.wdx, state.wdy', source)
+        self.assertIn('sample(state); // post-renewal, post-walker sample', source)
 
     def test_synthetic_producer_writes_exact_contract_and_72_hash_manifest(self):
         with tempfile.TemporaryDirectory(prefix="t012-producer-") as temporary:
@@ -70,6 +80,9 @@ class RawProducerTests(unittest.TestCase):
         self.assertEqual(configuration["gamma"], 1)
         self.assertEqual(configuration["tau_bond"], 50)
         self.assertEqual(configuration["run_ids"], list(range(201, 225)))
+        self.assertEqual(configuration["time_horizon"], 4096)
+        self.assertEqual(configuration["renewal_protocol"]["attempt_count"], "Poisson(2*M*M/tau_bond) per positive tick")
+        self.assertEqual(configuration["cost_budget"]["expected_local_mc_attempts"], 157286400)
         self.assertTrue(configuration["requires_explicit_execute_physical"])
 
 

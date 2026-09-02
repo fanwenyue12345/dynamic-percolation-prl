@@ -1,0 +1,8 @@
+{
+  "all_edge_sweep_would_touch": 2,
+  "canonical_update": "Poisson_then_with_replacement",
+  "final_edges": [0, 1],
+  "repeated_edge": 1,
+  "selection_count": 2,
+  "unselected_edge": 0
+}
