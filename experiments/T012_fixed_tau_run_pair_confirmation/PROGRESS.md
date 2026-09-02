@@ -105,4 +105,4 @@ NEXT STEP:
 
 GIT BRANCH: agent/physics-research-codex/22ac95b95472
 
-LATEST COMMIT: pending cost-envelope correction commit
+LATEST COMMIT: 7d2cbd96562f40457a8ac798b166a8bb9852a6e9 (freeze T012 pair-kernel cost envelope)
