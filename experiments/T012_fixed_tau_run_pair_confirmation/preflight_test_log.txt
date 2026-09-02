@@ -1,0 +1,14 @@
+test_runner_produces_byte_identical_complete_synthetic_runs (test_preflight_runner.SyntheticPreflightTests) ... ok
+test_equality_crosses_and_interrupted_block_does_not (test_t012_inference.CrossingAndRankTests) ... ok
+test_tied_values_use_average_ranks (test_t012_inference.CrossingAndRankTests) ... ok
+test_duplicate_donor_slots_have_exact_all_distinct_pair_weight (test_t012_inference.DonorEligibilityTests) ... ok
+test_duplicate_target_and_same_id_donor_pairs_are_excluded (test_t012_inference.DonorEligibilityTests) ... ok
+test_invalid_normalization_is_retained_undefined (test_t012_inference.DonorEligibilityTests) ... ok
+test_too_few_distinct_donors_is_retained_undefined (test_t012_inference.DonorEligibilityTests) ... ok
+test_constant_rank_vector_is_undefined (test_t012_inference.PermutationTests) ... ok
+test_identity_and_fixed_point_permutation_are_scored (test_t012_inference.PermutationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 71.357s
+
+OK
