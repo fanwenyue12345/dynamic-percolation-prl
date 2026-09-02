@@ -12,15 +12,16 @@ COMPLETED MILESTONES:
 - Frozen a static geometry input, additive-rate primary predictor, equal-parameter common-clock null, independent-run bootstrap, and binary PASS/FAIL rule before any static or held-out raw trajectories.
 - Added test-first unit coverage for the primary and null predictor arithmetic.
 - Preregistered recorder/analysis boundary committed and pushed before any T006 raw trajectory generation.
+- Generated all 32 static/held-out raw runs, reduced them, applied the 2,000-draw independent-run bootstrap, and recorded a frozen FAIL.
 
-CURRENT MILESTONE: Generate the frozen static and independently seeded held-out cohorts.
+CURRENT MILESTONE: Completed; evidence package awaiting independent review.
 
-CURRENT NUMERICAL RESULT: None; no T006 static or `tau_bond=200` held-out trajectory has been generated.
+CURRENT NUMERICAL RESULT: The additive-rate closure fails: three static parity-return inputs are right-censored and the sole uncensored primary residual excludes zero.
 
 BLOCKERS: None.
 
-NEXT STEP: Generate the frozen static and independently seeded held-out cohorts, reduce, aggregate, and apply the frozen decision.
+NEXT STEP: PRL Research Reviewer to assess the failed closure and select the next discriminating mechanism test or a human decision gate.
 
 GIT BRANCH: agent/physics-research-codex/b8f3c0d0396d-1788322310
 
-LATEST COMMIT: 3e5ee75
+LATEST COMMIT: pending final T006 result commit

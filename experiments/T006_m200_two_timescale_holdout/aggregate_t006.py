@@ -11,9 +11,9 @@ from pathlib import Path
 TASK = Path(__file__).resolve().parent
 T005 = TASK.parent / "T005_scale_audit"
 sys.path.insert(0, str(T005))
-from aggregate_t005 import condition_bootstrap, read_reduced  # noqa: E402
+from aggregate_t005 import bootstrap_weights, condition_outcome, read_reduced  # noqa: E402
 from analyze_t005 import percentile_interval  # noqa: E402
-from analyze_t006 import common_clock_prediction, two_timescale_prediction  # noqa: E402
+from analyze_t006 import common_clock_prediction, training_density_key, two_timescale_prediction  # noqa: E402
 
 
 def sha256(path: Path) -> str:
@@ -34,17 +34,17 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def condition_data(path: Path, max_lag: int, config: dict, seed: int) -> dict:
     structural, velocity = read_reduced(path, len(config["run_ids"]), max_lag)
-    observed, q_samples, even_samples, odd_samples, time_draws = condition_bootstrap(
-        structural, velocity, config, seed
-    )
+    observed = condition_outcome(structural, velocity, [1] * len(config["run_ids"]))
+    time_draws = [condition_outcome(structural, velocity, weights)[3:]
+                  for weights in bootstrap_weights(len(config["run_ids"]), config["bootstrap_resamples"], seed)]
     q, even, odd, t_struct, t_even, t_odd = observed
     return {
         "observed": (t_struct, t_even, t_odd),
         "draws": time_draws,
         "curves": {
-            "Q_structural": (q, q_samples),
-            "R_even": (dict(even), even_samples),
-            "R_odd": (dict(odd), odd_samples),
+            "Q_structural": q,
+            "R_even": dict(even),
+            "R_odd": dict(odd),
         },
     }
 
@@ -79,14 +79,13 @@ def validate_raw(config: dict, condition: dict, static: bool) -> list[dict]:
     return rows
 
 
-def curve_rows(label: str, metric: str, curve, samples) -> list[dict]:
+def curve_rows(label: str, metric: str, curve) -> list[dict]:
     if isinstance(curve, dict):
-        pairs = [(lag, curve[lag], samples[lag]) for lag in sorted(curve)]
+        pairs = [(lag, curve[lag]) for lag in sorted(curve)]
     else:
-        pairs = [(lag, value, samples[lag]) for lag, value in enumerate(curve)]
-    return [{"condition": label, "metric": metric, "lag": lag, "mean": value,
-             "ci95_low": percentile_interval(list(draws))[0], "ci95_high": percentile_interval(list(draws))[1]}
-            for lag, value, draws in pairs]
+        pairs = list(enumerate(curve))
+    return [{"condition": label, "metric": metric, "lag": lag, "mean": value}
+            for lag, value in pairs]
 
 
 def main() -> None:
@@ -101,7 +100,7 @@ def main() -> None:
         )
     for index, p in enumerate((0.38, 0.50)):
         train[p] = condition_data(
-            (TASK / config["training"]["processed_paths"][str(p)]).resolve(), config["training"]["max_lag"], config,
+            (TASK / config["training"]["processed_paths"][training_density_key(p)]).resolve(), config["training"]["max_lag"], config,
             config["bootstrap_seed"] + 1009 + 101 * index
         )
     for index, condition in enumerate(config["holdout_conditions"]):
@@ -151,7 +150,7 @@ def main() -> None:
                             "valid_bootstrap_draws": len(residual_primary), "primary_beats_null_fraction": win_probability,
                             "compatible": compatible, "wins_null": wins_null})
         for label, item in ((f"static_p{int(p*100):03d}", static[p]), (f"train_p{int(p*100):03d}", train[p]), (f"holdout_p{int(p*100):03d}", holdout[p])):
-            for metric, (curve, samples) in item["curves"].items(): curves.extend(curve_rows(label, metric, curve, samples))
+            for metric, curve in item["curves"].items(): curves.extend(curve_rows(label, metric, curve))
     all_compatible = all(row["compatible"] for row in pass_rows)
     wins_by_p = {p: any(row["wins_null"] for row in pass_rows if row["p"] == p) for p in (0.38, 0.50)}
     accepted = all_compatible and sum(row["wins_null"] for row in pass_rows) >= 3 and all(wins_by_p.values())

@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "decision": "FAIL",
+  "all_primary_predictions_compatible": false,
+  "metrics_beating_null": 3,
+  "per_density_null_win": {
+    "0.38": true,
+    "0.5": true
+  },
+  "scope": "Finite-horizon M200 return-memory hold-out only; not an escape or asymptotic-transport claim."
+}

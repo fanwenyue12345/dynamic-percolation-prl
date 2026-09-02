@@ -1,0 +1,5 @@
+p,metric,static_time,train_structural_time,train_return_time,holdout_structural_time,observed_holdout_time,primary_prediction,primary_coupling,null_prediction,primary_prediction_ci95_low,primary_prediction_ci95_high,primary_residual_ci95_low,primary_residual_ci95_high,null_residual_ci95_low,null_residual_ci95_high,valid_bootstrap_draws,primary_beats_null_fraction,compatible,wins_null
+0.38,R_even,,83,40,165,68,,,,censored,censored,censored,censored,censored,censored,0,0.0,False,False
+0.38,R_odd,,83,17,165,27,,,,29.54343414822688,29.54343414822688,-2.543434148226879,-2.543434148226879,-7.207317073170735,-7.207317073170735,1,1.0,False,True
+0.5,R_even,,82,28,163,42,,,,46.59168704156479,46.59168704156479,-4.591687041564789,-4.591687041564789,-6.0,-6.0,1,1.0,False,True
+0.5,R_odd,11,82,7,163,7,8.543907420013616,4.2597402597402585,13.914634146341463,7.862865947611711,9.881812614819351,-2.881812614819351,-0.8567002323780022,-7.2592592592592595,-6.658536585365853,1962,1.0,False,True
