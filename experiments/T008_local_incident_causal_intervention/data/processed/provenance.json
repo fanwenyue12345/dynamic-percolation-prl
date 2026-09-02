@@ -1,0 +1,44 @@
+{
+  "config": {
+    "task": "T008 local incident-bond causal intervention preregistration",
+    "base_t007_commit": "f2d97a130582df0b48600784b685b844cf3c6a3d",
+    "M": 200,
+    "p": 0.5,
+    "gamma": 1,
+    "tau_bond": [
+      100,
+      200
+    ],
+    "H": 64,
+    "n_walkers": 64,
+    "run_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "seed_base": 7,
+    "burn_in_steps": 4000,
+    "search_limit_steps": 4000,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260908,
+    "label_shuffle_resamples": 10000,
+    "neutral_equivalence_margin": 1.0,
+    "local_feasibility_rule": "For each tau_bond and each run ID, the effect-blind incident-bond scout must observe at least one local gain, one local loss, and one local neutral selected update within the 4000-step search interval. Any absent class is a preregistered feasibility failure; no outcome run follows and parameters remain unchanged.",
+    "primary_endpoint": "paired target-walker squared unwrapped displacement at H=64 from the pre-event position, Delta=D_actual-D_noop",
+    "pass_rule": "PASS only if both tau_bond=100 and 200 independently satisfy: gain mean Delta has a strictly positive 95% run-ID-bootstrap interval and P(Delta_gain>0)>=0.95; loss mean Delta has a strictly negative 95% interval and P(Delta_loss<0)>=0.95; neutral mean Delta 95% interval lies strictly inside [-1,1]; gain and loss observed means respectively exceed/fall below their within-tau event-label-shuffle 95th/5th percentiles. FAIL otherwise."
+  },
+  "raw_records": 96
+}
