@@ -1,0 +1,43 @@
+{
+  "task": "T009 renewal-tempered static-spectrum theory/reanalysis",
+  "status_before_holdout": "FROZEN",
+  "model": {
+    "d_piv": 0.75,
+    "d_w": 2.878,
+    "x_d_piv_over_d_w": 0.260597637247,
+    "mode_rate": "gamma_j(a,tau)=a*tau^{-1}*omega_j^{-x}",
+    "discrete_survival": "s_j=exp(-gamma_j)",
+    "mode_prediction": "C_pred(n)=sum_j w_j*(lambda_j*s_j)^n",
+    "scalar_null": "C_null(n)=C_frozen(n)*exp(-a*n/tau)",
+    "additive_diffusion_term": "forbidden"
+  },
+  "calibration": {
+    "p": 0.5,
+    "tau_bond": 100,
+    "fit_target": "run-mean velocity correlation C_dynamic(n) only",
+    "fit_lags": [1, 256],
+    "fit_parameter": "a only",
+    "fit_rule": "minimize the unweighted sum of squared residuals of C_pred(n)-C_dynamic(n) over all integer lags 1..256; ties choose the smaller a"
+  },
+  "holdout": {
+    "p": 0.5,
+    "tau_bond": 200,
+    "comparison_inputs": ["velocity_correlation", "msd", "long_time_diffusion"],
+    "forbidden": ["fit_a_on_holdout", "infer_phi_from_holdout_msd", "condition_specific_replacement_function", "additive_long_time_diffusion"]
+  },
+  "decision": {
+    "preflight_fail": "INELIGIBLE: do not compute a calibration or holdout comparison; no scientific PASS/FAIL is assigned",
+    "mode_better_rule": "On the frozen holdout, the mode-resolved model must have strictly smaller SSE than the scalar null for velocity correlation and MSD over their predeclared common integer lag range, strictly smaller absolute error in alpha minimum value and location, and strictly smaller absolute error in the documented long-time diffusion estimator.",
+    "holdout_pass": "All five frozen comparisons favor the mode-resolved model without any held-out fitting.",
+    "holdout_fail": "Any failed comparison is FAIL and ends this PRL theory route."
+  },
+  "required_inputs": {
+    "static_spectrum": "data/input/p050_static_spectrum.csv",
+    "calibration_velocity": "data/input/p050_tau100_velocity_by_run.csv",
+    "calibration_msd": "data/input/p050_tau100_msd_by_run.csv",
+    "holdout_velocity": "data/input/p050_tau200_velocity_by_run.csv",
+    "holdout_msd": "data/input/p050_tau200_msd_by_run.csv",
+    "holdout_diffusion": "data/input/p050_tau200_diffusion_by_run.csv",
+    "provenance": "data/input/PROVENANCE.json"
+  }
+}
