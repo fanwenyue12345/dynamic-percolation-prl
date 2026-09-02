@@ -10,10 +10,11 @@ reference, before any physical production data are permitted?
 
 The sealed standard-library package accepts only explicit in-memory synthetic
 run packets. It implements exact integer persistent crossings, tied midrank
-Spearman correlations, the labelled-slot all-distinct donor rule, retained
-undefined bootstrap failures, and 20,000 full Fisher--Yates permutations with
-fixed points allowed. It compiles the pinned simulator as a build/provenance
-check without executing it.
+Spearman correlations, the labelled-slot all-distinct donor rule with an
+asymmetric ordered pair kernel `K(left_id,right_id)`, retained undefined
+bootstrap failures, PCG-XSL-RR 128/64 sampling, and 20,000 full Fisher--Yates
+permutations with fixed points allowed. It does not compile or execute a
+simulator.
 
 ## Parameters and reproduction
 
@@ -25,8 +26,8 @@ check without executing it.
 
 ## Outputs
 
-`preflight_artifacts/` contains the synthetic 72-entry manifest, simulator
-compile check, source hashes, estimator table, 10,000-draw bootstrap table,
+`preflight_artifacts/` contains the synthetic 72-entry manifest, source and
+fixture hashes, estimator table, 10,000-draw bootstrap table,
 20,000-draw permutation table, timing record, two full output trees, and
 byte-identical rerun evidence.
 

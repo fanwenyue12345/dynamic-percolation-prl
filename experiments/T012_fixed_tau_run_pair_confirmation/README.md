@@ -9,8 +9,13 @@ audited without reading any physical trajectories or outcomes?
 
 This package implements only synthetic fixtures for the preregistered
 fixed-`tau_bond=50` association analysis. It neither launches a simulator nor
-discovers, opens, or interprets physical raw data. The compiled simulator is a
-syntax/build provenance check only.
+discovers, opens, or interprets physical raw data.
+
+The synthetic donor baseline uses the frozen ordered pair kernel
+`K(left_id,right_id)`, not a per-run donor scalar. It preserves the direction
+and multiplicity of every eligible ordered bootstrap slot pair. Sampling uses
+the included PCG-XSL-RR 128/64 implementation, with fixed golden vectors in
+the contract tests.
 
 ## Reproduction
 

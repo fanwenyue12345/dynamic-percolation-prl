@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-from typing import Iterable, Optional, Sequence
+from typing import Iterable, Mapping, Optional, Sequence
 
 
 BOOTSTRAP_SEED = 12011
@@ -21,19 +21,31 @@ _PCG64_INCREMENT = 117397592171526113268558934119004209487
 
 
 class Pcg64:
-    """Pinned 128-bit LCG stream with 64-bit output for this sealed package.
+    """Pinned PCG-XSL-RR 128/64 stream for this sealed package.
 
-    The implementation, increment, seeds, and source hash are the frozen RNG
-    contract. ``bounded`` uses rejection sampling, never a modulo reduction.
+    The transition is the PCG 128-bit LCG with its canonical XSL-RR output
+    permutation.  Seeding uses the standard setseq sequence: advance from zero
+    with the frozen odd increment, add the integer seed, then advance once.
+    ``bounded`` uses rejection sampling, never a modulo reduction.
     """
 
     def __init__(self, seed: int):
-        self.state = (seed + _PCG64_INCREMENT) & _MASK_128
-        self.next_u64()
+        if not 0 <= seed <= _MASK_128:
+            raise ValueError("seed must fit in 128 bits")
+        self.state = 0
+        self._advance()
+        self.state = (self.state + seed) & _MASK_128
+        self._advance()
+
+    def _advance(self) -> None:
+        self.state = (self.state * _PCG64_MULTIPLIER + _PCG64_INCREMENT) & _MASK_128
 
     def next_u64(self) -> int:
-        self.state = (self.state * _PCG64_MULTIPLIER + _PCG64_INCREMENT) & _MASK_128
-        return (self.state >> 64) & ((1 << 64) - 1)
+        old_state = self.state
+        self._advance()
+        xorshifted = (old_state ^ (old_state >> 64)) & ((1 << 64) - 1)
+        rotation = old_state >> 122
+        return ((xorshifted >> rotation) | (xorshifted << ((-rotation) & 63))) & ((1 << 64) - 1)
 
     def bounded(self, bound: int) -> int:
         if bound <= 0:
@@ -49,7 +61,7 @@ class Pcg64:
 class RunPacket:
     run_id: int
     same_run: tuple[float, ...]
-    donor_component: tuple[float, ...]
+    donor_pair_components: Mapping[int, tuple[float, ...]]
     return_even: tuple[float, ...]
     return_odd: tuple[float, ...]
 
@@ -132,6 +144,13 @@ def eligible_donor_pairs(slot_ids: Sequence[int], target_id: int) -> list[tuple[
 
 
 def donor_baseline(packets: dict[int, RunPacket], slot_ids: Sequence[int], target_id: int) -> Optional[tuple[float, ...]]:
+    """Equal-weight mean of the exact ordered donor-pair kernel.
+
+    A sparse synthetic kernel map has a mathematically exact zero default;
+    nonzero values are stored as ``K(left_id, right_id)`` on the left packet.
+    Grouping labelled slot pairs by their ordered raw IDs preserves every
+    duplicate-slot multiplicity while avoiding a redundant per-slot loop.
+    """
     multiplicities = {}
     for source_id in slot_ids:
         if source_id != target_id:
@@ -139,24 +158,27 @@ def donor_baseline(packets: dict[int, RunPacket], slot_ids: Sequence[int], targe
     if len(multiplicities) < 2:
         return None
     length = len(packets[target_id].same_run)
-    if any(len(packets[source_id].donor_component) != length for source_id in multiplicities):
-        raise ValueError("donor component lengths differ")
-    donor_slots = sum(multiplicities.values())
-    pair_count = donor_slots * donor_slots - sum(count * count for count in multiplicities.values())
-    # This is exactly the equal-weight ordered-pair average in
-    # eligible_donor_pairs, grouped by raw donor ID for speed.
-    weights = {
-        source_id: count * (donor_slots - count)
-        for source_id, count in multiplicities.items()
-    }
-    values = []
-    for lag in range(length):
-        numerator = sum(
-            weights[source_id] * packets[source_id].donor_component[lag]
-            for source_id in multiplicities
-        )
-        values.append(numerator / pair_count)
-    return tuple(values)
+    zero = (0.0,) * length
+    if all(not packets[source_id].donor_pair_components for source_id in multiplicities):
+        # The sparse synthetic fixture declares every pair kernel to be zero.
+        # This is the exact ordered-pair mean, without a cubic slot-by-lag loop.
+        return zero
+    weighted_kernels: list[tuple[int, tuple[float, ...]]] = []
+    for left_id, left_count in multiplicities.items():
+        for right_id, right_count in multiplicities.items():
+            if left_id == right_id:
+                continue
+            curve = packets[left_id].donor_pair_components.get(right_id, zero)
+            if len(curve) != length:
+                raise ValueError("donor-pair kernel lengths differ")
+            weighted_kernels.append((left_count * right_count, curve))
+    pair_count = sum(weight for weight, _ in weighted_kernels)
+    if pair_count == 0:
+        return None
+    return tuple(
+        sum(weight * curve[lag] for weight, curve in weighted_kernels) / pair_count
+        for lag in range(length)
+    )
 
 
 def _crossings_for_target(
@@ -186,10 +208,14 @@ def evaluate_slots(
     structural_span: int = 16, return_span: int = 8,
 ) -> DrawResult:
     """Re-estimate all crossings for one bootstrap draw; never redraw failures."""
-    estimates = tuple(
-        _crossings_for_target(packets, slot_ids, target_id, structural_span, return_span)
-        for target_id in slot_ids
-    )
+    # Duplicated source IDs are still distinct labelled slots in the rank
+    # vectors, but their raw inputs and donor pool are identical.  Cache only
+    # the deterministic re-estimation, then retain one record per slot.
+    by_source = {
+        target_id: _crossings_for_target(packets, slot_ids, target_id, structural_span, return_span)
+        for target_id in set(slot_ids)
+    }
+    estimates = tuple(by_source[target_id] for target_id in slot_ids)
     first_failure = next((item.failure for item in estimates if item.failure), None)
     if first_failure:
         return DrawResult(tuple(slot_ids), estimates, None, None, first_failure)
@@ -260,6 +286,7 @@ def synthetic_packets(count: int = 24, length: int = 64) -> dict[int, RunPacket]
     if count != 24:
         raise ValueError("the sealed preflight fixture requires exactly 24 packets")
     packets = {}
+    ids = tuple(range(201, 225))
     for offset, run_id in enumerate(range(201, 225)):
         structural_tau = 3.0 + offset
         even_tau = 4.0 + offset
@@ -267,7 +294,7 @@ def synthetic_packets(count: int = 24, length: int = 64) -> dict[int, RunPacket]
         packets[run_id] = RunPacket(
             run_id=run_id,
             same_run=tuple(math.exp(-lag / structural_tau) for lag in range(length)),
-            donor_component=tuple(0.0 for _ in range(length)),
+            donor_pair_components={},
             return_even=tuple(math.exp(-lag / even_tau) for lag in range(length)),
             return_odd=tuple(math.exp(-lag / odd_tau) for lag in range(length)),
         )

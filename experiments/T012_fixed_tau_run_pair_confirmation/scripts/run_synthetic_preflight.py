@@ -11,7 +11,6 @@ import os
 import pathlib
 import platform
 import shutil
-import subprocess
 import sys
 import time
 from typing import Any
@@ -29,9 +28,10 @@ from scripts.t012_inference import (
 
 PACKAGE = pathlib.Path(__file__).resolve().parents[1]
 REPOSITORY = pathlib.Path(__file__).resolve().parents[3]
-SIMULATOR = REPOSITORY / "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp"
 INFERENCE = PACKAGE / "scripts/t012_inference.py"
 RUNNER = pathlib.Path(__file__).resolve()
+INFERENCE_TEST = PACKAGE / "tests/test_t012_inference.py"
+RUNNER_TEST = PACKAGE / "tests/test_preflight_runner.py"
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -105,11 +105,9 @@ def write_tree(destination: pathlib.Path) -> dict[str, Any]:
     failures = [draw.failure for draw in bootstrap if draw.failure]
     lower_even = None if failures else sorted(draw.rho_even for draw in bootstrap if draw.rho_even is not None)[249]
     lower_odd = None if failures else sorted(draw.rho_odd for draw in bootstrap if draw.rho_odd is not None)[249]
-    pass_statistics = (
-        observed.rho_even is not None and observed.rho_odd is not None
-        and observed.rho_even >= 0.40 and observed.rho_odd >= 0.40
-        and lower_even is not None and lower_odd is not None and lower_even > 0.0 and lower_odd > 0.0
-        and even_pvalue <= 0.025 and odd_pvalue <= 0.025
+    pass_statistics = passes_statistical_gates(
+        observed.rho_even, observed.rho_odd, lower_even, lower_odd,
+        even_pvalue, odd_pvalue, len(failures),
     )
     decision = {
         "decision": "ELIGIBLE_FOR_INDEPENDENT_PRODUCTION_REVIEW" if pass_statistics else "NOT_ELIGIBLE_FOR_PRODUCTION",
@@ -131,15 +129,24 @@ def write_tree(destination: pathlib.Path) -> dict[str, Any]:
     return decision
 
 
+def passes_statistical_gates(
+    rho_even: float | None, rho_odd: float | None,
+    lower_even: float | None, lower_odd: float | None,
+    even_pvalue: float, odd_pvalue: float, undefined_draws: int,
+) -> bool:
+    """Return the co-primary decision for one complete synthetic fixture."""
+    return (
+        undefined_draws == 0
+        and rho_even is not None and rho_odd is not None
+        and rho_even >= 0.40 and rho_odd >= 0.40
+        and lower_even is not None and lower_odd is not None
+        and lower_even > 0.0 and lower_odd > 0.0
+        and even_pvalue <= 0.025 and odd_pvalue <= 0.025
+    )
+
+
 def tree_hashes(root: pathlib.Path) -> dict[str, str]:
     return {str(path.relative_to(root)): sha256(path) for path in sorted(root.rglob("*")) if path.is_file()}
-
-
-def compile_pinned_simulator(work: pathlib.Path) -> dict[str, str]:
-    binary = work / "pinned_simulator_compile_check"
-    command = ["g++", "-std=c++11", "-O2", "-Wall", "-Wextra", "-pedantic", str(SIMULATOR), "-o", str(binary)]
-    completed = subprocess.run(command, text=True, capture_output=True, check=True)
-    return {"command": " ".join(command), "stdout": completed.stdout, "stderr": completed.stderr, "binary_sha256": sha256(binary)}
 
 
 def run_preflight(output: pathlib.Path) -> dict[str, Any]:
@@ -149,12 +156,8 @@ def run_preflight(output: pathlib.Path) -> dict[str, Any]:
     if any(output.iterdir()):
         raise ValueError("preflight output directory must be empty")
     start = time.monotonic()
-    build_directory = output / ".compile"
-    build_directory.mkdir()
-    compilation = compile_pinned_simulator(build_directory)
-    source_hashes = {"files": [{"path": str(path.relative_to(REPOSITORY)), "sha256": sha256(path)} for path in (SIMULATOR, INFERENCE, RUNNER)]}
+    source_hashes = {"files": [{"path": str(path.relative_to(REPOSITORY)), "sha256": sha256(path)} for path in (INFERENCE, RUNNER, INFERENCE_TEST, RUNNER_TEST)]}
     write_json(output / "source_hashes.json", source_hashes)
-    write_json(output / "compile_check.json", compilation)
     first = write_tree(output / "run_one")
     second = write_tree(output / "run_two")
     first_hashes = tree_hashes(output / "run_one")
