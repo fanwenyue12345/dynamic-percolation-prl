@@ -64,6 +64,12 @@ hashes and fields before constructing `RunPacket(run_id, same_run,
 donor_pair_components, return_even, return_odd)`. It starts no simulation and
 does not discover files.
 
+`scripts/t012_raw_producer.py` is the simulator-side writer. It samples tick
+zero once, then samples each integer grid point only after independent bond
+renewal and the walker step. It creates all 24 in-memory run records before
+writing the final three-file-per-run raw tree, so the directed ordered kernels
+can be finalized without an extra raw staging format.
+
 `scripts/run_physical_t012.py --manifest <manifest> --output <empty-dir>`
 imports the unchanged sealed estimator. For a valid uncensored input it writes
 the immutable manifest copy, estimator table, 10,000 fixed-seed bootstrap

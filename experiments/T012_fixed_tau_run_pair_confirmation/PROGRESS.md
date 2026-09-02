@@ -45,11 +45,20 @@ COMPLETED MILESTONES:
   hash before manifest/raw access and maps physical results to `PASS` or
   `FAIL_INCONCLUSIVE`; synthetic fixtures remain `SYNTHETIC_FIXTURE_ONLY`.
 - The full 21-test T012 suite passed in 21.642 seconds after the correction.
+- Added the missing simulator-side PBC raw producer and safe launcher. It
+  records initial then post-renewal/post-walker integer ticks, finalizes
+  directed ordered donor kernels, writes exactly three files per run, and
+  emits the immutable 72-hash manifest.
+- New red tests first established the missing producer boundary. The focused
+  producer suite now covers clock ordering, all artifact roles, manifest hash
+  handoff, reader/runner interoperability, and non-executing CLI configuration.
+- The complete 26-test T012 suite passed in 29.393 seconds with physical
+  execution uninvoked.
 
 CURRENT MILESTONE:
 
-- Integrity correction implemented; complete regression verification and
-  independent re-review are pending. No physical production was launched.
+- Raw producer implemented; complete regression verification and independent
+  review are pending. No physical production was launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -68,8 +77,8 @@ BLOCKERS:
 
 NEXT STEP:
 
-- Reviewer must verify the pre-load runtime source pin and unambiguous physical
-  decision mapping before authorizing any physical recorder or run allocation.
+- Reviewer must inspect the simulator-side producer, post-renewal clock,
+  directed-kernel finalization, and execution guard before run allocation.
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 

@@ -7,9 +7,11 @@ audited without reading any physical trajectories or outcomes?
 
 ## Scope and boundary
 
-This package implements only synthetic fixtures for the preregistered
-fixed-`tau_bond=50` association analysis. It neither launches a simulator nor
-discovers, opens, or interprets physical raw data.
+This package contains a sealed synthetic estimator, a manifest reader/runner,
+and an explicitly guarded simulator-side raw producer for the preregistered
+fixed-`tau_bond=50` association analysis. This task executes only synthetic
+fixtures; it neither launches a physical simulation nor discovers, opens, or
+interprets physical raw data.
 
 The synthetic donor baseline uses the frozen ordered pair kernel
 `K(left_id,right_id)`, not a per-run donor scalar. It preserves the direction
