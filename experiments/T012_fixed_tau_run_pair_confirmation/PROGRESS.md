@@ -66,4 +66,4 @@ NEXT STEP:
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: e33b29823673d0e54c69c9a54e04933c215c2fb9 (sealed baseline import)
+LATEST COMMIT: 6cf3d9289aeeb2d72c5392db7bd1fbfc2ae8c6e4 (physical adapter and contract)
