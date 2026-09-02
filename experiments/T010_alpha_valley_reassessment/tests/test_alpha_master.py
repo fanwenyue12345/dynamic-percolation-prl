@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 
@@ -13,6 +14,7 @@ from analyze_t010 import (  # noqa: E402
     integrate_midpoint_slopes,
     normalized_master_curve,
     reconstruct_alpha_from_k,
+    write_csv,
 )
 
 
@@ -38,3 +40,9 @@ class AlphaMasterTests(unittest.TestCase):
         time = [1.0, 3.0, 5.0]
         k = [2.0, 2.0, 2.0]
         self.assertEqual(integrate_midpoint_slopes(time, k), [2.0, 6.0, 10.0])
+
+    def test_csv_outputs_use_lf_line_endings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "output.csv"
+            write_csv(path, ["x"], [{"x": 1}])
+            self.assertNotIn(b"\r\n", path.read_bytes())

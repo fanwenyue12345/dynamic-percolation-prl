@@ -1,0 +1,28 @@
+{
+  "inventory": {
+    "training": "fast_tau10",
+    "holdout": "dynamic_tau100",
+    "outer_runs_each": 8,
+    "p": 0.38,
+    "horizon": 256
+  },
+  "frozen_scaling": "t_m(tau)=b*tau; b is calibrated only from fast_tau10 half-height",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20260902,
+    "outer_replicate": "run_id"
+  },
+  "tail_note": "K_tail_193_255 is a finite-window normalization diagnostic, not validated 4D_infinity.",
+  "t_m_training_mean": 2.247505922361265,
+  "t_m_training_sem": 0.0010683612688194696,
+  "holdout_t_min_observed_mean": 8.909,
+  "holdout_t_min_observed_sem": 0.0394161936031256,
+  "holdout_alpha_min_observed_mean": 0.5665423184842323,
+  "holdout_alpha_min_observed_sem": 9.338904461860095e-05,
+  "holdout_t_min_predicted_mean": 77.189,
+  "holdout_t_min_predicted_sem": 0.33059610764979763,
+  "holdout_alpha_min_predicted_mean": 0.3673342574761484,
+  "holdout_alpha_min_predicted_sem": 0.0012114960448362069,
+  "decision": "NO-GO",
+  "decision_reason": "The frozen inventory has no validated D_infinity and hence cannot meet the predeclared long-time Green--Kubo-residual requirement. Tail-normalized diagnostic predictions are reported but cannot upgrade that missing prerequisite."
+}
