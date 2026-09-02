@@ -26,4 +26,10 @@ For `tau` in `1000 10000` and `run` in `101` through `132`:
 ./production/build/t011_simulator --m 200 --p 0.38 --tau "$tau" --gamma 1 --run "$run" --max-time 100000 --n-particles 64 --linear-cutoff 1024 --log-samples 1600 --runs-dir "production/raw/tau_${tau}/run$(printf '%03d' "$run")"
 ```
 
-The subsequent raw-file SHA-256 manifest records every produced EMSD file.
+## Raw-file manifest
+
+`raw_sha256.txt` contains one SHA-256 entry for each of the 64 raw EMSD files,
+ordered by relative path. Each condition contains exactly the frozen run IDs
+101--132 and each raw curve has 2629 lines (four metadata/header lines plus
+2625 samples). The 64-file manifest was generated immediately after production
+and before aggregation.

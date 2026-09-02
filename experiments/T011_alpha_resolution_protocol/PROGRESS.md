@@ -11,10 +11,11 @@ COMPLETED MILESTONES:
 - M2 — Frozen the new 32-run-per-condition direct-EMSD design, run-level curve aggregation, whole-curve bootstrap bands, max-T simultaneous uncertainty rule, and two-decrease/two-increase PASS criterion.
 - M3 — Added the deterministic production-independent aggregator and synthetic regression coverage. The fixed RNG seed is `20260902`, percentiles use linear `(n-1)p` interpolation, and the tests cover complete-run-only resampling, grid/positivity rejection, and the all-16 max-T correction.
 - M4 — Independent review opened the frozen production gate. Before generating any outcome, compiled the frozen `6b4c7e0` source, recorded its matching SHA-256, compiler/build command, executable SHA-256, and literal per-run production command.
+- M5 — Executed the complete authorized campaign: 32 run IDs (101--132) at each of `tau_bond=1000` and `10000`, with the frozen EMSD command. All 64 raw files were produced; the pre-analysis manifest records all 64 SHA-256 values.
 
-CURRENT MILESTONE: Execute all frozen raw direct-EMSD runs at both renewal times; no run replacement or parameter change is permitted.
+CURRENT MILESTONE: Apply the canonical deterministic aggregation and record its PASS/NO-GO decision without changing its code, constants, or criteria.
 
-CURRENT NUMERICAL RESULT: No production MSD or alpha result exists for T011. The only scout numbers are wall times of 0.83 s (tau=1000) and 0.15 s (tau=10000); the new synthetic tests contain no physical data.
+CURRENT NUMERICAL RESULT: Raw production is complete but deliberately not interpreted in this progress milestone. Every condition has the required 32 raw curves on the common simulator sampling design.
 
 BLOCKERS: None.
 
