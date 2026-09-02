@@ -91,4 +91,4 @@ NEXT STEP:
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: pending canonical-local-MC recorder correction commit
+LATEST COMMIT: 71d63105bdfbcf383236ef24412b8c77cf2a7c78 (canonical-local-MC recorder correction)
