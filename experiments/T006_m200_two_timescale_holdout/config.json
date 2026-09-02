@@ -1,0 +1,36 @@
+{
+  "task": "T006 M200 two-timescale hold-out",
+  "baseline_t005_commit": "21474e35ed61b522359490191e20a394f584feae",
+  "simulator_source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "M": 200,
+  "gamma": 1,
+  "n_walkers": 64,
+  "probe_spacing": 10,
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20260903,
+  "max_lag": 2000,
+  "origins_per_lag": 128,
+  "training": {
+    "tau_bond": 100,
+    "processed_paths": {
+      "0.38": "../T005_scale_audit/data/processed/reduced/M200_p038.csv",
+      "0.50": "../T005_scale_audit/data/processed/reduced/M200_p050.csv"
+    },
+    "max_lag": 1000
+  },
+  "static_conditions": [
+    {"label": "static_p038", "p": 0.38, "burn_in_steps": 8000, "record_length": 8000, "seed_base": 1901},
+    {"label": "static_p050", "p": 0.50, "burn_in_steps": 8000, "record_length": 8000, "seed_base": 1901}
+  ],
+  "holdout_conditions": [
+    {"label": "M200_p038_tau200", "p": 0.38, "tau_bond": 200, "burn_in_steps": 8000, "record_length": 8000, "seed_base": 7},
+    {"label": "M200_p050_tau200", "p": 0.50, "tau_bond": 200, "burn_in_steps": 8000, "record_length": 8000, "seed_base": 7}
+  ],
+  "prediction": {
+    "formula": "1/t_ret(q,p,tau) = 1/t_static(q,p) + a(q,p)/t_struct(p,tau)",
+    "null_formula": "t_ret_null(q,p,tau) = t_ret(q,p,100) * t_struct(p,tau) / t_struct(p,100)",
+    "primary_pass_rule": "for all four (p,q) metrics, the 95% independent-run bootstrap interval of observed minus primary prediction contains zero; at least three metrics, with at least one at each p, have P(|residual_primary| < |residual_null|) >= 0.80",
+    "failure_rule": "FAIL otherwise; a censored time or nonpositive primary coupling in any observed metric is a failure"
+  }
+}

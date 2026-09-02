@@ -1,0 +1,4 @@
+bin/
+data/raw/
+__pycache__/
+tests/__pycache__/
