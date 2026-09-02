@@ -13,6 +13,10 @@ from analyze_t004 import (condition_outcome, paired_bootstrap_draws,
                           strict_fraction, temporal_necessity_signature)
 
 ARMS = ("chronological", "surrogate")
+RECORDER_COMMIT = "8359f1770264e5719bd5b17a6c3a5e3e3e3a08e5"
+CONFIG_COMMIT = "f5bebb307f88cac71daf53c1e7d1808c7e9ea7c3"
+RECORDER_SOURCE_SHA256 = "f9c6f888b63c4b17698981dcbeaa2a1ff955313c9dbc48d02739c3d8bb186265"
+CONFIG_SHA256 = "7553f37fd7bda14b57d59968ba49fa3515177a6acdde93e77737a0ccd7b43ab4"
 
 
 def sha256(path: Path) -> str:
@@ -21,6 +25,20 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def frozen_protocol_identity(task: Path) -> dict:
+    """Reject changed recorder/config files before accepting raw T004 output."""
+    recorder = task / "t004_surrogate_runner.cpp"
+    config = task / "config.json"
+    recorder_sha, config_sha = sha256(recorder), sha256(config)
+    if recorder_sha != RECORDER_SOURCE_SHA256:
+        raise ValueError("recorder source differs from frozen T004 commit")
+    if config_sha != CONFIG_SHA256:
+        raise ValueError("configuration differs from frozen T004 commit")
+    return {"recorder_commit": RECORDER_COMMIT, "config_commit": CONFIG_COMMIT,
+            "recorder_source_sha256": recorder_sha, "config_sha256": config_sha,
+            "recorder_compile_command": "g++ -std=c++17 -O2 -Wall -Wextra -pedantic -DT004_SOURCE_COMMIT=<source_commit> t004_surrogate_runner.cpp"}
 
 
 def read_reduced(path: Path, n_runs: int, max_lag: int):
@@ -93,6 +111,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 def main(task_dir: str) -> None:
     task = Path(task_dir); config = json.loads((task / "config.json").read_text())
     n_runs, max_lag = len(config["run_ids"]), config["max_lag"]
+    frozen_identity = frozen_protocol_identity(task)
     raw_runs = validate_raw(task, config)
     structural, velocity = read_reduced(task / "data/processed/reduced/tau100.csv", n_runs, max_lag)
     weights = [1] * n_runs
@@ -122,7 +141,11 @@ def main(task_dir: str) -> None:
                         "t_ret_even": observed[1], "t_ret_even_ci95_low_uncensored": cis[1][0], "t_ret_even_ci95_high_uncensored": cis[1][1], "t_ret_even_bootstrap_censored": cis[1][2],
                         "t_ret_odd": observed[2], "t_ret_odd_ci95_low_uncensored": cis[2][0], "t_ret_odd_ci95_high_uncensored": cis[2][1], "t_ret_odd_bootstrap_censored": cis[2][2]})
     write_csv(task / "tables/condition_curves.csv", curves); write_csv(task / "tables/paired_bootstrap.csv", draws); write_csv(task / "tables/decay_summary.csv", summary)
-    provenance = {"source_commit": config["source_commit"], "raw_runs": raw_runs,
+    provenance = {"source_commit": config["source_commit"], "frozen_protocol": frozen_identity,
+                  "raw_layout": {"frames_bytes": config["record_length"] * config["M"] * config["M"] * 2,
+                                 "permutation_bytes": config["record_length"] * 4,
+                                 "velocity_bytes_per_arm": config["record_length"] * config["n_walkers"] * 2},
+                  "raw_runs": raw_runs,
                   "reduced_tau100_sha256": sha256(task / "data/processed/reduced/tau100.csv")}
     processed = task / "data/processed"; processed.mkdir(parents=True, exist_ok=True)
     (processed / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")

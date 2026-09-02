@@ -52,6 +52,11 @@ class TemporalSurrogateTests(unittest.TestCase):
         self.assertEqual(len(first), 5)
         self.assertTrue(all(sum(weights) == 8 and sum(weight > 0 for weight in weights) > 1 for weights in first))
 
+    def test_paired_bootstrap_replaces_excluded_singleton_draws(self):
+        draws = MODULE.paired_bootstrap_draws(n_runs=2, n_draws=5, seed=0)
+        self.assertEqual(len(draws), 5)
+        self.assertTrue(all(sum(weight > 0 for weight in weights) > 1 for weights in draws))
+
     def test_temporal_necessity_signature_requires_all_preregistered_clauses(self):
         chronological = (82, 38, 15)
         surrogate = (1, 7, 3)
@@ -78,6 +83,14 @@ class TemporalSurrogateTests(unittest.TestCase):
         self.assertEqual(structural["surrogate"][1][0], [121.0, 122.0])
         self.assertEqual(velocity["chronological"][1], [2.0, 3.0])
         self.assertEqual(velocity["surrogate"][0], [101.0, 102.0])
+
+    def test_frozen_protocol_identity_pins_recorder_and_config(self):
+        aggregate = load_aggregate()
+        identity = aggregate.frozen_protocol_identity(pathlib.Path(__file__).resolve().parents[1])
+        self.assertEqual(identity["recorder_commit"], "8359f1770264e5719bd5b17a6c3a5e3e3e3a08e5")
+        self.assertEqual(identity["config_commit"], "f5bebb307f88cac71daf53c1e7d1808c7e9ea7c3")
+        self.assertEqual(len(identity["recorder_source_sha256"]), 64)
+        self.assertEqual(len(identity["config_sha256"]), 64)
 
 
 if __name__ == "__main__":

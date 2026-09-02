@@ -1,5 +1,17 @@
 {
   "source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "frozen_protocol": {
+    "recorder_commit": "8359f1770264e5719bd5b17a6c3a5e3e3e3a08e5",
+    "config_commit": "f5bebb307f88cac71daf53c1e7d1808c7e9ea7c3",
+    "recorder_source_sha256": "f9c6f888b63c4b17698981dcbeaa2a1ff955313c9dbc48d02739c3d8bb186265",
+    "config_sha256": "7553f37fd7bda14b57d59968ba49fa3515177a6acdde93e77737a0ccd7b43ab4",
+    "recorder_compile_command": "g++ -std=c++17 -O2 -Wall -Wextra -pedantic -DT004_SOURCE_COMMIT=<source_commit> t004_surrogate_runner.cpp"
+  },
+  "raw_layout": {
+    "frames_bytes": 20480000,
+    "permutation_bytes": 4096,
+    "velocity_bytes_per_arm": 131072
+  },
   "raw_runs": [
     {
       "run_id": 1,

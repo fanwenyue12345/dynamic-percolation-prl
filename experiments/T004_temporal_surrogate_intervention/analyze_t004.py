@@ -99,7 +99,7 @@ def paired_bootstrap_draws(n_runs: int, n_draws: int, seed: int) -> list[list[in
         raise ValueError("invalid paired bootstrap dimensions")
     generator = random.Random(seed)
     draws: list[list[int]] = []
-    for _ in range(n_draws):
+    while len(draws) < n_draws:
         weights = [0] * n_runs
         for _ in range(n_runs):
             weights[generator.randrange(n_runs)] += 1

@@ -60,6 +60,12 @@ outcome.  The run-01 smoke raw directory from the earlier recorder milestone
 was not present in this checkout because raw data are ignored; run 01 was
 therefore regenerated before the eight-run reduction.  There is no retained
 prior raw checksum here for a byte-for-byte comparison to that smoke record.
+The aggregator rejects a changed recorder source or configuration by their
+frozen commit and SHA-256 identities; provenance records the exact compile
+command and raw byte layout.  The C++ standard library's seeded `std::shuffle`
+mapping is not guaranteed to be byte-identical across different standard
+library implementations, so external raw-byte reproduction remains scoped to
+the stated raw-data boundary even with the pinned source and seeds.
 
 ## Completed frozen outcome
 

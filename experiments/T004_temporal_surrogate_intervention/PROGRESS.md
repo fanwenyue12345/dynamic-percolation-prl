@@ -21,6 +21,9 @@ COMPLETED MILESTONES:
   derangement, raw dimension, source identity, and arm-specific checksum.
 - Added a two-arm C++ reducer and Python paired aggregator, then completed the
   frozen 2,000-draw paired run-ID bootstrap.
+- Independent implementation review identified and corrected a provenance
+  gap: the aggregation now pins recorder/config commits and SHA-256 identities,
+  records raw byte layout, and guarantees 2,000 retained non-singleton draws.
 
 CURRENT MILESTONE: Completed frozen protocol and preserved the outcome package for independent review.
 
@@ -37,4 +40,4 @@ NEXT STEP: Independent scientific review of the narrow temporal-necessity result
 
 GIT BRANCH: agent/physics-research-codex/t004-temporal-surrogate
 
-LATEST COMMIT: 84ea5261938f4ec9dd560f10d3c97c123b840b37 (T004 completion package)
+LATEST COMMIT: 84ea5261938f4ec9dd560f10d3c97c123b840b37 (provenance correction staged for commit)
