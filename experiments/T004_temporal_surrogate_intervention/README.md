@@ -52,3 +52,38 @@ reproduce with:
 bash experiments/T004_temporal_surrogate_intervention/run_pilot.sh
 python3 -m unittest experiments/T004_temporal_surrogate_intervention/tests/test_t004_analysis.py -v
 ```
+
+The script creates an absent raw run directory but never overwrites one.  It
+then regenerates the versioned reduced CSV, arm-specific provenance,
+condition curves, paired bootstrap table, decay summary, and preregistered
+outcome.  The run-01 smoke raw directory from the earlier recorder milestone
+was not present in this checkout because raw data are ignored; run 01 was
+therefore regenerated before the eight-run reduction.  There is no retained
+prior raw checksum here for a byte-for-byte comparison to that smoke record.
+
+## Completed frozen outcome
+
+The completed run retained all 2,000 paired run-ID bootstrap draws and had no
+observed or bootstrap decay-time censoring.  The observed decay times are:
+
+| arm | `t_struct` | `t_ret,even` | `t_ret,odd` |
+|---|---:|---:|---:|
+| chronological | 83 | 40 | 17 |
+| time-permuted surrogate | 1 | 6 | 3 |
+
+The surrogate structural-decrease fraction and joint two-parity return-decrease
+fraction are both `1.000000`, exceeding the preregistered `0.800` thresholds;
+the output records `accepted=true`.  Under this nonphysical intervention, this
+is evidence for the stated temporal-necessity signature only.  It does not
+establish a complete causal mechanism, escape, topology change, or asymptotic
+diffusion.
+
+## Versioned outputs
+
+- `data/processed/reduced/tau100.csv`: all arm/run/lag structural products and
+  velocity correlations.
+- `data/processed/provenance.json`: seeds, metadata hashes, common-frame and
+  permutation hashes, and separate chronological/surrogate velocity hashes.
+- `tables/condition_curves.csv`, `tables/paired_bootstrap.csv`,
+  `tables/decay_summary.csv`, and `tables/preregistered_outcome.txt`: complete
+  numerical result, uncertainty draws, censoring, and acceptance outcome.

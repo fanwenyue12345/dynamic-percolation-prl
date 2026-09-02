@@ -80,14 +80,38 @@ def condition_outcome(structural: list[list[list[float]]], velocity: list[list[f
     return q, correlation, structural_decay_time(q), return_decay_time(even), return_decay_time(odd)
 
 
-def strict_fraction(chronicological: list[tuple[int | None, int | None, int | None]],
+def strict_fraction(chronological: list[tuple[int | None, int | None, int | None]],
                     surrogate: list[tuple[int | None, int | None, int | None]],
                     fields: tuple[int, ...]) -> float:
     """Fraction of paired draws where every requested surrogate time is lower."""
-    if len(chronicological) != len(surrogate):
+    if len(chronological) != len(surrogate):
         raise ValueError("paired draw sequences must have the same length")
-    if not chronicological:
+    if not chronological:
         return 0.0
-    return sum(all(chronicological[index][field] is not None and surrogate[index][field] is not None and
-                   surrogate[index][field] < chronicological[index][field] for field in fields)
-               for index in range(len(chronicological))) / len(chronicological)
+    return sum(all(chronological[index][field] is not None and surrogate[index][field] is not None and
+                   surrogate[index][field] < chronological[index][field] for field in fields)
+               for index in range(len(chronological))) / len(chronological)
+
+
+def paired_bootstrap_draws(n_runs: int, n_draws: int, seed: int) -> list[list[int]]:
+    """Return accepted run-ID multiplicities shared by both experimental arms."""
+    if n_runs < 2 or n_draws < 0:
+        raise ValueError("invalid paired bootstrap dimensions")
+    generator = random.Random(seed)
+    draws: list[list[int]] = []
+    for _ in range(n_draws):
+        weights = [0] * n_runs
+        for _ in range(n_runs):
+            weights[generator.randrange(n_runs)] += 1
+        if sum(weight > 0 for weight in weights) > 1:
+            draws.append(weights)
+    return draws
+
+
+def temporal_necessity_signature(chronological: tuple[int | None, int | None, int | None],
+                                 surrogate: tuple[int | None, int | None, int | None],
+                                 structural_fraction: float, return_fraction: float,
+                                 threshold: float) -> bool:
+    """Implement exactly the frozen T004 temporal-necessity acceptance rule."""
+    return (chronological[0] is not None and surrogate[0] == 1 and
+            structural_fraction >= threshold and return_fraction >= threshold)

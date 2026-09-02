@@ -3,6 +3,7 @@
 
 import importlib.util
 import pathlib
+import tempfile
 import unittest
 
 
@@ -10,6 +11,14 @@ ANALYSIS = pathlib.Path(__file__).resolve().parents[1] / "analyze_t004.py"
 SPEC = importlib.util.spec_from_file_location("analyze_t004", ANALYSIS)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
+AGGREGATE = pathlib.Path(__file__).resolve().parents[1] / "aggregate_t004.py"
+
+
+def load_aggregate():
+    spec = importlib.util.spec_from_file_location("aggregate_t004", AGGREGATE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class TemporalSurrogateTests(unittest.TestCase):
@@ -31,10 +40,44 @@ class TemporalSurrogateTests(unittest.TestCase):
     def test_joint_return_fraction_requires_both_parities_to_decrease(self):
         chronological = [(10, 30, 12), (10, 30, 12)]
         surrogate = [(1, 20, 8), (1, 20, 14)]
-        self.assertEqual(MODULE.strict_fraction(chronicological=chronological, surrogate=surrogate, fields=(1, 2)), 0.5)
+        self.assertEqual(MODULE.strict_fraction(chronological=chronological, surrogate=surrogate, fields=(1, 2)), 0.5)
 
     def test_censored_draw_never_counts_as_a_strict_decrease(self):
-        self.assertEqual(MODULE.strict_fraction(chronicological=[(10, 30, 12)], surrogate=[(1, None, 8)], fields=(1, 2)), 0.0)
+        self.assertEqual(MODULE.strict_fraction(chronological=[(10, 30, 12)], surrogate=[(1, None, 8)], fields=(1, 2)), 0.0)
+
+    def test_paired_bootstrap_draws_are_deterministic_and_preserve_run_multiplicity(self):
+        first = MODULE.paired_bootstrap_draws(n_runs=8, n_draws=5, seed=20260902)
+        second = MODULE.paired_bootstrap_draws(n_runs=8, n_draws=5, seed=20260902)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 5)
+        self.assertTrue(all(sum(weights) == 8 and sum(weight > 0 for weight in weights) > 1 for weights in first))
+
+    def test_temporal_necessity_signature_requires_all_preregistered_clauses(self):
+        chronological = (82, 38, 15)
+        surrogate = (1, 7, 3)
+        self.assertTrue(MODULE.temporal_necessity_signature(chronological, surrogate, 0.8, 0.8, 0.8))
+        self.assertFalse(MODULE.temporal_necessity_signature(chronological, (2, 7, 3), 1.0, 1.0, 0.8))
+        self.assertFalse(MODULE.temporal_necessity_signature((None, 38, 15), surrogate, 1.0, 1.0, 0.8))
+
+    def test_reduced_reader_keeps_chronological_and_surrogate_arms_separate(self):
+        rows = ["arm,kind,source_run,target_run,lag,value"]
+        for arm, offset in (("chronological", 0.0), ("surrogate", 100.0)):
+            for source in (1, 2):
+                for target in (1, 2):
+                    for lag in (0, 1):
+                        rows.append(f"{arm},struct,{source},{target},{lag},{offset + 10 * source + target + lag}")
+            for source in (1, 2):
+                for lag in (0, 1):
+                    rows.append(f"{arm},velocity,{source},0,{lag},{offset + source + lag}")
+        with tempfile.TemporaryDirectory() as temporary:
+            reduced = pathlib.Path(temporary) / "reduced.csv"
+            reduced.write_text("\n".join(rows) + "\n")
+            aggregate = load_aggregate()
+            structural, velocity = aggregate.read_reduced(reduced, n_runs=2, max_lag=1)
+        self.assertEqual(structural["chronological"][0][1], [12.0, 13.0])
+        self.assertEqual(structural["surrogate"][1][0], [121.0, 122.0])
+        self.assertEqual(velocity["chronological"][1], [2.0, 3.0])
+        self.assertEqual(velocity["surrogate"][0], [101.0, 102.0])
 
 
 if __name__ == "__main__":

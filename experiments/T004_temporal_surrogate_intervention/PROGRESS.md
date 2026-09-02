@@ -2,7 +2,7 @@
 
 TASK: T004 — paired temporal surrogate at `tau_bond=100`
 
-STATUS: RUNNING
+STATUS: COMPLETED
 
 LAST UPDATE: 2026-09-02
 
@@ -16,15 +16,25 @@ COMPLETED MILESTONES:
 - Compiled the full-frame recorder and completed overwrite-protected run-01
   smoke generation: `frames.bin` (20,480,000 bytes), `permutation.bin`
   (4,096 bytes), and two 131,072-byte velocity streams.
+- Regenerated the absent ignored run-01 raw directory and generated paired
+  runs 02--08 without overwriting any raw directory; validated every full-frame
+  derangement, raw dimension, source identity, and arm-specific checksum.
+- Added a two-arm C++ reducer and Python paired aggregator, then completed the
+  frozen 2,000-draw paired run-ID bootstrap.
 
-CURRENT MILESTONE: Implement the full eight-run reducer and paired aggregation without changing the frozen protocol.
+CURRENT MILESTONE: Completed frozen protocol and preserved the outcome package for independent review.
 
-CURRENT NUMERICAL RESULT: None; one raw recorder smoke run exists but no decay-time analysis has been performed.
+CURRENT NUMERICAL RESULT: chronological `(t_struct,t_ret_even,t_ret_odd)=(83,40,17)`;
+surrogate `(1,6,3)`; structural and joint-return paired-bootstrap fractions
+are both `1.000000`, with zero observed/bootstrap censoring and
+`accepted=true` under the pre-registered signature.
 
-BLOCKERS: None.
+BLOCKERS: No computational blocker.  The earlier ignored run-01 smoke bytes
+were unavailable in this checkout, so they could not be byte-compared with the
+deterministically regenerated run-01 record.
 
-NEXT STEP: Generate the remaining seven paired raw histories, reduce both arms, and run the frozen paired bootstrap.
+NEXT STEP: Independent scientific review of the narrow temporal-necessity result.
 
 GIT BRANCH: agent/physics-research-codex/t004-temporal-surrogate
 
-LATEST COMMIT: 8359f1770264e5719bd5b17a6c3a5e3e3e3a08e5
+LATEST COMMIT: ac73cbf34e5c7aac0520ce8e7a4094a9d532c514 (completion changes staged for commit)
