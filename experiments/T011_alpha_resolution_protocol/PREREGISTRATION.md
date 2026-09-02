@@ -1,6 +1,6 @@
 # T011 alpha-resolution preregistration (frozen before alpha outcomes)
 
-**Freeze date:** 2026-09-02 Asia/Shanghai  
+**Freeze date:** 2026-09-02 Asia/Shanghai
 **Status:** Design only. No production trajectory, EMSD curve, alpha curve, or
 alpha decision has been generated or examined for this task.
 
