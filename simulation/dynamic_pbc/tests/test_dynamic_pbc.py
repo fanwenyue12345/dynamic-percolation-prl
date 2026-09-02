@@ -150,6 +150,67 @@ class DynamicPBCTests(unittest.TestCase):
         )
         self.assertEqual(self.files_under(original_output), self.files_under(static_output))
 
+    def test_episode_clock_periodic_toy_lattices(self):
+        source = ROOT / "simulation/dynamic_pbc/tests/test_episode_clock.cpp"
+        binary = self.work / "episode-clock-toy-tests"
+        subprocess.run(
+            ["g++", "-std=c++11", "-O2", "-Wall", "-Wextra", "-pedantic",
+             str(source), "-o", str(binary)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run([str(binary)], check=True, capture_output=True, text=True)
+
+    def test_episode_scout_writes_only_permitted_blind_summary_fields(self):
+        output = self.work / "episode-scout"
+        self.run_simulator(
+            output, "--no-emsd", "--episode-walkers", "8",
+            "--episode-scout-output", str(output / "scout"),
+        )
+        summary = output / "scout" / "episode_scout_run01.csv"
+        clusters = output / "scout" / "initial_cluster_size_histogram_run01.csv"
+        self.assertTrue(summary.is_file())
+        self.assertTrue(clusters.is_file())
+        header, row = summary.read_text().strip().splitlines()
+        self.assertEqual(
+            header.split(","),
+            ["run_id", "walker_count", "completed_episode_count", "censored_episode_count",
+             "censoring_fraction", "duration_q10", "duration_q50", "duration_q90",
+             "wall_seconds"],
+        )
+        fields = row.split(",")
+        self.assertEqual(fields[0], "1")
+        self.assertEqual(int(fields[1]), 8)
+        self.assertGreaterEqual(int(fields[2]), 0)
+        self.assertEqual(int(fields[3]), 8)
+        self.assertGreaterEqual(float(fields[4]), 0.0)
+        self.assertLessEqual(float(fields[4]), 1.0)
+        self.assertFalse((output / "scout" / "episodes_run01.csv").exists())
+
+    def test_episode_production_format_includes_censoring_next_cluster_and_age_records(self):
+        output = self.work / "episode-production-format"
+        self.run_simulator(
+            output, "--no-emsd", "--episode-walkers", "8",
+            "--episode-output", str(output / "episodes"),
+        )
+        episodes = output / "episodes" / "episodes_run01.csv"
+        ages = output / "episodes" / "episode_age_run01.csv"
+        self.assertTrue(episodes.is_file())
+        self.assertTrue(ages.is_file())
+        header = episodes.read_text().splitlines()[0].split(",")
+        self.assertEqual(
+            header,
+            ["run_id", "walker_id", "episode_index", "start_time", "end_time",
+             "initial_cluster_size", "initial_radius_gyration", "duration", "dx", "dy",
+             "squared_displacement", "next_initial_cluster_size", "right_censored"],
+        )
+        self.assertEqual(
+            ages.read_text().splitlines()[0].split(","),
+            ["run_id", "walker_id", "episode_index", "time", "age", "dx", "dy",
+             "squared_displacement"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
