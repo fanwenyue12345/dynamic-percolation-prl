@@ -73,4 +73,4 @@ NEXT STEP:
 
 GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: 6cf3d9281c7441438b92ec3982125e44d0d5562e (physical adapter and contract)
+LATEST COMMIT: 59555d74c835341991080704694f066df67baa24 (runtime hash integrity correction)
