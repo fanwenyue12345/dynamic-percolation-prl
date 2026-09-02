@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "simulation/dynamic_pbc/main_localmc_pbc_t002.cpp",
+      "sha256": "bb9e35267b773279374e862df606dee56a693d66a6e15ef06561a1c62a58e137"
+    },
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/scripts/t012_inference.py",
+      "sha256": "c3c7d61637a20e5ff068001dbbe9f758f85fdc083183a506da8015d07e875000"
+    },
+    {
+      "path": "experiments/T012_fixed_tau_run_pair_confirmation/scripts/run_synthetic_preflight.py",
+      "sha256": "f3f777bd27e6a55cb1f75e4bd6de7884698fddb5f29b8aee2b23e82a4bb1839f"
+    }
+  ]
+}

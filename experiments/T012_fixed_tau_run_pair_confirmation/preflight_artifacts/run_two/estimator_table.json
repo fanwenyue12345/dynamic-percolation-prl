@@ -1,0 +1,172 @@
+{
+  "estimates": [
+    {
+      "even_crossing": 4,
+      "failure": null,
+      "odd_crossing": 5,
+      "source_run_id": 201,
+      "structural_crossing": 3
+    },
+    {
+      "even_crossing": 5,
+      "failure": null,
+      "odd_crossing": 6,
+      "source_run_id": 202,
+      "structural_crossing": 4
+    },
+    {
+      "even_crossing": 6,
+      "failure": null,
+      "odd_crossing": 7,
+      "source_run_id": 203,
+      "structural_crossing": 5
+    },
+    {
+      "even_crossing": 7,
+      "failure": null,
+      "odd_crossing": 8,
+      "source_run_id": 204,
+      "structural_crossing": 6
+    },
+    {
+      "even_crossing": 8,
+      "failure": null,
+      "odd_crossing": 9,
+      "source_run_id": 205,
+      "structural_crossing": 7
+    },
+    {
+      "even_crossing": 9,
+      "failure": null,
+      "odd_crossing": 10,
+      "source_run_id": 206,
+      "structural_crossing": 8
+    },
+    {
+      "even_crossing": 10,
+      "failure": null,
+      "odd_crossing": 11,
+      "source_run_id": 207,
+      "structural_crossing": 9
+    },
+    {
+      "even_crossing": 11,
+      "failure": null,
+      "odd_crossing": 12,
+      "source_run_id": 208,
+      "structural_crossing": 10
+    },
+    {
+      "even_crossing": 12,
+      "failure": null,
+      "odd_crossing": 13,
+      "source_run_id": 209,
+      "structural_crossing": 11
+    },
+    {
+      "even_crossing": 13,
+      "failure": null,
+      "odd_crossing": 14,
+      "source_run_id": 210,
+      "structural_crossing": 12
+    },
+    {
+      "even_crossing": 14,
+      "failure": null,
+      "odd_crossing": 15,
+      "source_run_id": 211,
+      "structural_crossing": 13
+    },
+    {
+      "even_crossing": 15,
+      "failure": null,
+      "odd_crossing": 16,
+      "source_run_id": 212,
+      "structural_crossing": 14
+    },
+    {
+      "even_crossing": 16,
+      "failure": null,
+      "odd_crossing": 17,
+      "source_run_id": 213,
+      "structural_crossing": 15
+    },
+    {
+      "even_crossing": 17,
+      "failure": null,
+      "odd_crossing": 18,
+      "source_run_id": 214,
+      "structural_crossing": 16
+    },
+    {
+      "even_crossing": 18,
+      "failure": null,
+      "odd_crossing": 19,
+      "source_run_id": 215,
+      "structural_crossing": 17
+    },
+    {
+      "even_crossing": 19,
+      "failure": null,
+      "odd_crossing": 20,
+      "source_run_id": 216,
+      "structural_crossing": 18
+    },
+    {
+      "even_crossing": 20,
+      "failure": null,
+      "odd_crossing": 21,
+      "source_run_id": 217,
+      "structural_crossing": 19
+    },
+    {
+      "even_crossing": 21,
+      "failure": null,
+      "odd_crossing": 22,
+      "source_run_id": 218,
+      "structural_crossing": 20
+    },
+    {
+      "even_crossing": 22,
+      "failure": null,
+      "odd_crossing": 23,
+      "source_run_id": 219,
+      "structural_crossing": 21
+    },
+    {
+      "even_crossing": 23,
+      "failure": null,
+      "odd_crossing": 24,
+      "source_run_id": 220,
+      "structural_crossing": 22
+    },
+    {
+      "even_crossing": 24,
+      "failure": null,
+      "odd_crossing": 25,
+      "source_run_id": 221,
+      "structural_crossing": 23
+    },
+    {
+      "even_crossing": 25,
+      "failure": null,
+      "odd_crossing": 26,
+      "source_run_id": 222,
+      "structural_crossing": 24
+    },
+    {
+      "even_crossing": 26,
+      "failure": null,
+      "odd_crossing": 27,
+      "source_run_id": 223,
+      "structural_crossing": 25
+    },
+    {
+      "even_crossing": 27,
+      "failure": null,
+      "odd_crossing": 28,
+      "source_run_id": 224,
+      "structural_crossing": 26
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "binary_sha256": "4cc321a2d7c3955f13503eac1bae2aa03ceb26a7e7638d528149b0d7d75699cc",
+  "command": "g++ -std=c++11 -O2 -Wall -Wextra -pedantic /Users/fanwenyue/multica_workspaces/wenyue-rese-2953fdde967c/weny-17-45c60aa83f76/workdir/dynamic-percolation-prl/simulation/dynamic_pbc/main_localmc_pbc_t002.cpp -o /Users/fanwenyue/multica_workspaces/wenyue-rese-2953fdde967c/weny-17-45c60aa83f76/workdir/dynamic-percolation-prl/experiments/T012_fixed_tau_run_pair_confirmation/preflight_artifacts/.compile/pinned_simulator_compile_check",
+  "stderr": "",
+  "stdout": ""
+}
