@@ -1,0 +1,245 @@
+{
+  "source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "raw_runs": [
+    {
+      "condition": "p032",
+      "run_id": 1,
+      "seed": 3415765678515483590,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run01",
+      "metadata_sha256": "719f160f07e2f3378fe01ea2896977dfc0f1229e3956924524b518b99e46e631",
+      "probe_masks_sha256": "57ba6eb09823e4888052923b55975a25783915ea6b98cf9213f3879c496cf690",
+      "velocities_sha256": "c44d96c3755eb9b638e49b73c256dce4f1677d0afdd35ca31ebd40c3b303d7b8",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p032",
+      "run_id": 2,
+      "seed": 8209042122928799678,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run02",
+      "metadata_sha256": "890b78672607913b9ed5b33fdb877c98aa88a7a71255b9082d649ea581e21bab",
+      "probe_masks_sha256": "a99bed796b0733a83e6eb984a4ef99182d6535b3d3547d734475086820ae6250",
+      "velocities_sha256": "988cf377b047d6c794a0b58c604bf7c7985acbe3d522af5570032bb78359b340",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p032",
+      "run_id": 3,
+      "seed": 9951540463766634281,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run03",
+      "metadata_sha256": "9a395a9b2eace06525fabaac9a8313b956092d3f3e9501774ba5b13c3d6e3467",
+      "probe_masks_sha256": "63d9ee1d46c94d1ce6e7afd6c1e6f880ce62faa588875b7d5af7b23c0842e0dc",
+      "velocities_sha256": "bbcae19f94d39ea7e62a820640d5e1375e7b7d94d2895a9300c0d9e209ca6475",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p032",
+      "run_id": 4,
+      "seed": 15562515636351345752,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run04",
+      "metadata_sha256": "0fc00f146d60d37177ccf74a62b484fa1f6ace6d405df8a99e6711ca4509244a",
+      "probe_masks_sha256": "58250ceaf9a41a9d2097d677e03cddc6b331cb8b0a9494c3149b5c07caace065",
+      "velocities_sha256": "088c491cdade0d38781c2507d52c34f5e0e43f84175f053c1e126f15f6676d38",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p032",
+      "run_id": 5,
+      "seed": 13775412264922599523,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run05",
+      "metadata_sha256": "69d1d3ff0dc371d8b5b964504f1e60e0892abda3015052e1a5ffc15d527b585a",
+      "probe_masks_sha256": "62a738860f2973a7504f181e089017e679a0aafe4f33173fab623c6942100cf2",
+      "velocities_sha256": "165643ac1290029200377487b739211941940efa0cbefce025de52e3880d1dd0",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p032",
+      "run_id": 6,
+      "seed": 1538628376380707433,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run06",
+      "metadata_sha256": "8193634a39f0479a1c2235aca110478accdc88d12e9ef83f8a71ec5e348238ad",
+      "probe_masks_sha256": "f3d01bf26d72a68196e06d226a912f3b37119145cffe1101981c51cddd7bcd09",
+      "velocities_sha256": "2bd867617e46346e6f689f3fa7ca532d14360e5a279b2d99e109a6ef460ff97f",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p032",
+      "run_id": 7,
+      "seed": 10981977909735538269,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run07",
+      "metadata_sha256": "10783ff5bad4171060ee5cb20ed3cfb482569f541aaa7e8d1b6f0bb1b717ea5b",
+      "probe_masks_sha256": "97749853cb4f147b30e8c7e1056c4f780baffa3f972c7c85192267bf90cac71c",
+      "velocities_sha256": "1f72d6a289bebc6fdecce9dda129ac0a9d4ff507c85a532abdca6403d5b8f28f",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p032",
+      "run_id": 8,
+      "seed": 6747701791631516784,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p032/run08",
+      "metadata_sha256": "5474bae32c0ca73b139d705b2782c3a2c32cab31a62f52710ad0df6f9ee9d468",
+      "probe_masks_sha256": "90d6ac044940ecf45c17cd2cc96d03a1150bea05af0abaf5a1e214d61ca38c91",
+      "velocities_sha256": "223434634a5f670b51e70dae9f40f78e41f2b20c4b0628431ea93deed0796634",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 1,
+      "seed": 5575599968243501534,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run01",
+      "metadata_sha256": "1922eb569755cffc7537f5d6cb31fd6c326c09dadc3430feac1a55aadd6f1da2",
+      "probe_masks_sha256": "3366b4ca733bb1ae7bf2b958b07cdc6c5a76772bb3ef0e9fc0a2b9e7af0ca412",
+      "velocities_sha256": "b630bcc5e35ee9bf4202ef0f345ebbf810cba2d579823a31bdcad7a91797150b",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 2,
+      "seed": 8570611826291590929,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run02",
+      "metadata_sha256": "ca201097329055b72d7b718f8af4c08e4b908a467d74943c08b81e8a6394ebcc",
+      "probe_masks_sha256": "c47c119a69ad23c0ef47ca4eaad289669837584637458e2130077e81dd4cf6db",
+      "velocities_sha256": "74366a8776df8caf4a95ebc8fc267ec75723e8d6e140a90f070ec43cb5a910c8",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 3,
+      "seed": 1302797114287408549,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run03",
+      "metadata_sha256": "48fe699778df602333149f58e278c2405b055b144edfe6eaf33efd159dc45b84",
+      "probe_masks_sha256": "0c73db618fef9ccff42b97428516501f329524db7a9972ccfa4bb89ffeaa2f90",
+      "velocities_sha256": "35486329e095293a1b4c15535a713dd6ad150b224a8ee0b0d5929dbf65fc24e6",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 4,
+      "seed": 4329382160800534345,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run04",
+      "metadata_sha256": "4f88c03cb433e42f6079511f42de082dfd61ac2733301fe7fee3ec5a405ae334",
+      "probe_masks_sha256": "b317c2ef56e4a1c462bf3eacc7f25ea8f480a69adc2a25f3886e214580b6020f",
+      "velocities_sha256": "4ee64ff9bebaa8f9e1111897e28b9b8141e97e6f5795fae45a04feda26cf1afc",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 5,
+      "seed": 3399570648988626633,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run05",
+      "metadata_sha256": "2fc69c03735b253f43f1773e72d4c1fa5aece9f918f1eaa2fc0ff29d55aff514",
+      "probe_masks_sha256": "b47f787e236d756a2250570b0732db9a9cdad57ab1d02542d6559294d6cafa8a",
+      "velocities_sha256": "d4272f87987f278a244f26d02914374995a7b587b6d897a3191d06b2e99ac9be",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 6,
+      "seed": 9383850298012045323,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run06",
+      "metadata_sha256": "fe8b71dee94733a2ccac87b40747fb78887faabf54a323afe92fbafabf1bf2f2",
+      "probe_masks_sha256": "cd37937e5dd31e9e71c4dd89d01bd5a61aa2d4ceb972340c97f76a0eb1d5167b",
+      "velocities_sha256": "55b6da648f21bc4acf4a1b51aa485623a3dc406223ee77e390948d3e216e8c0c",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 7,
+      "seed": 17097319025602993456,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run07",
+      "metadata_sha256": "fdb0d5cd72310c58a4e3abf7cca15188c26b6ba06fae8bc3a385f3db559db7b9",
+      "probe_masks_sha256": "d5958231a2b1be9329da7cb7d1f14ffe36d895651cd8dc3165304a92662af9b6",
+      "velocities_sha256": "48df7955c757c50d81723fe1b44593274c529f2c7aae73cb4975941a257c6d61",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p038_reference",
+      "run_id": 8,
+      "seed": 8039158258241596934,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p038_reference/run08",
+      "metadata_sha256": "5f771b7ff85af3843c43e4a545bf580bc454fd79230ee3e609bd8a3a093a386b",
+      "probe_masks_sha256": "44bcc7c22fa646aab3675d5ba20ac80786ddd2bdfa50c89159424951c9ad9466",
+      "velocities_sha256": "2282b051c38da6b0abd0abc65d9f96bde5d3e86248785bab85619f3745e61f37",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 1,
+      "seed": 3220226308883487682,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run01",
+      "metadata_sha256": "db6a72447963be9698912c8a46c4501e9418fb22859572e3058f619f5cee2e4e",
+      "probe_masks_sha256": "fda725c47852299baf587190e6d0cb989e4816806806b3d1691653b7ad7ef7ff",
+      "velocities_sha256": "9f7b1fa5d0f40c9f62ba1e9a8ac7c03da17c60743b2750e95ef1f2564be45049",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 2,
+      "seed": 4222962713773928059,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run02",
+      "metadata_sha256": "b03d34c0c31e5e3448fb96b29cc0949613d459ceaa109f9a3b36b2191de17e2b",
+      "probe_masks_sha256": "947b7df8cf1570cd6c316a601ca92eb35d1927e4b4e6f8680cab600bfb2632af",
+      "velocities_sha256": "1da56214e2c637105f9e5af43ca3e56f8b99c3e4da02295756be5b8d71910bfe",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 3,
+      "seed": 15121211642060675203,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run03",
+      "metadata_sha256": "b1b5da1cc8bd4cb69472d765f431ecd25af8cc6b5215ecf9d57693108a16c5f4",
+      "probe_masks_sha256": "4f938777aa5b219b69d605d7eb5587e1062e6baad8f01b8c5f883fab9f1d5760",
+      "velocities_sha256": "8a0afd6f7955543dd8afc1a1cabd9647e1bdeffe20f9e7a1622222fd2fd96ae5",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p044",
+      "run_id": 4,
+      "seed": 4763720798108123469,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run04",
+      "metadata_sha256": "305ec46e8f7f221ee29c40ddabd1ba86d4d7489c3e4a3c7967f11a3dc1e35b7e",
+      "probe_masks_sha256": "0d36b1b91dc4d63ac72ee8ce3b1c38b1c6f15c61c93cee0bbb730885341cd61d",
+      "velocities_sha256": "88da15aac084079fee07c6731852d6c0f713293a5a1855730f9ba7d71f24d775",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 5,
+      "seed": 17723992214122550460,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run05",
+      "metadata_sha256": "534106f85ab4a9313a769eb00c66b7466a176cc8b8b8ca3ed13d8b5baf163eea",
+      "probe_masks_sha256": "6545c927690cc5d834518b40e8600773112ad65d74946573483659078a01f7fc",
+      "velocities_sha256": "d12971344f35541bb0e39b4c5d291b5072b6c916d0deb52fa06388efc5651b4a",
+      "file_size_bytes": 233836
+    },
+    {
+      "condition": "p044",
+      "run_id": 6,
+      "seed": 8174316115594200523,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run06",
+      "metadata_sha256": "e9f123ffb9a628983120cc4bce5dc180b773eda9afe9e8e91d17e10839f9c7af",
+      "probe_masks_sha256": "8076785f21f521b821a06e08cfe735e961148a851702597adc3a03823289643a",
+      "velocities_sha256": "5a34ca34332e854940dd4b00329c683a605c18c73dd6971069255d002724d44b",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 7,
+      "seed": 6325336541838886460,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run07",
+      "metadata_sha256": "4460670fae1676d5ea2d702f54f46669bf519d165f9f7285fd35a4d9dd729303",
+      "probe_masks_sha256": "3039fa56f804dc8da6b08e75f2368f9b9d8cccbf90e2a6cf87fd6dfe9cc644fa",
+      "velocities_sha256": "0f4377d2827f495aee85c8dbae9786aaeca5bc49e11235effeedf9ccbe9dc4a0",
+      "file_size_bytes": 233835
+    },
+    {
+      "condition": "p044",
+      "run_id": 8,
+      "seed": 4242502528411068959,
+      "local_path": "experiments/T004_fixed_tau_density_control/data/raw/p044/run08",
+      "metadata_sha256": "92c17222f3d04b43e82c4b2f79af2be3871e19be06843d32a7e70f73802513f9",
+      "probe_masks_sha256": "3426c63731c7ba254616ef5b1c7913d803b8a965a020d5796f84f74b914ffa08",
+      "velocities_sha256": "d5c854d4ca791cae3f88e7f5071b0ffa8ec0814542c4e5e7af51980c72e450a9",
+      "file_size_bytes": 233835
+    }
+  ]
+}
