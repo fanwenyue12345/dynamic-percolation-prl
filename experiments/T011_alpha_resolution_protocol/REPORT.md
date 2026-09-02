@@ -41,3 +41,13 @@ contrasts.  The exact definitions are in `PREREGISTRATION.md`.
 
 No T011 production curve or alpha outcome has been viewed.  No alpha decision
 has been made.  T010 remains untouched.
+
+## Deterministic inference implementation
+
+`scripts/aggregate_alpha.py` freezes the `random.Random(20260902)` bootstrap,
+the `(n-1)p` linear percentile convention, common-grid/positive-MSD guards,
+and the all-16-contrast max-T lower-bound construction.  Its synthetic tests
+verify that resampling selects complete run-level curves only and that the
+simultaneous bound is stricter than an uncorrected pointwise bound in a
+constructed multiple-contrast case.  This implementation was tested without
+loading any production curve.
