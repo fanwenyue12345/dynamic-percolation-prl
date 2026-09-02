@@ -1,0 +1,3 @@
+tau_bond,gain_mean_delta,loss_mean_delta,neutral_mean_delta,T,T_ci_low,T_ci_high,P_T_positive,label_shuffle_T_p95,neutral_ci_low,neutral_ci_high,pass
+100,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False
+200,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False

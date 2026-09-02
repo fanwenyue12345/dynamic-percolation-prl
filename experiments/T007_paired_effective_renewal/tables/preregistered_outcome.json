@@ -1,0 +1,42 @@
+{
+  "conditions": {
+    "100": {
+      "gain_mean_delta": 0.0,
+      "loss_mean_delta": 0.0,
+      "neutral_mean_delta": 0.0,
+      "topology_aligned_T": 0.0,
+      "T_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "P_bootstrap_T_positive": 0.0,
+      "label_shuffle_T_95th_percentile": 0.0,
+      "neutral_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "neutral_equivalence_margin": 1.0,
+      "pass": false
+    },
+    "200": {
+      "gain_mean_delta": 0.0,
+      "loss_mean_delta": 0.0,
+      "neutral_mean_delta": 0.0,
+      "topology_aligned_T": 0.0,
+      "T_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "P_bootstrap_T_positive": 0.0,
+      "label_shuffle_T_95th_percentile": 0.0,
+      "neutral_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "neutral_equivalence_margin": 1.0,
+      "pass": false
+    }
+  },
+  "stage_a_decision": "FAIL",
+  "stage_b_permitted": false
+}

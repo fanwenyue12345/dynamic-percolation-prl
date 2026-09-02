@@ -259,11 +259,18 @@ static void run_trial(const Config& c) {
             const uint8_t proposed = old ? static_cast<uint8_t>(draw >= c.gamma * (1.0 - c.p))
                                           : static_cast<uint8_t>(draw < c.gamma * c.p);
             if (proposed == old) continue;
+            // Burn-in evolves the unmodified production process only.  It
+            // cannot select an intervention, so component classification here
+            // would be both scientifically irrelevant and prohibitively costly.
+            if (t < c.burn_in) {
+                edges[index] = proposed;
+                continue;
+            }
             const int target = static_cast<int>((static_cast<int64_t>(t) * 1315423911LL + update) % c.n_walkers);
             std::vector<uint8_t> actual_edges = edges;
             actual_edges[index] = proposed;
             const EventClass event = classify_transition(edges, actual_edges, c.m, pi[target], pj[target]);
-            if (t < c.burn_in || !requested(event, c.event_class)) {
+            if (!requested(event, c.event_class)) {
                 edges[index] = proposed;
                 continue;
             }

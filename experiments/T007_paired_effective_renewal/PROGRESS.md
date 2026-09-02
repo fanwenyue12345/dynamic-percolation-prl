@@ -2,7 +2,7 @@
 
 TASK: Establish or reject a walker-centred causal topology-renewal mechanism using a bounded, production-scale paired actual/no-op intervention.
 
-STATUS: RUNNING
+STATUS: COMPLETED
 
 LAST UPDATE: 2026-09-02
 
@@ -13,14 +13,16 @@ COMPLETED MILESTONES:
 - Selected `p=0.50`, `tau_bond=100,200` solely because both supply separate gain, loss, and neutral classes.
 - Frozen the complete Stage A preregistration before generating paired outcome records: conditions, `H=64` primary displacement, event search, outer run-ID bootstrap, label-shuffle/tau-only nulls, neutral equivalence margin, and binary PASS/FAIL rule.
 - Added regression tests for exact periodic event classification, effect-blind scout output, selected-edge-only arm difference, synchronized future RNG streams, and paired trial records.
+- Generated all 96 preregistered production paired trials and retained gain, loss, and neutral classes separately.
+- Applied the frozen 10,000-draw run-ID bootstrap, event-label-shuffle null, neutral equivalence control, and tau-only/raw-update-count comparison.
 
-CURRENT MILESTONE: Commit and push the frozen preregistration and tested branch runner, then generate the Stage A production records without changing the protocol.
+CURRENT MILESTONE: Completed Stage A; the predeclared stopping rule prohibits Stage B.
 
-CURRENT NUMERICAL RESULT: In the deterministic one-in-256 successful-flip classifier sample, `p=0.50` produced 283/261/2,594 gain/loss/neutral events at `tau_bond=100` and 141/140/1,276 at `tau_bond=200`.
+CURRENT NUMERICAL RESULT: Gain, loss, and neutral mean paired displacement differences are all 0.0 at both `tau_bond=100` and 200. The strict positive topology-aligned contrast criterion fails at both conditions; Stage A is FAIL.
 
 BLOCKERS: None.
 
-NEXT STEP: Generate the 96 frozen production paired trials, reduce only their recorded primary/secondary outcomes, and apply the preregistered analysis.
+NEXT STEP: Return the preserved Stage A FAIL and Stage-B prohibition to PRL Research Reviewer for the required human decision gate.
 
 GIT BRANCH: agent/physics-research-codex/977797925488
 
