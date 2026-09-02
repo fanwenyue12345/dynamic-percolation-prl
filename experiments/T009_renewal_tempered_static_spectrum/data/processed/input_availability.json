@@ -1,0 +1,43 @@
+{
+  "task": "T009 renewal-tempered static-spectrum theory/reanalysis",
+  "classification": "INELIGIBLE",
+  "can_calibrate": false,
+  "can_compare_holdout": false,
+  "missing_inputs": [
+    "data/input/p050_static_spectrum.csv",
+    "data/input/p050_tau100_velocity_by_run.csv",
+    "data/input/p050_tau100_msd_by_run.csv",
+    "data/input/p050_tau200_velocity_by_run.csv",
+    "data/input/p050_tau200_msd_by_run.csv",
+    "data/input/p050_tau200_diffusion_by_run.csv",
+    "data/input/PROVENANCE.json"
+  ],
+  "calibration_condition": {
+    "p": 0.5,
+    "tau_bond": 100,
+    "fit_target": "run-mean velocity correlation C_dynamic(n) only",
+    "fit_lags": [
+      1,
+      256
+    ],
+    "fit_parameter": "a only",
+    "fit_rule": "minimize the unweighted sum of squared residuals of C_pred(n)-C_dynamic(n) over all integer lags 1..256; ties choose the smaller a"
+  },
+  "holdout_condition": {
+    "p": 0.5,
+    "tau_bond": 200,
+    "comparison_inputs": [
+      "velocity_correlation",
+      "msd",
+      "long_time_diffusion"
+    ],
+    "forbidden": [
+      "fit_a_on_holdout",
+      "infer_phi_from_holdout_msd",
+      "condition_specific_replacement_function",
+      "additive_long_time_diffusion"
+    ]
+  },
+  "inventory_finding": "The repository contains T002 run-resolved velocity/MSD data only at p=0.38 and T008 p=0.50 paired H=64 endpoint records only; neither supplies the frozen T009 spectrum-plus-calibration-plus-holdout contract.",
+  "action": "No amplitude fit and no holdout comparison are permitted until every frozen input with SHA-256 provenance is supplied."
+}
