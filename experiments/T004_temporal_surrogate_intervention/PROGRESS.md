@@ -37,4 +37,4 @@ NEXT STEP: Independent scientific review of the narrow temporal-necessity result
 
 GIT BRANCH: agent/physics-research-codex/t004-temporal-surrogate
 
-LATEST COMMIT: ac73cbf34e5c7aac0520ce8e7a4094a9d532c514 (completion changes staged for commit)
+LATEST COMMIT: 84ea5261938f4ec9dd560f10d3c97c123b840b37 (T004 completion package)

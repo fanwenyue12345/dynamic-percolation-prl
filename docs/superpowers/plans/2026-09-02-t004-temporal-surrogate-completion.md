@@ -57,4 +57,4 @@
 
 - [x] **Step 1: Document the final protocol, outputs, exact reproduction command, observed censoring/failures, and narrow interpretation boundary.**
 - [x] **Step 2: Run the full unit suite and a fresh aggregation verification; inspect Git status/diff to exclude ignored raw data and build artifacts.**
-- [ ] **Step 3: Commit the intended scripts, processed products, provenance, documentation, and progress file; push the agent branch without force.**
+- [x] **Step 3: Commit the intended scripts, processed products, provenance, documentation, and progress file; push the agent branch without force.**
