@@ -2,7 +2,7 @@
 
 TASK: T012_fixed_tau_run_pair_confirmation physical production readiness audit
 
-STATUS: BLOCKED
+STATUS: REVIEW
 
 LAST UPDATE: 2026-09-03
 
@@ -30,10 +30,19 @@ COMPLETED MILESTONES:
   preflight runner and its 72 synthetic fixture files; it contains neither a
   physical raw-data reader nor a production command that constructs physical
   `RunPacket` inputs for the estimator.
+- A separate outcome-blind adapter now validates the exact 24-ID / 72-artifact
+  raw contract and converts accepted records deterministically to `RunPacket`s
+  without changing the sealed estimator.
+- New tests were written first and observed failing because the adapter module
+  did not exist. The focused five-test adapter suite then passed, including
+  malformed-ID, missing-file, SHA-256 mismatch, and right-censoring failures.
+- The full 19-test suite passed in 21.810 seconds. The synthetic raw-shaped
+  fixture ran the fixed 10,000-bootstrap / 20,000-permutation output path.
 
 CURRENT MILESTONE:
 
-- Production readiness audit completed; no physical production was launched.
+- Separate physical recorder-reader-runner and raw contract are ready for
+  independent review. No physical production was launched.
 
 CURRENT NUMERICAL RESULT:
 
@@ -46,20 +55,15 @@ CURRENT NUMERICAL RESULT:
 
 BLOCKERS:
 
-- The reviewed source explicitly declares itself synthetic-only and exposes no
-  physical-input reader. The preflight runner itself writes fabricated raw
-  records and cannot be pointed at physical paths. Constructing physical
-  `RunPacket`s, generating raw records, or emitting the requested production
-  artifacts would require a new production runner/loader and an artifact schema
-  that were not frozen or independently reviewed. The current instruction
-  forbids that source change.
+- Independent review is required before irreversible production. The new
+  adapter has been exercised only with synthetic fixtures; no physical raw
+  artifact has been read or created.
 
 NEXT STEP:
 
-- Reviewer must either provide/identify the separately sealed physical runner
-  and artifact contract, or explicitly authorize an implementation-and-review
-  step before any irreversible raw production.
+- Reviewer must inspect the contract, source pin, output schema, and fail-closed
+  cases before authorizing any physical recorder or run allocation.
 
-GIT BRANCH: agent/physics-research-codex/4b4d928b9cc6
+GIT BRANCH: agent/physics-research-codex/250a7d536f6a
 
-LATEST COMMIT: 27ab949b351f21376938f72166f99c0a38c536f6
+LATEST COMMIT: e33b29823673d0e54c69c9a54e04933c215c2fb9 (sealed baseline import)
