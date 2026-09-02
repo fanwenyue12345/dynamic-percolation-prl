@@ -24,4 +24,4 @@ NEXT STEP: PRL Research Reviewer to assess the M=200-only branch and the non-pre
 
 GIT BRANCH: agent/physics-research-codex/79225742b487
 
-LATEST COMMIT: aa24d47 (frozen T005 protocol)
+LATEST COMMIT: 789f063 (completed T005 outputs)
