@@ -14,6 +14,21 @@ episode output was generated.  Wall times were 0.83 s at tau=1000 and 0.15 s
 at tau=10000.  These cost-only checks support the fixed 32-run-per-condition
 design and did not enter any physical decision.
 
+Reproduce the blind scout (without retaining an outcome file) with:
+
+```bash
+g++ -std=c++11 -O2 -Wall -Wextra -pedantic \
+  '-DD001_SOURCE_CODE_ID="6b4c7e0"' \
+  simulation/dynamic_pbc/main_localmc_pbc_t002.cpp -o /tmp/t011_alpha_cost_scout_simulator
+
+/usr/bin/time -p /tmp/t011_alpha_cost_scout_simulator \
+  --m 200 --p 0.38 --tau 1000 --gamma 1 --run 91 --max-time 100000 \
+  --n-particles 64 --no-emsd --runs-dir /tmp/t011_alpha_cost_scout_tau1000
+/usr/bin/time -p /tmp/t011_alpha_cost_scout_simulator \
+  --m 200 --p 0.38 --tau 10000 --gamma 1 --run 92 --max-time 100000 \
+  --n-particles 64 --no-emsd --runs-dir /tmp/t011_alpha_cost_scout_tau10000
+```
+
 ## Frozen design
 
 The protocol fixes 32 new run IDs (101--132) per tau, direct EMSD sampling
