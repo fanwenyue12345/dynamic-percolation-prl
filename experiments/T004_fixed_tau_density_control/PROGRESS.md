@@ -2,7 +2,7 @@
 
 TASK: T004 — fixed-`tau_bond=50` density control for T003
 
-STATUS: RUNNING
+STATUS: REVIEW
 
 LAST UPDATE: 2026-09-02
 
@@ -25,4 +25,4 @@ NEXT STEP: Independent scientific re-review. Do not promote the T003 association
 
 GIT BRANCH: agent/physics-research-codex/8d586b1e25df
 
-LATEST COMMIT: fda4e4a50e29a662286ded8fdf33116f7d1322a6 (M1 implementation transfer)
+LATEST COMMIT: 8b754a7f960d272abc7b36e0b0ecfcf38c4f0fd6 (M2--M5 data, verification, and review packet)
