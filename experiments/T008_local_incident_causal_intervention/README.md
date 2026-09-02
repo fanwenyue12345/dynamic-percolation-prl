@@ -22,7 +22,7 @@ The event class uses no fitted threshold, no component geometry, and no future w
 
 The scout runs the unbranched production process and records only selected incident-update counts and the three local labels. It never calculates a displacement, makes a branch, or writes a trajectory. For every tau and every run ID, at least one gain, loss, and neutral event must occur during the frozen 4,000-step search. Failure of this availability gate stops T008 before outcome generation and does not allow a parameter, horizon, or event-definition change.
 
-## Frozen outcome design (not yet authorized to run)
+## Frozen outcome design (review-authorized single run)
 
 At the first qualifying event of a requested class, after consuming the selected edge index and update draw, clone bonds, all walkers' wrapped and unwrapped coordinates, target identity, batch position, and RNG state. The actual arm applies the selected production update; the counterfactual restores only that selected bond to its pre-event state. Both arms use the same fixed-per-walker future-random schedule, including unused draws for isolated walkers, remaining renewal updates, and all otherwise identical dynamics. The sole primary endpoint is `Delta=D_actual(H=64)-D_noop(H=64)`, where `D` is the target walker's squared unwrapped displacement from its pre-event position. Run ID is the sole outer uncertainty unit.
 
@@ -37,6 +37,7 @@ A null/FAIL terminates the effective-renewal causal-mechanism route. No change t
 ```bash
 python3 -m unittest discover -s experiments/T008_local_incident_causal_intervention/tests -p 'test_*.py' -v
 python3 experiments/T008_local_incident_causal_intervention/run_effect_blind_scout.py
+python3 experiments/T008_local_incident_causal_intervention/run_outcomes.py
 ```
 
-The second command is an availability-only scout. There is deliberately no outcome-generation command in this preregistration commit.
+The second command is the already-completed availability-only scout. The third command is the one reviewer-authorized outcome matrix and preserves 96 raw paired records before applying the frozen bootstrap and null controls.
