@@ -15,11 +15,34 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is ready to be separately scoped. Its protocol must pre-register an observable and a null/control comparison that distinguishes structural memory from the finite-time transport reconstruction already validated in T002. It must use independent-run uncertainty and may not use the T002 finite-time PASS as evidence for \(D_\infty\), escape, or structural memory.
+**Gate 2 — structural/return-memory pilot:** independently reviewed on
+`agent/physics-research-codex/29017cb9eaee` (commit `8387bb6`).  The frozen
+protocol used a walker-independent, fixed-probe transition-kernel overlap with
+an all-distinct-run structural null, and a separately measured parity-resolved
+walker velocity-return statistic.  Across eight independent run IDs at each
+of \(\tau_{\rm bond}=10,50,100\), the preregistered ordering gate passed:
+\(t_{\rm struct}=(9,42,82)\), \(t_{\rm ret,even}=(8,24,38)\), and
+\(t_{\rm ret,odd}=(5,11,15)\); all 2,000 run-ID bootstrap resamples retained
+the three strict orderings.  The committed raw-data manifest was independently
+matched to all 24 locally retained raw records.
 
-Before a Gate-2 claim can be evaluated, the new task must define its structural observable, its renewal-matched null, its analysis horizon, and its acceptance criterion. The frozen-network and dynamic controls remain controls rather than exact numerical identities or asymptotic transport results.
+This is a validated, non-circular **correlation-level** result: the structural
+observable contains no walker trajectory and the return statistic is separately
+computed.  It does not yet distinguish structural control of return memory
+from the common externally imposed renewal clock, because all three quantities
+were varied only by \(\tau_{\rm bond}\).  It therefore does not establish a
+general structural-memory mechanism, escape, topology-change control, or
+asymptotic diffusion.
 
-No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been evaluated or interpreted.
+**Next decisive gate:** preregister and run the smallest fixed-clock density
+control at \(\tau_{\rm bond}=50\), retaining the frozen probe/null, parity
+separation, run-ID bootstrap, and \(M=100\) protocol.  Add the planned
+\(p=0.32\) and \(p=0.44\) conditions (eight independent run IDs each) to the
+existing \(p=0.38\) reference.  Its acceptance analysis must be specified
+before trajectories are generated and must test whether a structural/return
+association remains when the shared renewal clock is held fixed.  A null or
+discordant result narrows the manuscript back to the established
+correlation-level statement rather than invalidating T001/D001/T002.
 
 ## T002 production-data provenance requirement
 
