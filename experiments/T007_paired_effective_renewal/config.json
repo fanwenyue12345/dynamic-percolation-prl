@@ -1,0 +1,22 @@
+{
+  "task": "T007 Stage A paired effective-renewal intervention",
+  "simulator_source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "M": 200,
+  "gamma": 1,
+  "conditions": [
+    {"label": "M200_p050_tau100", "p": 0.50, "tau_bond": 100},
+    {"label": "M200_p050_tau200", "p": 0.50, "tau_bond": 200}
+  ],
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "n_walkers": 64,
+  "burn_in_steps": 4000,
+  "search_limit_steps": 4000,
+  "horizon_steps": 64,
+  "seed_base": 7,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20260907,
+  "label_shuffle_resamples": 10000,
+  "neutral_equivalence_margin": 1.0,
+  "primary_outcome": "target walker squared unwrapped displacement at H=64 relative to its pre-event position",
+  "pass_rule": "PASS only if, separately at tau_bond=100 and 200, the 95% run-ID bootstrap interval of T=(mean_gain(actual-noop)-mean_loss(actual-noop))/2 is strictly positive, P_bootstrap(T>0)>=0.95, the observed T exceeds the 95th percentile of its within-condition event-label-shuffle null, and the neutral paired mean 95% interval lies wholly within [-1.0,1.0]. FAIL otherwise."
+}

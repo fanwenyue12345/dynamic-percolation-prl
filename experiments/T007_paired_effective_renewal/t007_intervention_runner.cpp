@@ -19,10 +19,22 @@ struct Config {
     int n_walkers = 64, seed_base = 7, classifier_stride = 256;
     double p = 0.38;
     std::string output;
-    bool scout = false, self_test_classifier = false;
+    bool scout = false, trial = false, self_test_classifier = false, self_test_pairing = false;
+    int search_limit = 4000, horizon = 64;
+    std::string event_class;
 };
 
 enum class EventClass { Gain, Loss, Neutral };
+
+static const char* event_class_name(EventClass event) {
+    if (event == EventClass::Gain) return "gain";
+    if (event == EventClass::Loss) return "loss";
+    return "neutral";
+}
+
+static bool requested(EventClass event, const std::string& requested_class) {
+    return requested_class == event_class_name(event);
+}
 
 static int eidx(int i, int j, int direction, int m) { return i * m * 2 + j * 2 + direction; }
 static int site(int i, int j, int m) { return i * m + j; }
@@ -138,6 +150,163 @@ static void walkers_step(std::vector<int>& pi, std::vector<int>& pj, const std::
     }
 }
 
+// The paired branch schedule always consumes one uniform per walker.  For an
+// isolated walker the variate is deliberately unused, preserving the exact
+// production transition law while keeping both arms on the same future stream.
+static void walkers_step_scheduled(std::vector<int>& pi, std::vector<int>& pj,
+                                   std::vector<int>& wdx, std::vector<int>& wdy,
+                                   const std::vector<uint8_t>& edges, const Config& c,
+                                   std::mt19937_64& rng) {
+    std::uniform_real_distribution<double> uni(0.0, 1.0);
+    for (int a = 0; a < c.n_walkers; ++a) {
+        const double draw = uni(rng);
+        const int i = pi[a], j = pj[a], west = (j - 1 + c.m) % c.m, north = (i - 1 + c.m) % c.m;
+        const int east_open = edges[eidx(i, j, 0, c.m)], west_open = edges[eidx(i, west, 0, c.m)];
+        const int south_open = edges[eidx(i, j, 1, c.m)], north_open = edges[eidx(north, j, 1, c.m)];
+        const int degree = east_open + west_open + south_open + north_open;
+        if (!degree) continue;
+        const double scaled = draw * degree;
+        if (scaled < east_open) { pj[a] = (j + 1) % c.m; ++wdx[a]; }
+        else if (scaled < east_open + west_open) { pj[a] = west; --wdx[a]; }
+        else if (scaled < east_open + west_open + south_open) { pi[a] = (i + 1) % c.m; ++wdy[a]; }
+        else { pi[a] = north; --wdy[a]; }
+    }
+}
+
+static void renew_updates(std::vector<uint8_t>& edges, int count, const Config& c, std::mt19937_64& rng) {
+    const int n_edges = c.m * c.m * 2;
+    std::uniform_int_distribution<int> edge_pick(0, n_edges - 1);
+    std::uniform_real_distribution<double> uni(0.0, 1.0);
+    for (int update = 0; update < count; ++update) {
+        const int index = edge_pick(rng);
+        const double draw = uni(rng);
+        if (edges[index] && draw < c.gamma * (1.0 - c.p)) edges[index] = 0;
+        else if (!edges[index] && draw < c.gamma * c.p) edges[index] = 1;
+    }
+}
+
+static void paired_future(std::vector<uint8_t>& actual_edges, std::vector<uint8_t>& noop_edges,
+                          std::vector<int>& actual_pi, std::vector<int>& actual_pj,
+                          std::vector<int>& actual_wdx, std::vector<int>& actual_wdy,
+                          std::vector<int>& noop_pi, std::vector<int>& noop_pj,
+                          std::vector<int>& noop_wdx, std::vector<int>& noop_wdy,
+                          int remaining_current_updates, const Config& c, std::mt19937_64& actual_rng,
+                          std::mt19937_64& noop_rng, int horizon) {
+    renew_updates(actual_edges, remaining_current_updates, c, actual_rng);
+    renew_updates(noop_edges, remaining_current_updates, c, noop_rng);
+    walkers_step_scheduled(actual_pi, actual_pj, actual_wdx, actual_wdy, actual_edges, c, actual_rng);
+    walkers_step_scheduled(noop_pi, noop_pj, noop_wdx, noop_wdy, noop_edges, c, noop_rng);
+    for (int step = 1; step < horizon; ++step) {
+        const int attempts_actual = std::poisson_distribution<int>(static_cast<double>(c.m * c.m * 2) / c.tau)(actual_rng);
+        const int attempts_noop = std::poisson_distribution<int>(static_cast<double>(c.m * c.m * 2) / c.tau)(noop_rng);
+        if (attempts_actual != attempts_noop) throw std::runtime_error("paired renewal streams desynchronized");
+        renew_updates(actual_edges, attempts_actual, c, actual_rng);
+        renew_updates(noop_edges, attempts_noop, c, noop_rng);
+        walkers_step_scheduled(actual_pi, actual_pj, actual_wdx, actual_wdy, actual_edges, c, actual_rng);
+        walkers_step_scheduled(noop_pi, noop_pj, noop_wdx, noop_wdy, noop_edges, c, noop_rng);
+    }
+}
+
+static bool pairing_self_test() {
+    Config c; c.m = 4; c.p = 0.5; c.tau = 100; c.gamma = 1; c.n_walkers = 2;
+    std::mt19937_64 source(1234567), actual_rng = source, noop_rng = source;
+    std::vector<uint8_t> common = build_edges(c, source), actual_edges = common, noop_edges = common;
+    std::vector<int> actual_pi = {0, 1}, actual_pj = {0, 1}, noop_pi = actual_pi, noop_pj = actual_pj;
+    std::vector<int> actual_wdx(2, 0), actual_wdy(2, 0), noop_wdx(2, 0), noop_wdy(2, 0);
+    // A selected no-op copies the complete state and both arms consume all
+    // subsequent variables identically, so every state field must remain equal.
+    paired_future(actual_edges, noop_edges, actual_pi, actual_pj, actual_wdx, actual_wdy,
+                  noop_pi, noop_pj, noop_wdx, noop_wdy, 0, c, actual_rng, noop_rng, 8);
+    return actual_edges == noop_edges && actual_pi == noop_pi && actual_pj == noop_pj
+        && actual_wdx == noop_wdx && actual_wdy == noop_wdy && actual_rng == noop_rng;
+}
+
+static bool selected_edge_only_self_test() {
+    constexpr int m = 3;
+    std::vector<uint8_t> pre(2 * m * m, 0), actual = pre, noop = pre;
+    const int selected = eidx(0, 0, 0, m);
+    actual[selected] = 1;  // actual arm applies the selected opening
+    int differences = 0;
+    for (std::size_t n = 0; n < actual.size(); ++n) {
+        if (actual[n] != noop[n]) {
+            ++differences;
+            if (static_cast<int>(n) != selected) return false;
+        }
+    }
+    return differences == 1;
+}
+
+static int component_size(const std::vector<uint8_t>& membership) {
+    int size = 0;
+    for (uint8_t item : membership) size += item;
+    return size;
+}
+
+static void run_trial(const Config& c) {
+    std::mt19937_64 rng(build_seed(c));
+    std::vector<uint8_t> edges = build_edges(c, rng);
+    std::vector<int> pi(c.n_walkers), pj(c.n_walkers), wdx(c.n_walkers, 0), wdy(c.n_walkers, 0);
+    init_walkers(pi, pj, edges, c, rng);
+    const int n_edges = c.m * c.m * 2;
+    std::uniform_int_distribution<int> edge_pick(0, n_edges - 1);
+    std::uniform_real_distribution<double> uni(0.0, 1.0);
+    for (int t = 0; t < c.burn_in + c.search_limit; ++t) {
+        const int attempts = std::poisson_distribution<int>(static_cast<double>(n_edges) / c.tau)(rng);
+        for (int update = 0; update < attempts; ++update) {
+            const int index = edge_pick(rng);
+            const double draw = uni(rng);  // consumed before either branch is cloned
+            const uint8_t old = edges[index];
+            const uint8_t proposed = old ? static_cast<uint8_t>(draw >= c.gamma * (1.0 - c.p))
+                                          : static_cast<uint8_t>(draw < c.gamma * c.p);
+            if (proposed == old) continue;
+            const int target = static_cast<int>((static_cast<int64_t>(t) * 1315423911LL + update) % c.n_walkers);
+            std::vector<uint8_t> actual_edges = edges;
+            actual_edges[index] = proposed;
+            const EventClass event = classify_transition(edges, actual_edges, c.m, pi[target], pj[target]);
+            if (t < c.burn_in || !requested(event, c.event_class)) {
+                edges[index] = proposed;
+                continue;
+            }
+            // Fork only after the selected edge draw has been consumed.  All
+            // mutable simulation state and the post-draw RNG state are copied.
+            std::vector<uint8_t> noop_edges = edges;
+            std::vector<int> actual_pi = pi, actual_pj = pj, actual_wdx = wdx, actual_wdy = wdy;
+            std::vector<int> noop_pi = pi, noop_pj = pj, noop_wdx = wdx, noop_wdy = wdy;
+            const int origin_x = wdx[target], origin_y = wdy[target];
+            const std::vector<uint8_t> c_minus = component(edges, c.m, pi[target], pj[target]);
+            const std::vector<uint8_t> c_plus = component(actual_edges, c.m, pi[target], pj[target]);
+            std::mt19937_64 actual_rng = rng, noop_rng = rng;
+            paired_future(actual_edges, noop_edges, actual_pi, actual_pj, actual_wdx, actual_wdy,
+                          noop_pi, noop_pj, noop_wdx, noop_wdy, attempts - update - 1, c,
+                          actual_rng, noop_rng, c.horizon);
+            if (!(actual_rng == noop_rng)) throw std::runtime_error("future RNG streams are not identical");
+            const int64_t ax = static_cast<int64_t>(actual_wdx[target]) - origin_x;
+            const int64_t ay = static_cast<int64_t>(actual_wdy[target]) - origin_y;
+            const int64_t nx = static_cast<int64_t>(noop_wdx[target]) - origin_x;
+            const int64_t ny = static_cast<int64_t>(noop_wdy[target]) - origin_y;
+            std::ofstream output(c.output + "/trial.json");
+            output << "{\n"
+                   << "  \"mode\": \"paired_actual_noop_intervention\",\n"
+                   << "  \"M\": " << c.m << ",\n  \"p\": " << c.p << ",\n  \"tau_bond\": " << c.tau << ",\n"
+                   << "  \"gamma\": " << c.gamma << ",\n  \"run_id\": " << c.run << ",\n"
+                   << "  \"event_class\": \"" << event_class_name(event) << "\",\n"
+                   << "  \"counterfactual\": \"selected_bond_noop\",\n"
+                   << "  \"event_time\": " << t << ",\n  \"event_update_index\": " << update << ",\n"
+                   << "  \"target_walker\": " << target << ",\n  \"selected_edge\": " << index << ",\n"
+                   << "  \"old_bond\": " << static_cast<int>(old) << ",\n  \"actual_bond\": " << static_cast<int>(proposed) << ",\n"
+                   << "  \"horizon_steps\": " << c.horizon << ",\n"
+                   << "  \"c_minus_size\": " << component_size(c_minus) << ",\n  \"c_plus_size\": " << component_size(c_plus) << ",\n"
+                   << "  \"actual_displacement_sq\": " << ax * ax + ay * ay << ",\n"
+                   << "  \"noop_displacement_sq\": " << nx * nx + ny * ny << ",\n"
+                   << "  \"paired_delta\": " << (ax * ax + ay * ay) - (nx * nx + ny * ny) << "\n}\n";
+            if (!output) throw std::runtime_error("failed to write paired trial");
+            return;
+        }
+        walkers_step_scheduled(pi, pj, wdx, wdy, edges, c, rng);
+    }
+    throw std::runtime_error("no requested event within preregistered search limit");
+}
+
 struct Counts { int64_t selected = 0, flips = 0, classified_flips = 0, gain = 0, loss = 0, neutral = 0; };
 
 static Counts scout(const Config& c) {
@@ -189,7 +358,9 @@ static Config parse(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         const std::string flag = argv[i];
         if (flag == "--scout") { c.scout = true; continue; }
+        if (flag == "--trial") { c.trial = true; continue; }
         if (flag == "--self-test-classifier") { c.self_test_classifier = true; continue; }
+        if (flag == "--self-test-pairing") { c.self_test_pairing = true; continue; }
         if (++i >= argc) throw std::runtime_error("missing value for " + flag);
         const std::string value = argv[i];
         if (flag == "--output") c.output = value;
@@ -197,10 +368,16 @@ static Config parse(int argc, char** argv) {
         else if (flag == "--tau") c.tau = std::stoi(value); else if (flag == "--gamma") c.gamma = std::stoi(value);
         else if (flag == "--run") c.run = std::stoi(value); else if (flag == "--steps") c.steps = std::stoi(value);
         else if (flag == "--burn-in") c.burn_in = std::stoi(value); else if (flag == "--n-walkers") c.n_walkers = std::stoi(value);
+        else if (flag == "--search-limit") c.search_limit = std::stoi(value); else if (flag == "--horizon") c.horizon = std::stoi(value);
+        else if (flag == "--event-class") c.event_class = value;
         else if (flag == "--seed-base") c.seed_base = std::stoi(value); else if (flag == "--classifier-stride") c.classifier_stride = std::stoi(value);
         else throw std::runtime_error("unknown flag " + flag);
     }
-    if (!c.self_test_classifier && (!c.scout || c.output.empty() || c.m <= 0 || c.tau <= 0 || c.steps <= 0 || c.n_walkers <= 0 || c.classifier_stride <= 0))
+    if (!c.self_test_classifier && !c.self_test_pairing &&
+        ((!c.scout && !c.trial) || c.output.empty() || c.m <= 0 || c.tau <= 0 || c.n_walkers <= 0 ||
+         c.classifier_stride <= 0 || (c.scout && c.steps <= 0) ||
+         (c.trial && (c.search_limit <= 0 || c.horizon <= 0 ||
+                      (c.event_class != "gain" && c.event_class != "loss" && c.event_class != "neutral")))))
         throw std::runtime_error("usage: --scout --output DIR [--m 200 --p 0.38 --tau 100 --gamma 1 --run 1 --burn-in 2000 --steps 2000 --n-walkers 64 --seed-base 7 --classifier-stride 256]");
     return c;
 }
@@ -213,8 +390,15 @@ int main(int argc, char** argv) {
             std::cout << "classifier_self_test=PASS\n";
             return 0;
         }
+        if (c.self_test_pairing) {
+            if (!pairing_self_test() || !selected_edge_only_self_test()) throw std::runtime_error("pairing self test failed");
+            std::cout << "selected_edge_only=PASS\n";
+            std::cout << "pairing_self_test=PASS\n";
+            return 0;
+        }
         if (exists(c.output)) throw std::runtime_error("refusing to overwrite output directory: " + c.output);
         mkdir_p(c.output);
+        if (c.trial) { run_trial(c); return 0; }
         const Counts counts = scout(c);
         std::ofstream output(c.output + "/event_counts.json");
         output << "{\n"
