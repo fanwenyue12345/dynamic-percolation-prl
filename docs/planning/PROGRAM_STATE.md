@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-01
+Last updated: 2026-09-02
 
 ## Validated foundations
 
@@ -13,13 +13,47 @@ D001 is a **pipeline validation only**. It does not establish a stationary veloc
 
 T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention and the recorded static/dynamic return-correlation control. It does **not** establish \(D_\infty\), a nonzero static diffusion constant, asymptotic dynamic diffusion, an escape mechanism, or a structural-memory model.
 
+- **T003 — structural-memory discrimination pilot:** completed on
+  `agent/physics-research-codex/29017cb9eaee` at
+  `8387bb698b93d75774d8c62d4e5ac8f6b4bf3b7c`, and awaiting independent
+  scientific review.  The preregistered finite-horizon criterion is met at
+  \(M=100\), \(p=0.38\), and \(\tau_{\rm bond}=(10,50,100)\):
+  \(t_{\rm struct}=(9,42,82)\), \(t_{\rm ret,even}=(8,24,38)\), and
+  \(t_{\rm ret,odd}=(5,11,15)\).  All three strict orderings persist in
+  1.000 of retained run-ID bootstrap resamples (pre-registered threshold
+  0.800).  The structural observable is a fixed-probe, degree-normalized
+  transition-kernel overlap with an all-distinct-run renewal-matched null;
+  it is computed without walker positions or trajectories.  The raw-data
+  provenance manifest records SHA256 hashes for all 24 runs, and the
+  definition-level test suite passes 6/6 tests.
+
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is ready to be separately scoped. Its protocol must pre-register an observable and a null/control comparison that distinguishes structural memory from the finite-time transport reconstruction already validated in T002. It must use independent-run uncertainty and may not use the T002 finite-time PASS as evidence for \(D_\infty\), escape, or structural memory.
+**Gate 2 — independent structural-memory discrimination** has passed its
+pre-registered *narrow* ordering criterion and is now at independent-review
+handoff.  The implementation evidence reports a reproducible finite-horizon
+ordering relation between an independently measured fixed-probe structural
+memory time and parity-resolved walker return-memory times in the selected
+three-condition renewal series.  It does not, by itself, establish a general
+mechanism, causal control, escape, topology change, or asymptotic transport:
+all three measured times co-vary with the imposed renewal time, and no
+fixed-\(\tau_{\rm bond}\) structural control has yet been tested.
 
-Before a Gate-2 claim can be evaluated, the new task must define its structural observable, its renewal-matched null, its analysis horizon, and its acceptance criterion. The frozen-network and dynamic controls remain controls rather than exact numerical identities or asymptotic transport results.
+The independent reviewer must judge scientific correctness, PRL-level
+significance, evidentiary sufficiency, and robustness sufficiency separately.
+The smallest implementation-ready discriminating follow-up is a preregistered
+fixed-\(\tau_{\rm bond}=50\) density-control test at two added densities (for
+example \(p=0.32\) and \(p=0.44\)), retaining the same fixed-probe observable,
+parity-resolved return statistic, eight independent run IDs, and bootstrap
+analysis.  It would test whether the structural/return relation survives after
+the obvious common renewal-clock explanation is held fixed.  This is a
+candidate decisive test for reviewer approval, not an approved mechanism
+claim or an exhaustive validation program.
 
-No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been evaluated or interpreted.
+The frozen-network and dynamic controls remain controls rather than exact
+numerical identities or asymptotic transport results.  T001, D001, and T002
+remain validated foundations; do not reopen them absent genuinely
+contradictory evidence.
 
 ## T002 production-data provenance requirement
 
