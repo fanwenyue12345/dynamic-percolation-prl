@@ -11,8 +11,12 @@ Before starting any **new scientific task**, read:
 1. `docs/planning/CURRENT_RESEARCH_GATE.md`
 2. `docs/planning/PROGRAM_STATE.md`
 3. `docs/planning/DECISION_LOG.md`
-4. `docs/planning/PRL_dynamic_percolation_todolist.md`
-5. `manuscript/supplementary/apssamp_theory_rechecked_detailed.tex` when theory details are relevant.
+4. `docs/planning/SCIENTIFIC_PRAGMATISM_POLICY.md`
+5. `docs/planning/PRL_RESEARCH_TEAM_PROTOCOL.md`
+6. `docs/planning/PRL_dynamic_percolation_todolist.md`
+7. `manuscript/supplementary/apssamp_theory_rechecked_detailed.tex` when theory details are relevant.
+
+`SCIENTIFIC_PRAGMATISM_POLICY.md` governs whether a concern is blocking, claim-limiting, or optional. `PRL_RESEARCH_TEAM_PROTOCOL.md` governs how the Research Lead, theory, simulation, analysis, reviewer, and manuscript subteams interact.
 
 Do not reinterpret a running task using newer planning. A task already in progress must finish under its original scope and PASS/FAIL criteria.
 
@@ -145,9 +149,31 @@ D_{\rm esc}\stackrel{?}{\simeq}D_\infty,
 
 with inter-escape correlations included if they are not negligible.
 
+## Scientific pragmatism rule
+
+Do not add work simply because an additional check is possible.
+
+Every new concern must be classified as:
+
+```text
+MUST FIX
+CLAIM-LIMITING / DISCUSS
+OPTIONAL / FUTURE WORK
+```
+
+Only `MUST FIX` items automatically block a gate. A `MUST FIX` item must identify a central manuscript claim that would materially fail if the concern is real.
+
+The governing question is:
+
+> Would failure of this additional test materially change the main physical conclusion or the claims we intend to publish?
+
+If the answer is no, record it as optional rather than expanding the current gate.
+
 ## Stop rule
 
 Do not add a new physical observable because it is merely interesting. Add one only to resolve a specific failed test or ambiguity.
+
+A validated result should not be reopened only because a more elaborate or more conservative method can be imagined; reopening requires concrete new evidence, a scope mismatch, or a mechanism-threatening issue.
 
 ## Required pre-task report from any new agent
 
@@ -158,6 +184,21 @@ Before executing a new scientific task, state in 5–10 lines:
 3. what the current gate is;
 4. how the task advances the gate;
 5. what result would falsify or weaken the current hypothesis.
+
+## Required reviewer output
+
+Any PRL reviewer / research-reviewer task must separate its output into:
+
+```text
+1. CENTRAL CLAIM UNDER REVIEW
+2. MUST FIX
+3. CLAIM-LIMITING / DISCUSS
+4. OPTIONAL / FUTURE WORK
+5. WHAT WOULD ACTUALLY FALSIFY THE CLAIM
+6. RECOMMENDED DECISION: PASS / PASS WITH QUALIFICATION / FAIL
+```
+
+The reviewer team should challenge the central inference, not optimize for removing every imperfection.
 
 ## After each gate
 
