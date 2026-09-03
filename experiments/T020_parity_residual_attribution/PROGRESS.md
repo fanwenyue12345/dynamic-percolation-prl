@@ -12,4 +12,4 @@ CURRENT NUMERICAL RESULT: At s=256, total=-29.104603; direct-minus-observed-GK=-
 BLOCKERS: None.
 NEXT STEP: Independent review; no model change or retry is authorized.
 GIT BRANCH: agent/physics-research-codex/7868da18c689
-LATEST COMMIT: 1cd5197
+LATEST COMMIT: 7afbbb3 (analysis packet; final progress pointer commit follows)
