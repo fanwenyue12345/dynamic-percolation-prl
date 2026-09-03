@@ -1,0 +1,62 @@
+{
+  "task": "T014_original_alpha_valley_validation",
+  "frozen_at": "2026-09-03",
+  "purpose": "Validate the manuscript alpha valley with the exact historical estimator, using T011 only after this packet is committed.",
+  "historical_estimator": {
+    "path": "reference_material/legacy_analysis/pbc_mc_bundle/scripts/alfa_localmc_pbc_cpp.py",
+    "import_commit": "27bcc33a35e0ad4c5c84914c9ee6b03867312d3e",
+    "sha256": "f929c50ecd253c8a8fd83474f6ad63bcc7c44b2d88bee108946bc82d474fd5ec",
+    "function": "local_log_slope",
+    "window_decades": 0.3,
+    "min_points": 10,
+    "smooth_window": 5
+  },
+  "discovery_inputs": {
+    "commit": "0b63d8e8e9fd17ccfc322a4945ddfc98507ce211",
+    "created_before_t011_production_commit": "536355b30ec6a6643b3227e0c5bcf6f47eb91a60",
+    "files": [
+      {
+        "tau_bond": 1000,
+        "kind": "aggregate_msd",
+        "path": "data/dynamic_pilot/tau_1e3/EMSD_localmc_pbc_M200_p0.380_modetau1000_tau1000_gamma1.txt",
+        "sha256": "fdb97db6bf987a3b361088d9dfaa8c19aa063fa4c65ae9c54621377d236a0a18"
+      },
+      {
+        "tau_bond": 1000,
+        "kind": "historical_alpha",
+        "path": "data/dynamic_pilot/tau_1e3/EMSD_localmc_pbc_M200_p0.380_modetau1000_tau1000_gamma1_alpha_avg.txt",
+        "sha256": "c94344996ddc2af95a9d6fc78297d921945dbfc42d66fb6271ee5aba09ba0ff4"
+      },
+      {
+        "tau_bond": 10000,
+        "kind": "aggregate_msd",
+        "path": "data/dynamic_pilot/tau_1e4/EMSD_localmc_pbc_M200_p0.380_modetau10000_tau10000_gamma1.txt",
+        "sha256": "f4d8d5c12e14d0e1312e6875cf4b79dc84ca1c236dbf483d36c4768359ca340f"
+      },
+      {
+        "tau_bond": 10000,
+        "kind": "historical_alpha",
+        "path": "data/dynamic_pilot/tau_1e4/EMSD_localmc_pbc_M200_p0.380_modetau10000_tau10000_gamma1_alpha_avg.txt",
+        "sha256": "387494a753a58b8aa02808aef2e5f00ada76d352716e11ca8d3cceb8d7c3991f"
+      }
+    ]
+  },
+  "confirmation_input": {
+    "task": "T011_alpha_resolution_protocol",
+    "commit": "536355b30ec6a6643b3227e0c5bcf6f47eb91a60",
+    "parameters": {"M": 200, "p": 0.38, "gamma": 1, "tau_bond": [1000, 10000], "run_ids": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132]},
+    "outer_uncertainty_unit": "complete run ID"
+  },
+  "intervals": {
+    "1000": {"early": [10, 30], "valley": [40, 100], "late": [1000, 3000]},
+    "10000": {"early": [50, 150], "valley": [200, 500], "late": [10000, 30000]}
+  },
+  "bootstrap": {"resamples": 10000, "seed": 20260903, "percentile": "linear interpolation at (n-1)*p"},
+  "decision": {
+    "summaries": "unweighted means of original-estimator alpha(t) values whose center times are in each closed interval",
+    "contrasts": ["alpha_early - alpha_valley", "alpha_late - alpha_valley"],
+    "simultaneous_lower_bound": "per tau, observed contrast minus the 97.5th percentile of the bootstrap max over both observed-minus-bootstrap contrasts",
+    "pass": "both lower bounds are strictly greater than zero for each tau; overall PASS requires both tau conditions"
+  },
+  "prohibitions": ["no new trajectories", "no estimator changes", "no interval changes after confirmation data access", "no T013 changes", "no mechanism or formula claim"]
+}
