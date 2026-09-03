@@ -1,0 +1,26 @@
+# Build artifacts
+/build/
+*.o
+*.obj
+
+# Simulation / post-processing outputs (regenerated locally)
+/data/
+outputs_dynamic_mu*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# SLURM logs
+*.out
+*.err
+slurm-*.out
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
