@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-01
+Last updated: 2026-09-03
 
 ## Validated foundations
 
@@ -15,11 +15,91 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is ready to be separately scoped. Its protocol must pre-register an observable and a null/control comparison that distinguishes structural memory from the finite-time transport reconstruction already validated in T002. It must use independent-run uncertainty and may not use the T002 finite-time PASS as evidence for \(D_\infty\), escape, or structural memory.
+**Gate 2 — independent structural-memory discrimination** is the next scientific gate.
 
-Before a Gate-2 claim can be evaluated, the new task must define its structural observable, its renewal-matched null, its analysis horizon, and its acceptance criterion. The frozen-network and dynamic controls remain controls rather than exact numerical identities or asymptotic transport results.
+Before a Gate-2 claim can be evaluated, the task must pre-register:
 
-No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been evaluated or interpreted.
+- a structural observable;
+- a renewal-matched null/control comparison;
+- an analysis horizon;
+- independent-run uncertainty treatment;
+- an acceptance / rejection criterion.
+
+The frozen-network and dynamic controls remain controls rather than asymptotic transport claims. No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been validated.
+
+## 2026-09-03 research checkpoint — locked scientific direction
+
+The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:
+
+\[
+\boxed{
+\text{static spectral / return-correlation reference}
+\rightarrow
+\text{dynamic return-correlation change}
+\rightarrow
+\text{independent structural-memory discrimination}
+\rightarrow
+\text{MSD and }D_\infty\text{ prediction}
+\rightarrow
+\text{escape cross-validation}
+}
+\]
+
+### Core physical hypothesis — still unvalidated
+
+The working mechanism is:
+
+> Dynamic renewal does not restore diffusion by adding an independent linear transport channel from the initial time. Instead, renewal changes the return-correlation budget that produces localization on a frozen finite cluster. Long-time diffusion may emerge when the negative frozen return memory is no longer able to complete its cancellation of the instantaneous step variance.
+
+This is a **hypothesis to test**, not a validated conclusion.
+
+### Immediate scientific priorities
+
+1. Measure and compare matched stationary return correlations
+   \[
+   C_{\mathrm{fr}}(\ell),\qquad C_{\mathrm{dyn}}(\ell),
+   \]
+   with independent-run uncertainty.
+2. Quantify the correlation-budget change
+   \[
+   \Delta C_\ell=C_{\mathrm{dyn}}(\ell)-C_{\mathrm{fr}}(\ell),
+   \]
+   without inferring asymptotic \(D_\infty\) from T002 finite-time reconstruction alone.
+3. Pre-register and test an **independent** structural-memory observable. `Q_Lag` is only a candidate proxy, not the assumed answer. Alternative candidates may include local transition-kernel persistence or low-frequency mode overlap if the pre-registered candidate fails.
+4. Only if an independent \(Q_{\mathrm{tr}}\) is supported, test whether it predicts the dynamic correlation, the stationary MSD, and ultimately \(D_\infty\) without fitting an independent linear tail.
+5. Treat escape statistics as an independent coarse-grained cross-check, not as a substitute for the Green--Kubo / return-memory test.
+
+### Exact / validated versus hypothetical
+
+**Validated / controlled:** T001 static finite-cluster spectral theory; D001 instrumentation; T002 finite-horizon Green--Kubo/MSD reconstruction convention.
+
+**Not yet validated:** asymptotic \(D_\infty\); structural memory; Jaccard as transport memory; \(Q_{\mathrm{tr}}\); memory-filter factorization; escape mechanism; \(D_{\mathrm{esc}}\simeq D_\infty\); universal collapse; model-rule robustness.
+
+### Stop rule
+
+Do not introduce a new physical observable merely because it is interesting. Add a new observable only when a current pre-registered test fails or leaves a specific ambiguity that the new observable is designed to resolve.
+
+## Agent synchronization protocol
+
+Before any **new scientific task** is started, the agent must read, in this order:
+
+1. `docs/planning/CURRENT_RESEARCH_GATE.md`
+2. `docs/planning/PROGRAM_STATE.md`
+3. `docs/planning/DECISION_LOG.md`
+4. `docs/planning/PRL_dynamic_percolation_todolist.md`
+5. `manuscript/supplementary/apssamp_theory_rechecked_detailed.tex` when theory details are relevant.
+
+Before execution, the agent must report briefly:
+
+1. what has already been validated;
+2. what remains hypothetical;
+3. what the current scientific gate is;
+4. how the requested task advances that gate;
+5. what result would count as failure of the current hypothesis.
+
+A task already in progress must finish under its original scope and acceptance criteria. New planning documents must not retroactively change a running task's hypothesis, protocol, or PASS/FAIL standard.
+
+After each major gate, update `PROGRAM_STATE.md` and append a dated entry to `DECISION_LOG.md` **before** beginning the next scientific gate.
 
 ## T002 production-data provenance requirement
 
