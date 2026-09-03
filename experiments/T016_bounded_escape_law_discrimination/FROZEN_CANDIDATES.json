@@ -1,0 +1,63 @@
+{
+  "task": "T016_bounded_escape_law_discrimination",
+  "sealed_at": "2026-09-03",
+  "inputs": {
+    "t010_provenance": {
+      "path": "experiments/T010_cluster_episode_escape_transport/production/analysis/provenance.json",
+      "sha256": "adafba80c01477984cba6d712aa664cad3fff04d1cf2a1abf72399b04a6626f3"
+    },
+    "t001_spectral_table": {
+      "path": "experiments/T001_static_cluster_spectral_validation/outputs/tables/random_cluster_validation.csv",
+      "sha256": "a8323c7f8f67369dcf9dd06d7f4d11590a20842bbfcc4ef8be7826ae43522dd5"
+    },
+    "t015_packet": {
+      "path": "experiments/T015_cluster_resolved_escape_exploration/FROZEN_INPUTS.json",
+      "sha256": "83a36b081bc952a3da584fd6afcae2273baac851becbe7e76425a74ba779bc40"
+    },
+    "t015_summary": {
+      "path": "experiments/T015_cluster_resolved_escape_exploration/production/analysis/cluster_summary.csv",
+      "sha256": "95f402b6e3f1a20e0d062a1129e783414cab14f5fa257fb45a68686a9b960aac"
+    },
+    "t015_provenance": {
+      "path": "experiments/T015_cluster_resolved_escape_exploration/production/analysis/provenance.json",
+      "sha256": "ec3a7731cd63dafeec294e9ccf29da8bbf2e2cf0d9f7424e56feb850d96b2fa1"
+    }
+  },
+  "finite_horizon_definitions": {
+    "H": 100000,
+    "k_eff_H": "1 / RMST_H",
+    "D_episode_H": "k_eff_H * m2 * g_corr / 4, only for rows with resolved g_corr",
+    "x": "tau_bond / t_explore",
+    "K": "k_eff_H * t_explore = t_explore / RMST_H",
+    "Q": "4 * D_episode_H * t_explore / (m2 * g_corr) = K, only where g_corr is resolved"
+  },
+  "candidates": [
+    {
+      "id": "C1_static_exploration",
+      "physical_motivation": "Escape is controlled by completing the support-limited static-cluster exploration clock; bond renewal is not rate limiting.",
+      "time_relation": "t_candidate = t_explore",
+      "prediction": "K = 1; D_episode_H = m2*g_corr/(4*t_explore)",
+      "parameter_source": "T001 p=0.38 same-bin exact spectral adaptive_plateau_time; no fitted coefficient"
+    },
+    {
+      "id": "C2_bond_renewal",
+      "physical_motivation": "A decorrelation of the independently renewing bond field is the rate-limiting waiting clock for escape.",
+      "time_relation": "t_candidate = tau_bond",
+      "prediction": "K = 1/x; D_episode_H = m2*g_corr/(4*tau_bond)",
+      "parameter_source": "T010/T015 tau_bond definition (one bond-field correlation time); no fitted coefficient"
+    },
+    {
+      "id": "C3_serial_exploration_plus_renewal",
+      "physical_motivation": "Static exploration and bond-field renewal are sequential, non-overlapping finite-horizon bottlenecks.",
+      "time_relation": "t_candidate = t_explore + tau_bond",
+      "prediction": "K = 1/(1+x); D_episode_H = m2*g_corr/(4*(t_explore+tau_bond))",
+      "parameter_source": "Sum of the independently defined T001 exploration clock and T010/T015 bond correlation time; no fitted coefficient"
+    }
+  ],
+  "comparison_rule": {
+    "eligible_rows": "T015 rows with non-NA t_explore; D comparison additionally requires resolved g_corr",
+    "uncertainty": "Transform the pre-existing equal-run RMST 95% bootstrap interval monotonically into a K interval; it is an uncertainty proxy, not a refit of the pooled KM estimator.",
+    "falsification": "For a candidate with no fitted parameters, call an eligible row incompatible when its exact predicted K lies outside that transformed interval. Do not tune or fit any coefficient.",
+    "prohibitions": ["no new trajectories", "no new tau values", "no alpha calculations", "no regression", "no interpolation", "no symbolic regression", "no relabeling finite-horizon quantities as asymptotic"]
+  }
+}
