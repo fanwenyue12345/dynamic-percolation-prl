@@ -8,4 +8,4 @@ CURRENT NUMERICAL RESULT: Dynamic T022 raw probe masks and velocities exactly ma
 BLOCKERS: No numeric configured cost limit is recorded in the checkout, so no formal threshold comparison is possible. Production remains unlaunched by instruction.
 NEXT STEP: Reviewer assesses the documented preflight readiness/cost, then delegates any production decision separately.
 GIT BRANCH: agent/physics-research-codex/80d61ae4501b
-LATEST COMMIT: d54083b05b6897d7d52f96da740669742e1c832a (source checkpoint; preflight report pending commit)
+LATEST COMMIT: 4dc76631dbac75b0bfe76248aa67adc833cb7493 (excluded-preflight record)
