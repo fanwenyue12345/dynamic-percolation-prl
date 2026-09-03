@@ -37,6 +37,23 @@ def sha(path):
         for x in iter(lambda:f.read(1048576),b""):h.update(x)
     return h.hexdigest()
 
+def m2_component(rows, bin_name):
+    """One run's walker-local mean episode displacement for a size bin.
+
+    This intentionally has no lag-coverage condition.  As in the frozen T015
+    definition, only completed episodes supply an escape displacement; walkers
+    contribute equally within a run, and the caller averages run components.
+    """
+    seq=defaultdict(list)
+    for r in rows:
+        if not int(r["right_censored"]):seq[int(r["walker_id"])].append(r)
+    components=[]
+    for q in seq.values():
+        q.sort(key=lambda r:int(r["episode_index"]))
+        v=[int(r["squared_displacement"]) for r in q if label(r["initial_cluster_size"])==bin_name]
+        if v:components.append(statistics.fmean(v))
+    return None if not components else statistics.fmean(components)
+
 def corr_components(rows, bin_name, lagmax):
     seq=defaultdict(list)
     for r in rows:
@@ -81,15 +98,19 @@ def main(task):
             km=kaplan_meier(pooled,H)
             for e in km["events"]:curves.append({"tau_bond":tau,"size_bin":b,**e})
             run_rmst=[kaplan_meier(rs,H)["restricted_mean"] for rs in runs if rs]
+            m2_comp=[m2_component(rs,b) for rs in runs]; m2_comp=[x for x in m2_comp if x is not None]
             comp=[corr_components(rs,b,lag) for rs in runs]; comp=[x for x in comp if x]
-            m2=sigma=g=None
+            m2=statistics.fmean(m2_comp) if m2_comp else None
+            sigma=g=None
             if len(comp)>=8:
-                m2=statistics.fmean(x[0] for x in comp); sigma=statistics.fmean(x[1] for x in comp); g=sigma/m2
+                corr_m2=statistics.fmean(x[0] for x in comp)
+                sigma=statistics.fmean(x[1] for x in comp); g=sigma/corr_m2
             clock=static_clock(lookup,b); rmst_ci=bootstrap(run_rmst,p["bootstrap_seed"]+tau); g_ci=bootstrap([x[2] for x in comp],p["bootstrap_seed"]+tau+1) if len(comp)>=8 else (None,None,None)
-            summaries.append({"tau_bond":tau,"size_bin":b,"episodes":len(pooled),"right_censored":sum(int(r["right_censored"]) for r in pooled),"censor_fraction":km["censor_fraction"],"restricted_mean_H":km["restricted_mean"],"effective_rate_H":1/km["restricted_mean"],"rmst_equal_run":rmst_ci[0],"rmst_ci95_low":rmst_ci[1],"rmst_ci95_high":rmst_ci[2],"displacement_m2":m2,"g_corr_lag32":g,"g_corr_ci95_low":g_ci[1],"g_corr_ci95_high":g_ci[2],"static_t_explore_spectral":clock,"static_clusters":len(lookup.get(b,[])),"Lambda_restricted_over_static":None if clock is None else km["restricted_mean"]/clock,"correlation_status":"resolved" if g is not None else "unresolved (<8 complete run components)"})
+            summaries.append({"tau_bond":tau,"size_bin":b,"episodes":len(pooled),"right_censored":sum(int(r["right_censored"]) for r in pooled),"censor_fraction":km["censor_fraction"],"restricted_mean_H":km["restricted_mean"],"effective_rate_H":1/km["restricted_mean"],"rmst_equal_run":rmst_ci[0],"rmst_ci95_low":rmst_ci[1],"rmst_ci95_high":rmst_ci[2],"displacement_m2":m2,"displacement_m2_run_components":len(m2_comp),"g_corr_lag32":g,"correlation_run_components":len(comp),"g_corr_ci95_low":g_ci[1],"g_corr_ci95_high":g_ci[2],"static_t_explore_spectral":clock,"static_clusters":len(lookup.get(b,[])),"Lambda_restricted_over_static":None if clock is None else km["restricted_mean"]/clock,"correlation_status":"resolved" if g is not None else "unresolved (<8 complete run components)"})
     for name,rows in (("cluster_summary.csv",summaries),("survival_hazard.csv",curves)):
         with (out/name).open("w",newline="") as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    (out/"provenance.json").write_text(json.dumps({"frozen_packet_sha256":sha(task/"FROZEN_INPUTS.json"),"source_t010_commit":"198ffcc514d968f44aed37bb6afedfdc06321c88","definition":"censored KM and fixed lag-32 walker-local factor"},indent=2)+"\n")
+            terminator="\n" if name=="cluster_summary.csv" else "\r\n"
+            w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator=terminator);w.writeheader();w.writerows(rows)
+    (out/"provenance.json").write_text(json.dumps({"frozen_packet_sha256":sha(task/"FROZEN_INPUTS.json"),"source_t010_commit":"198ffcc514d968f44aed37bb6afedfdc06321c88","definition":"censored KM; independent equal-run walker-local m2; fixed lag-32 walker-local factor"},indent=2)+"\n")
 
 if __name__=="__main__":main(sys.argv[1])

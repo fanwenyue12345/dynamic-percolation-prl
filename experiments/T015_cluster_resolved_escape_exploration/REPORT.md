@@ -15,11 +15,16 @@ sets but produce no survival drop.  The restricted mean is
 `RMST_H=sum_{t=0}^{H-1}S(t|b)` and `k_eff,H=1/RMST_H`; neither is an
 exponential-rate estimate nor an extrapolation beyond H.
 
-The displacement scale is the equal-run walker-local mean episode increment
-`m2=<|Delta R|^2>`.  The reported correlation factor is inherited from the
-sealed T010 lag-32 Bartlett convention, but conditioned on the focal initial
-size bin: `g_corr=[m2+2 sum_(l=1)^32(1-l/33) C_l]/m2`.  It is marked resolved
-only when at least eight complete run-level components provide every lag.
+The displacement scale is the equal-run walker-local mean completed-episode
+increment `m2=<|Delta R|^2>`: within a run each qualifying walker is weighted
+equally, then the available run-ID components are weighted equally.
+`displacement_m2_run_components` is the number of such run IDs.  This
+quantity is computed independently of correlation eligibility.  The reported
+correlation factor is inherited from the sealed T010 lag-32 Bartlett
+convention, but conditioned on the focal initial size bin:
+`g_corr=[m2+2 sum_(l=1)^32(1-l/33) C_l]/m2`.  It is marked resolved only when
+at least eight complete run-level components provide every lag; otherwise
+`g_corr` and its interval are `NA`, without suppressing `m2`.
 
 ## Independent static clock
 
@@ -44,6 +49,15 @@ All 18 tau/bin combinations, survival events, hazards, censoring fractions,
 run-ID RMST intervals, and static-support flags are in the two CSV outputs.
 At tau=10000, correlation is unresolved in bins below [32,63] under the fixed
 complete-run/lag-32 criterion; this is an evidence limit, not zero correlation.
+Their independently computed displacement scales are retained:
+
+| tau | bin | m2 | m2 run components | g_corr |
+|---:|---|---:|---:|---|
+| 10000 | [1] | 1.000 | 14 | NA |
+| 10000 | [2,3] | 2.076 | 16 | NA |
+| 10000 | [4,7] | 4.849 | 16 | NA |
+| 10000 | [8,15] | 8.975 | 16 | NA |
+| 10000 | [16,31] | 16.601 | 16 | NA |
 
 ## Interpretation and limitations
 

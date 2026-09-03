@@ -14,3 +14,9 @@ python experiments/T015_cluster_resolved_escape_exploration/scripts/analyze_clus
 
 The static exploration clock is deliberately reported only for size bins
 covered by T001's p=0.38 exact spectral table; unsupported bins are `NA`.
+
+`cluster_summary.csv` reports `displacement_m2` independently of correlation:
+it is the equal-run mean of each run's walker-local completed-episode mean.
+`displacement_m2_run_components` records the number of contributing run IDs.
+The lag-32 factor and its interval remain `NA` unless the pre-fixed complete
+run/lag-32 eligibility criterion is met.
