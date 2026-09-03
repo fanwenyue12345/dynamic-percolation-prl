@@ -1,0 +1,52 @@
+{
+  "task": "T019_finite_time_msd_transfer",
+  "status": "FROZEN_BEFORE_DERIVED_OUTCOMES",
+  "source": {
+    "t002_data_commit": "74fdd30e299937af266ab5b19bc3e93e24f33bc7",
+    "t002_source_id": "b119684905ff497460881cca964a90167dbcfa82",
+    "input_directory": "experiments/T002_dynamic_green_kubo_pilot/data/processed/per_run",
+    "input_conditions": ["static", "dynamic_tau100", "fast_tau10"],
+    "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+    "required_header": ["run_id", "lag", "velocity_correlation", "direct_stationary_msd", "green_kubo_msd"],
+    "required_lags": [0, 256]
+  },
+  "frozen_t018_candidate": {
+    "candidate_spec_commit": "b1e389f",
+    "analysis_commit": "ab96eeccc6bf3579a6d884167e979301f689430d",
+    "formula_lag_zero": "C_pred(0;tau=10) = C_dyn_observed(0;tau=10)",
+    "formula_positive_lag": "C_pred(k;tau=10) = exp(-lambda*(100/10)*k/100)*C_frozen(k) = exp(-lambda*k/10)*C_frozen(k), for k=1,...,256",
+    "lambda": 2.4446017457753584,
+    "lambda_source": "The fixed T018 tau=100 condition-mean calibration; it is not refit in T019.",
+    "calibration_split": "dynamic_tau100 calibration; fast_tau10 held out",
+    "boundary_convention": "The stored observed fast_tau10 C_dyn(0) is retained only at lag zero, separately for each bootstrap replicate; it is not fitted."
+  },
+  "finite_green_kubo_map": {
+    "target_condition": "fast_tau10",
+    "horizons": [1, 256],
+    "formula": "MSD_pred(s)=s*C_pred(0)+2*sum_{u=1}^{s-1}(s-u)*C_pred(u), for s=0,...,256; MSD_pred(0)=0.",
+    "direct_target": "Per-run stored direct_stationary_msd(s), averaged only after loading; no direct-MSD value enters lambda, C_pred, or any model parameter.",
+    "finite_limit": "All results terminate at observed s=256. This is not an asymptotic MSD, D_infinity, or long-time Green--Kubo limit."
+  },
+  "inference": {
+    "primary_outer_unit": "independent run ID",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 190326,
+    "sampling": "For each replicate, sample eight run IDs with replacement independently within static and fast_tau10; calculate the static mean kernel, the held-out tau=10 observed C(0), the T018-fixed C_pred, the predicted MSD curve, and the direct-MSD target curve. dynamic_tau100 is not resampled because lambda is frozen."
+  },
+  "metrics": {
+    "full_curve_r2": "1-sum_{s=1}^{256}[MSD_direct(s)-MSD_pred(s)]^2/sum_{s=1}^{256}[MSD_direct(s)-mean_{j=1..256}MSD_direct(j)]^2",
+    "full_curve_rmse": "sqrt(mean_{s=1}^{256}[MSD_direct(s)-MSD_pred(s)]^2)",
+    "endpoint_residual": "MSD_direct(256)-MSD_pred(256)",
+    "endpoint_ratio": "MSD_pred(256)/MSD_direct(256)"
+  },
+  "preregistered_decision": {
+    "pass_if_all": [
+      "held-out mean-curve MSD R2 >= 0.50 over every horizon s=1,...,256",
+      "both held-out mean direct MSD(256) and predicted MSD(256) are positive",
+      "held-out MSD(256) endpoint ratio is between 0.5 and 2.0 inclusive"
+    ],
+    "otherwise": "FAIL",
+    "failure_action": "Preserve the failure and stop. Do not change the transfer, lambda, boundary convention, horizons, target, or acceptance criteria."
+  },
+  "claims_excluded": ["Q_tr identification", "causal mechanism", "asymptotic Green--Kubo limit", "D_infinity", "parameter fitting to direct MSD", "simulation result"]
+}
