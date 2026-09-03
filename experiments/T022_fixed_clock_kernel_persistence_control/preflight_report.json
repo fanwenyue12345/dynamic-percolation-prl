@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "binary_sha256": "0716686dac52766ccb113fc4cb942cce60aaabe844767cb3143ea4eb40f293d5",
+      "mode": "dynamic",
+      "raw_sha256": {
+        "metadata.json": "b05b3c46fe2d849ba8c8daa3c0d69d1001174c8977969c9903bf7591135e8310",
+        "probe_masks.bin": "ea455134840d404cdd2f24dffa0f68e6656dcba8f369fb49bdc496ae0ba610d8",
+        "velocities.bin": "b191b131911387866c5e1795d674d4be3744996c3ec64a718002ae6bce1d06fd"
+      },
+      "sys_cpu_seconds": 0.0,
+      "user_cpu_seconds": 0.03,
+      "wall_seconds": 1.09
+    },
+    {
+      "binary_sha256": "0716686dac52766ccb113fc4cb942cce60aaabe844767cb3143ea4eb40f293d5",
+      "mode": "static",
+      "raw_sha256": {
+        "metadata.json": "7b4808b8beafc637c1b6776bb3083769e3d30ecd67649eb951efbda3c4804249",
+        "probe_masks.bin": "46a53655d810b7bccd7ee0ac2d40c985647493c4d46a28cf98c04d1d0c2c9b82",
+        "velocities.bin": "c47e359fadeec89789ad1fd1c8f4562ed4665645823fdbc9ba41045a6c025034"
+      },
+      "sys_cpu_seconds": 0.0,
+      "user_cpu_seconds": 0.0,
+      "wall_seconds": 0.0
+    }
+  ],
+  "four_condition_cpu_seconds_extrapolated": 0.06,
+  "four_condition_wall_seconds_extrapolated": 2.18,
+  "kind": "excluded_non_analysis_preflight",
+  "production_data": false,
+  "source_provenance": {
+    "historical_commit": "d5de2c5",
+    "historical_reducer_path": "experiments/T003_structural_memory_discrimination_pilot/t003_raw_reducer.cpp",
+    "historical_runner_path": "experiments/T003_structural_memory_discrimination_pilot/t003_probe_runner.cpp",
+    "reducer_sha256": "1b7407b7700072dd42cad992e10e868f6126486591b8dcf9594d16d71a0ba80f",
+    "runner_sha256": "21be79825261c95df0a5b7c3c4004ecff0503751fb8ccfbe2f96e3d82f5d1829",
+    "t022_reducer_sha256": "1b7407b7700072dd42cad992e10e868f6126486591b8dcf9594d16d71a0ba80f",
+    "t022_runner_sha256": "38baf5c3b3f8491c8182baf55814181ef66f1d525f2004b77514129cc5ad63b4"
+  }
+}
