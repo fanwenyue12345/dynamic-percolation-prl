@@ -53,6 +53,7 @@ def main() -> None:
     report = {
         "kind": "excluded_non_analysis_preflight",
         "production_data": False,
+        "source_provenance": json.loads((Path(__file__).with_name("SOURCE_PROVENANCE.json")).read_text()),
         "conditions": [
             inspect_run(arguments.root / "dynamic_run0", "dynamic", arguments.root / "dynamic_time.txt", binary_sha256),
             inspect_run(arguments.root / "static_run0", "static", arguments.root / "static_time.txt", binary_sha256),
