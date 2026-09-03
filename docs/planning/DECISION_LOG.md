@@ -34,3 +34,27 @@ Do not delete previous decisions when the research direction changes.
 - **Decision:** Integrate T002 as a scoped finite-time transport-validation PASS. Do not infer escape, topology change, structural memory, or any asymptotic diffusion result from this decision.
 - **New direction:** Gate 2 is ready for a separately scoped independent structural-memory discrimination test. Before execution, pre-register the structural observable, renewal-matched null/control, time horizon, independent-run uncertainty treatment, and acceptance criterion.
 - **PRL implication:** The current manuscript program may cite only the finite-time reconstruction validation. No \(D_\infty\) or structural-memory claim is supported by T002 alone.
+
+## 2026-09-03 — Lock the return-memory mechanism as the working scientific direction
+
+- **Related task ID:** Program-level checkpoint before Gate 2.
+- **Previous hypothesis / risk:** The project contained several plausible but partially overlapping narratives: accessible-cluster Jaccard renewal, escape events, renewal-window models, empirical confined-plus-linear MSD fits, and the newer Green--Kubo return-memory picture. Continuing to add observables risked letting different agents pursue locally interesting analyses without a single falsifiable scientific hierarchy.
+- **New evidence:** T001 has validated the static finite-cluster spectral / Green--Kubo foundation, and T002 has validated only a finite-horizon Green--Kubo/MSD reconstruction convention. The detailed working theory now separates exact identities from testable closures and shows that the central dynamic question can be posed as a change in the return-correlation budget between matched frozen and renewing references. No structural-memory proxy or escape mechanism has yet been validated.
+- **Interpretation:** The strongest current route is not to assume Jaccard, escape, or a phenomenological MSD decomposition as the answer. The program should first establish how renewal changes matched stationary return correlations; only then should it test whether an independently measured structural observable explains that change.
+- **Decision:** Lock the working hierarchy as
+  \[
+  \text{static spectral / return-correlation reference}
+  \rightarrow
+  \text{dynamic return-correlation change}
+  \rightarrow
+  \text{independent structural-memory discrimination}
+  \rightarrow
+  \text{MSD and }D_\infty\text{ prediction}
+  \rightarrow
+  \text{escape cross-validation}.
+  \]
+  The physical hypothesis that renewal restores diffusion by preventing completion of the frozen negative return-correlation cancellation remains explicitly **unvalidated** until Gate-2 evidence supports it.
+- **New direction:** Pre-register one structural-memory observable and a renewal-matched null/control before Gate 2. `Q_Lag` is a candidate only; local transition-kernel persistence or low-frequency mode overlap are fallback candidates if the first pre-registered observable fails. Escape statistics remain an independent coarse-grained cross-check rather than the primary mechanism test.
+- **Stop rule:** Do not add new physical observables merely because they are interesting. A new observable must resolve a specific failed test or ambiguity created by the current gate.
+- **Agent synchronization:** Before any new scientific task, read `CURRENT_RESEARCH_GATE.md`, `PROGRAM_STATE.md`, `DECISION_LOG.md`, and the PRL roadmap. A task already in progress must finish under its original hypothesis, protocol, and acceptance criteria; updated planning must not retroactively change a running task.
+- **PRL implication:** A PRL-level claim requires more than event statistics. The decisive upgrade would be an independently measured structural-memory quantity that predicts the dynamic correlation budget, the stationary MSD, and ultimately \(D_\infty\) across multiple parameters without fitting an independent long-time linear channel. Collapse / robustness tests come only after the central mechanism survives this discrimination gate.
