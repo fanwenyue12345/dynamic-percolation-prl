@@ -1,0 +1,21 @@
+{
+  "task": "T020_parity_residual_attribution",
+  "status": "FROZEN_BEFORE_DERIVED_OUTCOMES",
+  "source_commit": "74fdd30e299937af266ab5b19bc3e93e24f33bc7",
+  "source_id": "b119684905ff497460881cca964a90167dbcfa82",
+  "conditions": ["static", "dynamic_tau100", "fast_tau10"],
+  "run_ids": [1,2,3,4,5,6,7,8],
+  "header": ["run_id","lag","velocity_correlation","direct_stationary_msd","green_kubo_msd"],
+  "lags": [0,256],
+  "frozen_t018": {"lambda": 2.4446017457753584, "positive_lag": "C_pred(k)=exp(-lambda*k/10)*C_static(k), k>=1", "lag_zero": "C_pred(0)=C_fast_tau10(0)"},
+  "horizons": [1,256],
+  "decomposition": {
+    "total": "R_total(s)=MSD_direct(s)-MSD_pred(s)",
+    "reconstruction": "R_recon(s)=MSD_direct(s)-MSD_GK[C_obs](s)",
+    "odd": "R_odd(s)=2 sum_{1<=u<s, u odd}(s-u)[C_obs(u)-C_pred(u)]",
+    "even_nonzero": "R_even(s)=2 sum_{1<=u<s, u even}(s-u)[C_obs(u)-C_pred(u)]",
+    "identity": "R_total(s)=R_recon(s)+R_odd(s)+R_even(s); C_obs(0)=C_pred(0), so no lag-zero observed-minus-candidate term exists."
+  },
+  "inference": {"bootstrap_replicates": 10000, "bootstrap_seed": 200327, "outer_unit": "independent run ID", "sampling": "At each replicate independently resample 8 static and 8 fast_tau10 run IDs with replacement. Compute static C, fast C_obs and direct MSD from their sampled condition means. dynamic_tau100 is audited but not resampled because lambda is frozen."},
+  "claims_excluded": ["new model", "fit", "alternative transfer", "parity-resolved transfer", "Q_tr", "mechanism", "D_infinity"]
+}
