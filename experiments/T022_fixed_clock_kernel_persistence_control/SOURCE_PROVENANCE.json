@@ -1,0 +1,9 @@
+{
+  "historical_commit": "d5de2c5",
+  "historical_runner_path": "experiments/T003_structural_memory_discrimination_pilot/t003_probe_runner.cpp",
+  "historical_reducer_path": "experiments/T003_structural_memory_discrimination_pilot/t003_raw_reducer.cpp",
+  "runner_sha256": "21be79825261c95df0a5b7c3c4004ecff0503751fb8ccfbe2f96e3d82f5d1829",
+  "reducer_sha256": "1b7407b7700072dd42cad992e10e868f6126486591b8dcf9594d16d71a0ba80f",
+  "t022_runner_sha256": "38baf5c3b3f8491c8182baf55814181ef66f1d525f2004b77514129cc5ad63b4",
+  "t022_reducer_sha256": "1b7407b7700072dd42cad992e10e868f6126486591b8dcf9594d16d71a0ba80f"
+}

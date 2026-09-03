@@ -1,0 +1,67 @@
+{
+  "task": "T022_fixed_clock_kernel_persistence_control",
+  "horizon": 256,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20260903,
+  "condition_reconstruction": [
+    {
+      "condition": "p030_static",
+      "p": 0.3,
+      "mode": "static",
+      "direct_msd_h256": 3.3928498862158647,
+      "direct_msd_h256_sem_outer_run": 0.18541066156790945,
+      "green_kubo_msd_h256": 3.4347406790412442,
+      "green_kubo_msd_h256_sem_outer_run": 0.19990489911747125,
+      "reconstruction_z": 1.0136182419794864
+    },
+    {
+      "condition": "p030_dynamic",
+      "p": 0.3,
+      "mode": "dynamic",
+      "direct_msd_h256": 18.31467154990247,
+      "direct_msd_h256_sem_outer_run": 0.4961105244319114,
+      "green_kubo_msd_h256": 18.205539996170373,
+      "green_kubo_msd_h256_sem_outer_run": 0.43457421176623107,
+      "reconstruction_z": 0.7099558616852822
+    },
+    {
+      "condition": "p045_static",
+      "p": 0.45,
+      "mode": "static",
+      "direct_msd_h256": 22.303834118985694,
+      "direct_msd_h256_sem_outer_run": 0.5006986594046171,
+      "green_kubo_msd_h256": 22.761785404645604,
+      "green_kubo_msd_h256_sem_outer_run": 0.5591133628479079,
+      "reconstruction_z": 1.3386106571378225
+    },
+    {
+      "condition": "p045_dynamic",
+      "p": 0.45,
+      "mode": "dynamic",
+      "direct_msd_h256": 55.29178773163199,
+      "direct_msd_h256_sem_outer_run": 0.7376230821545815,
+      "green_kubo_msd_h256": 55.02446565677962,
+      "green_kubo_msd_h256_sem_outer_run": 0.4853434091977896,
+      "reconstruction_z": 0.5162685903362817
+    }
+  ],
+  "t_struct": {
+    "p0.30_dynamic": 42,
+    "p0.45_dynamic": 41
+  },
+  "transport_release": {
+    "p0.30": {
+      "delta_m": 14.921821663686606,
+      "w": 14.770799317129129
+    },
+    "p0.45": {
+      "delta_m": 32.987953612646294,
+      "w": 32.26268025213402
+    }
+  },
+  "joint_anti_ordering_fraction": {
+    "delta_m": 0.6395,
+    "w": 0.6395
+  },
+  "outcome": "INCONCLUSIVE"
+}
