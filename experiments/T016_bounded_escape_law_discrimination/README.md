@@ -10,6 +10,11 @@ corresponding finite-horizon episode diffusivity
 This is a falsification exercise, not a formula search. It never identifies
 `k_eff,H` or `D_episode,H` with an asymptotic quantity.
 
+The sealed comparison produces 10 rate-eligible rows and five
+resolved-correlation diffusivity rows. `REPORT.md` records the result and its
+scope limits; the detailed no-fit comparison is written to
+`production/analysis/candidate_comparison.csv`.
+
 Reproduce after the analysis script is present:
 
 ```bash

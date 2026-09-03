@@ -1,0 +1,32 @@
+{
+  "frozen_candidate_packet_sha256": "8f28d144763934eb2ec7bd10a5399daac029463594efaec778ae959e42b95a84",
+  "eligible_rate_rows": 10,
+  "eligible_diffusivity_rows": 5,
+  "candidate_counts": {
+    "C1_static_exploration": {
+      "eligible": 10,
+      "compatible": 0,
+      "incompatible": 10
+    },
+    "C2_bond_renewal": {
+      "eligible": 10,
+      "compatible": 0,
+      "incompatible": 10
+    },
+    "C3_serial_exploration_plus_renewal": {
+      "eligible": 10,
+      "compatible": 0,
+      "incompatible": 10
+    }
+  },
+  "two_tau_shared_size_bins": [
+    "[16,31]",
+    "[2,3]",
+    "[32,63]",
+    "[4,7]",
+    "[8,15]"
+  ],
+  "existing_data_discrimination": "sufficient to falsify at least one frozen no-fit candidate",
+  "additional_tau_required": false,
+  "scope_limit": "This compares only the three frozen finite-horizon no-fit candidates; it neither fits nor selects an unrestricted law."
+}
