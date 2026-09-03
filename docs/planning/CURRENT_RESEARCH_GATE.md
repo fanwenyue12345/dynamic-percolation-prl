@@ -32,6 +32,42 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
+## Manuscript-level target mechanism chain
+
+The whole Paper-II story should be kept organized around the following causal chain:
+
+```text
+microscopic bond renewal
+    ↓
+transport-relevant memory is modified
+    ↓
+frozen return-correlation cancellation becomes incomplete
+    ↓
+structural release / successful walker escape becomes possible
+    ↓
+repeated escape / renewal cycles accumulate
+    ↓
+long-time diffusion
+```
+
+Equivalently, the paper aims to connect four levels without skipping a link:
+
+```text
+microscopic rule
+    → mathematical transport memory
+    → walker-centred structural reorganization / escape
+    → macroscopic MSD and diffusion
+```
+
+This is the **target mechanism chain**, not a completed conclusion. Each arrow must be tested independently. In particular:
+
+- `bond renewal → transport-memory change` is tested through matched static/dynamic return correlations;
+- `transport-memory change → incomplete cancellation` is tested through the Green--Kubo correlation budget;
+- `incomplete cancellation / structural renewal → successful escape` requires event-resolved walker-centred data;
+- `escape cycles → long-time diffusion` requires an independent comparison of escape-based transport and the asymptotic MSD coefficient.
+
+The Green--Kubo route and the escape route are complementary. Escape must not be inserted as a proven intermediate until the event-resolved test passes, and escape statistics do not replace the return-memory test.
+
 ## Current hierarchy
 
 ```text
@@ -45,6 +81,8 @@ prediction of stationary MSD and D_infty
     ↓
 escape cross-validation
 ```
+
+The hierarchy above is the **validation order**. The manuscript-level causal chain above is the **physical story we are trying to establish**. These are intentionally distinguished so that the agent does not assume the causal story before it has been tested.
 
 ## Current gate: Gate 2 — independent structural-memory discrimination
 
@@ -98,6 +136,14 @@ The structural quantity must not be inferred from the dynamic MSD and then used 
 ## Escape is a separate cross-check
 
 Escape statistics (`tau_esc`, `ell_esc`, `D_esc`) are a coarse-grained independent validation route. They do not replace the return-memory discrimination test.
+
+The intended final cross-check, if the event decomposition is supported, is:
+
+\[
+D_{\rm esc}\stackrel{?}{\simeq}D_\infty,
+\]
+
+with inter-escape correlations included if they are not negligible.
 
 ## Stop rule
 
