@@ -1,7 +1,9 @@
 import importlib.util
+import json
 import pathlib
 import tempfile
 import unittest
+import warnings
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -38,6 +40,24 @@ class AlphaValleyConfirmationTests(unittest.TestCase):
         outcome = module.evaluate_block_decision(slopes, [slopes] * 20)
         self.assertEqual(outcome["passing_valleys"], ())
         self.assertEqual(outcome["decision"], "NO-GO")
+
+    def test_decision_result_is_json_serializable_without_tuple_keys(self):
+        module = load_module()
+        slopes = [1.20, 1.00, 0.80, 1.00, 1.20, 1.20, 1.20, 1.20]
+        outcome = module.evaluate_block_decision(slopes, [slopes] * 2)
+        encoded = module.json_ready_decision(outcome)
+        self.assertIn("contrasts", encoded)
+        json.dumps(encoded, sort_keys=True)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "requires NumPy")
+    def test_block_slope_never_logs_the_zero_time_sample(self):
+        import numpy as np
+        module = load_module()
+        means = np.asarray([[0.0, 1.0, 4.0, 9.0]])
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)
+            slopes = module._slopes_for_means(np, means, (0, 1, 2, 3), [[1, 2, 3]])
+        self.assertEqual(slopes.shape, (1, 1))
 
     def test_manifest_guard_rejects_wrong_or_missing_run_before_curve_loading(self):
         module = load_module()

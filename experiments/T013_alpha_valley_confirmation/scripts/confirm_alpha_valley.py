@@ -157,6 +157,21 @@ def evaluate_block_decision(slopes, bootstrap_slopes):
     }
 
 
+def json_ready_decision(outcome):
+    """Represent the frozen tuple-indexed contrasts explicitly for JSON output."""
+    encoded = dict(outcome)
+    encoded["contrasts"] = [
+        {"valley_index": valley, "label": label, "value": outcome["contrasts"][(valley, label)]}
+        for valley, label in CONTRAST_KEYS
+    ]
+    encoded["simultaneous_lower"] = [
+        {"valley_index": valley, "label": label, "value": outcome["simultaneous_lower"][(valley, label)]}
+        for valley, label in CONTRAST_KEYS
+    ]
+    encoded["passing_valleys"] = list(outcome["passing_valleys"])
+    return encoded
+
+
 def _read_emsd(path):
     curve = {}
     with Path(path).open() as handle:
@@ -209,11 +224,10 @@ def _block_indexes(grid, tau):
 
 def _slopes_for_means(np, means, grid, blocks):
     result = np.empty((means.shape[0], len(blocks)), dtype=float)
-    log_means = np.log(means)
     for block_index, positions in enumerate(blocks):
         x_values = np.log(np.asarray([grid[position] for position in positions], dtype=float))
         centered_x = x_values - x_values.mean()
-        result[:, block_index] = (log_means[:, positions] @ centered_x) / (centered_x @ centered_x)
+        result[:, block_index] = (np.log(means[:, positions]) @ centered_x) / (centered_x @ centered_x)
     return result
 
 
@@ -239,7 +253,7 @@ def run_confirmation(t011_root):
     results = {}
     for tau in TAUS:
         grid, curves = load_condition_after_guard(t011_root, tau)
-        results[tau] = analyze_condition_vectorized(grid, curves, tau)
+        results[tau] = json_ready_decision(analyze_condition_vectorized(grid, curves, tau))
     overall = "PASS" if all(results[tau]["decision"] == "PASS" for tau in TAUS) else "NO-GO"
     return {"raw_provenance": provenance, "conditions": results, "overall_decision": overall}
 
