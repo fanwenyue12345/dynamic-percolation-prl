@@ -1,0 +1,46 @@
+{
+  "analysis_script_sha256": "421b330b8ac169298cd7d8671f249a01695130ef7cd08ec5eefc11551f0a3e3f",
+  "bootstrap": {
+    "condition_seeds": {
+      "dynamic_tau100": 2026090302,
+      "fast_tau10": 2026090303,
+      "static": 2026090301
+    },
+    "confidence_level": 0.95,
+    "difference_seeds": {
+      "dynamic_tau100_minus_static": 2026090311,
+      "fast_tau10_minus_static": 2026090312
+    },
+    "outer_unit": "run_id",
+    "paired_sensitivity": "Only static versus dynamic_tau100, resampling matched run IDs together; labelled sensitivity and never primary.",
+    "paired_sensitivity_seed": 2026090321,
+    "primary": "Each condition is resampled independently with replacement at the run-ID level. Differences independently resample their two conditions.",
+    "replicates": 10000
+  },
+  "frozen_input_packet_sha256": "6e9c932c24a1bfd753e8d7636a451b5260297f42a451ce993893e6ad305e9db7",
+  "generated_outputs": [
+    "input_validation.csv",
+    "run_resolved_correlations.csv",
+    "condition_summary.csv",
+    "delta_summary.csv",
+    "parity_summary.csv",
+    "paired_tau100_sensitivity.csv",
+    "REPORT.md",
+    "figures/correlation_and_partial_sum.svg",
+    "figures/parity_contributions.svg"
+  ],
+  "input_checks": {
+    "processed_curve_count": 24,
+    "schema": [
+      "run_id",
+      "lag",
+      "velocity_correlation",
+      "direct_stationary_msd",
+      "green_kubo_msd"
+    ],
+    "source_id": "b119684905ff497460881cca964a90167dbcfa82",
+    "t002_data_commit_present": true,
+    "t002_reviewed_correction_commit_present": true
+  },
+  "scope_limit": "Descriptive finite-horizon processed-curve calculation only; no Q_tr, mechanism, prediction, or D_infinity inference."
+}

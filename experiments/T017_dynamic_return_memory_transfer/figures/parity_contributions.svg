@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="760" viewBox="0 0 1450 760">
+<rect x="0" y="0" width="1450" height="760" fill="#FFFFFF"/>
+<rect x="125" y="105" width="1200" height="500" fill="white" stroke="#111" stroke-width="2"/>
+<text x="725.0" y="89.0" font-family="Times New Roman, Times, serif" font-size="23" text-anchor="middle" font-weight="bold">Parity-resolved exact contributions to S(256)</text>
+<text x="67" y="355.0" font-family="Times New Roman, Times, serif" font-size="20" text-anchor="middle" transform="rotate(-90 67 355.0)">contribution</text>
+<line x1="125.0" y1="605.0" x2="125.0" y2="613.0" stroke="#111" stroke-width="1.5"/>
+<text x="125.0" y="635.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">0</text>
+<line x1="425.0" y1="605.0" x2="425.0" y2="613.0" stroke="#111" stroke-width="1.5"/>
+<text x="425.0" y="635.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">2</text>
+<line x1="725.0" y1="605.0" x2="725.0" y2="613.0" stroke="#111" stroke-width="1.5"/>
+<text x="725.0" y="635.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">4</text>
+<line x1="1025.0" y1="605.0" x2="1025.0" y2="613.0" stroke="#111" stroke-width="1.5"/>
+<text x="1025.0" y="635.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">7</text>
+<line x1="1325.0" y1="605.0" x2="1325.0" y2="613.0" stroke="#111" stroke-width="1.5"/>
+<text x="1325.0" y="635.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">9</text>
+<line x1="117.0" y1="605.0" x2="125.0" y2="605.0" stroke="#111" stroke-width="1.5"/>
+<text x="112.0" y="611.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="end" font-weight="normal">-48.91</text>
+<line x1="117.0" y1="480.0" x2="125.0" y2="480.0" stroke="#111" stroke-width="1.5"/>
+<text x="112.0" y="486.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="end" font-weight="normal">-24.61</text>
+<line x1="117.0" y1="355.0" x2="125.0" y2="355.0" stroke="#111" stroke-width="1.5"/>
+<text x="112.0" y="361.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="end" font-weight="normal">-0.31</text>
+<line x1="117.0" y1="230.0" x2="125.0" y2="230.0" stroke="#111" stroke-width="1.5"/>
+<text x="112.0" y="236.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="end" font-weight="normal">23.99</text>
+<line x1="117.0" y1="105.0" x2="125.0" y2="105.0" stroke="#111" stroke-width="1.5"/>
+<text x="112.0" y="111.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="end" font-weight="normal">48.29</text>
+<rect x="166.0" y="349.3" width="78" height="4.1" fill="#1B1B1B" opacity="0.82"/>
+<line x1="205.0" y1="349.5" x2="205.0" y2="349.1" stroke="#111" stroke-width="2"/>
+<line x1="197.0" y1="349.5" x2="213.0" y2="349.5" stroke="#111" stroke-width="2"/>
+<line x1="197.0" y1="349.1" x2="213.0" y2="349.1" stroke="#111" stroke-width="2"/>
+<rect x="286.0" y="353.4" width="78" height="217.1" fill="#1B1B1B" opacity="0.82"/>
+<line x1="325.0" y1="604.9" x2="325.0" y2="532.5" stroke="#111" stroke-width="2"/>
+<line x1="317.0" y1="604.9" x2="333.0" y2="604.9" stroke="#111" stroke-width="2"/>
+<line x1="317.0" y1="532.5" x2="333.0" y2="532.5" stroke="#111" stroke-width="2"/>
+<rect x="406.0" y="139.5" width="78" height="213.9" fill="#1B1B1B" opacity="0.82"/>
+<line x1="445.0" y1="177.6" x2="445.0" y2="105.1" stroke="#111" stroke-width="2"/>
+<line x1="437.0" y1="177.6" x2="453.0" y2="177.6" stroke="#111" stroke-width="2"/>
+<line x1="437.0" y1="105.1" x2="453.0" y2="105.1" stroke="#111" stroke-width="2"/>
+<rect x="566.0" y="348.8" width="78" height="4.6" fill="#B44E3A" opacity="0.82"/>
+<line x1="605.0" y1="348.8" x2="605.0" y2="348.7" stroke="#111" stroke-width="2"/>
+<line x1="597.0" y1="348.8" x2="613.0" y2="348.8" stroke="#111" stroke-width="2"/>
+<line x1="597.0" y1="348.7" x2="613.0" y2="348.7" stroke="#111" stroke-width="2"/>
+<rect x="686.0" y="353.4" width="78" height="38.0" fill="#B44E3A" opacity="0.82"/>
+<line x1="725.0" y1="393.3" x2="725.0" y2="389.6" stroke="#111" stroke-width="2"/>
+<line x1="717.0" y1="393.3" x2="733.0" y2="393.3" stroke="#111" stroke-width="2"/>
+<line x1="717.0" y1="389.6" x2="733.0" y2="389.6" stroke="#111" stroke-width="2"/>
+<rect x="806.0" y="319.6" width="78" height="33.8" fill="#B44E3A" opacity="0.82"/>
+<line x1="845.0" y1="321.3" x2="845.0" y2="317.6" stroke="#111" stroke-width="2"/>
+<line x1="837.0" y1="321.3" x2="853.0" y2="321.3" stroke="#111" stroke-width="2"/>
+<line x1="837.0" y1="317.6" x2="853.0" y2="317.6" stroke="#111" stroke-width="2"/>
+<rect x="966.0" y="348.8" width="78" height="4.6" fill="#2C6E9B" opacity="0.82"/>
+<line x1="1005.0" y1="348.8" x2="1005.0" y2="348.8" stroke="#111" stroke-width="2"/>
+<line x1="997.0" y1="348.8" x2="1013.0" y2="348.8" stroke="#111" stroke-width="2"/>
+<line x1="997.0" y1="348.8" x2="1013.0" y2="348.8" stroke="#111" stroke-width="2"/>
+<rect x="1086.0" y="353.4" width="78" height="7.7" fill="#2C6E9B" opacity="0.82"/>
+<line x1="1125.0" y1="361.4" x2="1125.0" y2="360.8" stroke="#111" stroke-width="2"/>
+<line x1="1117.0" y1="361.4" x2="1133.0" y2="361.4" stroke="#111" stroke-width="2"/>
+<line x1="1117.0" y1="360.8" x2="1133.0" y2="360.8" stroke="#111" stroke-width="2"/>
+<rect x="1206.0" y="348.9" width="78" height="4.5" fill="#2C6E9B" opacity="0.82"/>
+<line x1="1245.0" y1="349.2" x2="1245.0" y2="348.5" stroke="#111" stroke-width="2"/>
+<line x1="1237.0" y1="349.2" x2="1253.0" y2="349.2" stroke="#111" stroke-width="2"/>
+<line x1="1237.0" y1="348.5" x2="1253.0" y2="348.5" stroke="#111" stroke-width="2"/>
+<text x="325.0" y="646.0" font-family="Times New Roman, Times, serif" font-size="19" text-anchor="middle" font-weight="normal">static</text>
+<text x="205.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">C(0)</text>
+<text x="325.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">odd</text>
+<text x="445.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">even k&gt;0</text>
+<text x="725.0" y="646.0" font-family="Times New Roman, Times, serif" font-size="19" text-anchor="middle" font-weight="normal">dynamic tau=100</text>
+<text x="605.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">C(0)</text>
+<text x="725.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">odd</text>
+<text x="845.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">even k&gt;0</text>
+<text x="1125.0" y="646.0" font-family="Times New Roman, Times, serif" font-size="19" text-anchor="middle" font-weight="normal">dynamic tau=10</text>
+<text x="1005.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">C(0)</text>
+<text x="1125.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">odd</text>
+<text x="1245.0" y="675.0" font-family="Times New Roman, Times, serif" font-size="16" text-anchor="middle" font-weight="normal">even k&gt;0</text>
+<text x="725.0" y="730.0" font-family="Times New Roman, Times, serif" font-size="18" text-anchor="middle" font-weight="normal">Bars are observed finite sums; 95% intervals use independently resampled run IDs (primary inference).</text>
+</svg>
