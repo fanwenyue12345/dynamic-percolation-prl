@@ -1353,6 +1353,10 @@ $\tau_{\mathrm{bond}}=10$.  Thus renewal reorganizes the alternating frozen
 return-correlation contributions over the observed horizon.  These values are
 finite sums, not transport coefficients.
 
+Figure~\ref{fig:finite_return_memory_transfer} makes the finite accounting
+and held-out transport test directly inspectable.  The return correlations and
+their exact finite budgets are shown only through the stored horizon $256$.
+
 We next ask whether that reorganization can be represented by a simple,
 clock-like transfer of the frozen kernel.  A preregistered single-rate
 exponential damping, calibrated only at $\tau_{\mathrm{bond}}=100$, describes
@@ -1386,6 +1390,22 @@ calibration protocol, and parity-resolved curves are not required for the
 main-text claim.  The conclusion is deliberately narrower:
 at the tested conditions, neither tested clock-like damping transfer controls
 the finite Green--Kubo weighting of renewal-modified return memory.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../paper_assets/finite_return_memory_transfer.pdf}
+\caption{Finite return-memory accounting and held-out transport test for the
+sealed T002 record ($M=100$, $p=0.38$, $\gamma=1$; eight independent run IDs
+per condition). (a) Stored $C(k)$ and (b) exact finite
+$S(T)=C(0)+2\sum_{k=1}^{T}C(k)$, with primary 95\% intervals, use only
+observed lags/horizons $0\ldots256$. (c) At held-out
+$\tau_{\mathrm{bond}}=10$, the stored direct MSD (shading: run SEM) disagrees
+with the frozen one-rate Green--Kubo candidate calibrated at
+$\tau_{\mathrm{bond}}=100$, although $R_C^2=0.939562$ and
+$R_{\mathrm{MSD}}^2=0.289224$; no direct-MSD datum entered calibration. This
+finite-horizon evidence yields no asymptotic transport coefficient.}
+\label{fig:finite_return_memory_transfer}
+\end{figure*}
 
 \iffalse
 
