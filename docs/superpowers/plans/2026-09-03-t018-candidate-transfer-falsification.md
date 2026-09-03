@@ -52,7 +52,7 @@ Expected: FAIL because `analyze_candidate_transfer.py` does not exist.
 
 - [ ] **Step 3: Implement the minimal reusable functions**
 
-Implement only the three tested numerical functions, using bounded scalar minimization of the predeclared least-squares objective for `lambda >= 0`.
+Implement only the three tested numerical functions, using 60 deterministic golden-section iterations on the predeclared bounded interval `0 <= lambda <= 20`.
 
 - [ ] **Step 4: Run tests to verify GREEN**
 

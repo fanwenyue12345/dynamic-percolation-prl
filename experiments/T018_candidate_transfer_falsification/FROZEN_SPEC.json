@@ -27,7 +27,7 @@
     "data": "condition means of static and dynamic_tau100 curves",
     "lags": [1, 256],
     "objective": "unweighted sum_{k=1}^{256} [C_dyn_tau100(k)-exp(-lambda*k/100) C_static(k)]^2",
-    "optimizer": "bounded scalar grid refinement over lambda >= 0"
+    "optimizer": "apply 60 deterministic golden-section iterations to the bounded interval lambda in [0,20], then compare the refined midpoint with both endpoints"
   },
   "inference": {
     "primary_outer_unit": "independent run ID",
