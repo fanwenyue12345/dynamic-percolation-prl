@@ -1,0 +1,9 @@
+metric,estimate,ci95_low,ci95_high,unit
+full_curve_r2,0.28922369059656916,-0.22898402838825863,0.654684885725367,dimensionless
+full_curve_rmse,17.141647122935154,12.07977603424756,22.26303382131314,MSD units
+endpoint_direct_msd_256,71.15899179901068,68.4884348151523,74.09971361624577,MSD units
+endpoint_predicted_msd_256,100.2635946412706,91.79551850214658,108.72832016601957,MSD units
+endpoint_residual_direct_minus_predicted,-29.104602842259922,-38.12974955427827,-20.23399630552005,MSD units
+endpoint_ratio_predicted_over_direct,1.4090080832576461,1.2810253001975629,1.5435835759830951,dimensionless
+endpoint_both_positive,1,,,boolean
+preregistered_decision,FAIL,,,"PASS requires R2>=0.50, positive endpoints, endpoint ratio in [0.5,2.0]"

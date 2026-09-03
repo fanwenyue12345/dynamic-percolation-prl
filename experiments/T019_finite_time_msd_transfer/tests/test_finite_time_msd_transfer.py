@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from analyze_finite_time_msd_transfer import _bootstrap, green_kubo_msd, predict_tau10_correlation  # noqa: E402
+from analyze_finite_time_msd_transfer import _bootstrap, _write_csv, green_kubo_msd, predict_tau10_correlation  # noqa: E402
 
 
 class FiniteTimeMsdTransferTests(unittest.TestCase):
@@ -37,6 +38,12 @@ class FiniteTimeMsdTransferTests(unittest.TestCase):
         direct_msds = {"fast_tau10": [direct] * 8}
         result = _bootstrap(correlations, direct_msds, replicates=1, seed=1)
         self.assertEqual(len(result["full_curve_r2"]), 1)
+
+    def test_csv_outputs_use_lf_line_endings(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "table.csv"
+            _write_csv(output, [{"metric": "value"}])
+            self.assertNotIn(b"\r\n", output.read_bytes())
 
 
 if __name__ == "__main__":
