@@ -1,0 +1,3 @@
+tau_bond,run_count,completed_episode_count_mean,censoring_fraction_mean,duration_q10_median,duration_q50_median,duration_q90_median,wall_seconds_median
+1000,4,11795.5,0.00270576,50.0,176.25,562.5,0.349834
+10000,4,1998.25,0.015778125,213.9,838.0,3396.3999999999996,0.09836044999999999

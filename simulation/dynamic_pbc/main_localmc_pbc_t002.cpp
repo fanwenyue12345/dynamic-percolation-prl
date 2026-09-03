@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -40,6 +41,8 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
+
+#include "episode_clock.hpp"
 
 // ======================================================================
 // Runtime configuration  (set from CLI in main, then read-only)
@@ -100,6 +103,15 @@ struct TrajectoryOptions {
 };
 static TrajectoryOptions g_trajectory;
 
+struct EpisodeOptions {
+    enum class Mode { disabled, scout, detailed };
+    int walkers = 0;
+    std::string output_dir;
+    Mode mode = Mode::disabled;
+    bool enabled() const { return mode != Mode::disabled; }
+};
+static EpisodeOptions g_episode;
+
 #ifndef D001_SOURCE_CODE_ID
 #define D001_SOURCE_CODE_ID "unversioned-build"
 #endif
@@ -122,6 +134,90 @@ static void ensure_dirs() {
     if (g_do_mmsd) ensure_dir(g_out_dir_mmsd.c_str());
     if (g_do_gs)   ensure_dir(g_out_dir_gs.c_str());
     if (g_do_emsd) ensure_dir(g_out_dir_emsd.c_str());
+}
+
+static double quantile(std::vector<int64_t> values, double probability) {
+    if (values.empty()) return std::nan("");
+    std::sort(values.begin(), values.end());
+    const double position = probability * static_cast<double>(values.size() - 1);
+    const std::size_t lo = static_cast<std::size_t>(std::floor(position));
+    const std::size_t hi = static_cast<std::size_t>(std::ceil(position));
+    const double fraction = position - lo;
+    return values[lo] + fraction * (values[hi] - values[lo]);
+}
+
+static void write_episode_scout(const std::string& directory, int run_idx, int walkers,
+                                const std::vector<EpisodeRecord>& completed,
+                                const std::vector<EpisodeRecord>& censored,
+                                double wall_seconds) {
+    ensure_dir(directory.c_str());
+    std::vector<int64_t> completed_durations;
+    std::unordered_map<int, int> size_counts;
+    for (const auto& record : completed) {
+        completed_durations.push_back(record.duration);
+        ++size_counts[record.initial_cluster_size];
+    }
+    for (const auto& record : censored) ++size_counts[record.initial_cluster_size];
+    const int total = static_cast<int>(completed.size() + censored.size());
+    char filename[128];
+    std::snprintf(filename, sizeof(filename), "/episode_scout_run%02d.csv", run_idx + 1);
+    std::ofstream summary(directory + filename);
+    if (!summary.is_open()) throw std::runtime_error("cannot write episode scout summary");
+    summary << "run_id,walker_count,completed_episode_count,censored_episode_count,"
+            << "censoring_fraction,duration_q10,duration_q50,duration_q90,wall_seconds\n";
+    summary << run_idx + 1 << ',' << walkers << ',' << completed.size() << ',' << censored.size()
+            << ',' << (total ? static_cast<double>(censored.size()) / total : std::nan(""))
+            << ',' << quantile(completed_durations, 0.10)
+            << ',' << quantile(completed_durations, 0.50)
+            << ',' << quantile(completed_durations, 0.90)
+            << ',' << wall_seconds << '\n';
+    std::snprintf(filename, sizeof(filename), "/initial_cluster_size_histogram_run%02d.csv", run_idx + 1);
+    std::ofstream histogram(directory + filename);
+    if (!histogram.is_open()) throw std::runtime_error("cannot write episode scout cluster histogram");
+    histogram << "initial_cluster_size,episode_count\n";
+    std::vector<int> sizes;
+    sizes.reserve(size_counts.size());
+    for (const auto& entry : size_counts) sizes.push_back(entry.first);
+    std::sort(sizes.begin(), sizes.end());
+    for (const int size : sizes) histogram << size << ',' << size_counts[size] << '\n';
+}
+
+static void write_episode_records(const std::string& directory, int run_idx,
+                                  const std::vector<EpisodeRecord>& completed,
+                                  const std::vector<EpisodeRecord>& censored) {
+    ensure_dir(directory.c_str());
+    char filename[128];
+    std::snprintf(filename, sizeof(filename), "/episodes_run%02d.csv", run_idx + 1);
+    std::ofstream output(directory + filename);
+    if (!output.is_open()) throw std::runtime_error("cannot write episode records");
+    output << "run_id,walker_id,episode_index,start_time,end_time,initial_cluster_size,"
+           << "initial_radius_gyration,duration,dx,dy,squared_displacement,"
+           << "next_initial_cluster_size,right_censored\n";
+    const auto write_record = [&](const EpisodeRecord& record) {
+        const int64_t squared = static_cast<int64_t>(record.dx) * record.dx +
+                                static_cast<int64_t>(record.dy) * record.dy;
+        output << run_idx + 1 << ',' << record.walker_id << ',' << record.episode_index << ','
+               << record.start_time << ',' << record.end_time << ',' << record.initial_cluster_size
+               << ',' << record.initial_radius_gyration << ',' << record.duration << ','
+               << record.dx << ',' << record.dy << ',' << squared << ','
+               << record.next_initial_cluster_size << ',' << (record.right_censored ? 1 : 0) << '\n';
+    };
+    for (const auto& record : completed) write_record(record);
+    for (const auto& record : censored) write_record(record);
+}
+
+static void write_current_episode_ages(std::ofstream& output, int run_idx,
+                                       const EpisodeClock& clock, int walkers, int64_t time,
+                                       const std::vector<int32_t>& wdx,
+                                       const std::vector<int32_t>& wdy) {
+    for (int a = 0; a < walkers; ++a) {
+        const int32_t dx = wdx[a] - clock.current_start_dx(a);
+        const int32_t dy = wdy[a] - clock.current_start_dy(a);
+        const int64_t squared = static_cast<int64_t>(dx) * dx + static_cast<int64_t>(dy) * dy;
+        output << run_idx + 1 << ',' << a << ',' << clock.current_episode_index(a) << ','
+               << time << ',' << time - clock.current_start_time(a) << ','
+               << dx << ',' << dy << ',' << squared << '\n';
+    }
 }
 
 // File-tag string: "M500_p0.492_modeslow_tau10000_gamma1_run01"
@@ -829,6 +925,33 @@ static void simulate_one_run(const Combo& c, int run_idx) {
     std::vector<int32_t> wdx(N, 0), wdy(N, 0);
     init_walkers(pi, pj, edges, M, N, rng);
 
+    std::unique_ptr<EpisodeClock> episode_clock;
+    std::unique_ptr<std::ofstream> episode_age_output;
+    std::vector<int32_t> episode_pi, episode_pj, episode_wdx, episode_wdy;
+    std::chrono::steady_clock::time_point episode_started;
+    if (g_episode.enabled()) {
+        episode_clock.reset(new EpisodeClock(M, g_episode.walkers));
+        episode_pi.assign(pi.begin(), pi.begin() + g_episode.walkers);
+        episode_pj.assign(pj.begin(), pj.begin() + g_episode.walkers);
+        episode_wdx.assign(wdx.begin(), wdx.begin() + g_episode.walkers);
+        episode_wdy.assign(wdy.begin(), wdy.begin() + g_episode.walkers);
+        // t=0 is the initialized configuration, before the first renewal.
+        episode_clock->initialize(episode_pi, episode_pj, episode_wdx, episode_wdy, edges, 0);
+        if (g_episode.mode == EpisodeOptions::Mode::detailed) {
+            ensure_dir(g_episode.output_dir.c_str());
+            char filename[128];
+            std::snprintf(filename, sizeof(filename), "/episode_age_run%02d.csv", run_idx + 1);
+            episode_age_output.reset(new std::ofstream(g_episode.output_dir + filename));
+            if (!episode_age_output->is_open())
+                throw std::runtime_error("cannot write episode age records");
+            *episode_age_output << "run_id,walker_id,episode_index,time,age,dx,dy,"
+                                << "squared_displacement\n";
+            write_current_episode_ages(*episode_age_output, run_idx, *episode_clock,
+                                       g_episode.walkers, 0, episode_wdx, episode_wdy);
+        }
+        episode_started = std::chrono::steady_clock::now();
+    }
+
     std::unique_ptr<TrajectoryWriter> trajectory;
     std::vector<int32_t> record_before_dx, record_before_dy;
     int64_t recorded_steps = 0;
@@ -884,6 +1007,20 @@ static void simulate_one_run(const Combo& c, int run_idx) {
         // 2) Walker step
         walkers_step(pi, pj, wdx, wdy, edges, M, N, rng);
 
+        if (episode_clock) {
+            episode_pi.assign(pi.begin(), pi.begin() + g_episode.walkers);
+            episode_pj.assign(pj.begin(), pj.begin() + g_episode.walkers);
+            episode_wdx.assign(wdx.begin(), wdx.begin() + g_episode.walkers);
+            episode_wdy.assign(wdy.begin(), wdy.begin() + g_episode.walkers);
+            // B_t is already renewed and X_t is already updated: only an
+            // actual arrival outside the frozen set completes an episode.
+            episode_clock->observe_post_walker(t, episode_pi, episode_pj,
+                                                episode_wdx, episode_wdy, edges);
+            if (episode_age_output)
+                write_current_episode_ages(*episode_age_output, run_idx, *episode_clock,
+                                           g_episode.walkers, t, episode_wdx, episode_wdy);
+        }
+
         if (record_now) {
             for (int a = 0; a < g_trajectory.record_walkers; ++a)
                 trajectory->append(wdx[a] - record_before_dx[a], wdy[a] - record_before_dy[a]);
@@ -924,6 +1061,20 @@ static void simulate_one_run(const Combo& c, int run_idx) {
         trajectory->finish();
         trajectory->write_metadata(c, run_idx, seed, N, bond_update_attempts);
     }
+    if (episode_clock) {
+        const std::vector<EpisodeRecord> censored =
+            episode_clock->finish(g_max_time, episode_wdx, episode_wdy);
+        const double wall_seconds = std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - episode_started).count();
+        if (g_episode.mode == EpisodeOptions::Mode::scout)
+            write_episode_scout(g_episode.output_dir, run_idx, g_episode.walkers,
+                                episode_clock->completed(), censored, wall_seconds);
+        if (g_episode.mode == EpisodeOptions::Mode::detailed) {
+            episode_age_output->close();
+            write_episode_records(g_episode.output_dir, run_idx,
+                                  episode_clock->completed(), censored);
+        }
+    }
 }
 
 // ======================================================================
@@ -954,6 +1105,9 @@ static void print_usage(const char* prog) {
         "  --record-walkers N deterministic walker IDs 0..N-1\n"
         "  --record-stride N must be 1 for one-step velocity output\n"
         "  --trajectory-output DIR directory for velocity.bin and metadata\n"
+        "  --episode-walkers N selected walker IDs 0..N-1 for episode measurements\n"
+        "  --episode-scout-output DIR outcome-blind episode summaries only\n"
+        "  --episode-output DIR complete episode records (production only)\n"
         "  --no-emsd      disable ensemble MSD from t=0 (default: enabled)\n"
         "  --no-mmsd      disable multi-origin MMSD (default: disabled)\n"
         "  --do-mmsd      enable multi-origin MMSD\n"
@@ -1008,6 +1162,15 @@ int main(int argc, char* argv[]) {
         else if (a == "--record-walkers") { g_trajectory.record_walkers = std::atoi(next()); }
         else if (a == "--record-stride") { g_trajectory.record_stride = std::atoi(next()); }
         else if (a == "--trajectory-output") { g_trajectory.output_dir = next(); }
+        else if (a == "--episode-walkers") { g_episode.walkers = std::atoi(next()); }
+        else if (a == "--episode-scout-output") {
+            g_episode.output_dir = next();
+            g_episode.mode = EpisodeOptions::Mode::scout;
+        }
+        else if (a == "--episode-output") {
+            g_episode.output_dir = next();
+            g_episode.mode = EpisodeOptions::Mode::detailed;
+        }
         else if (a == "--no-mmsd")     { g_do_mmsd         = false; }
         else if (a == "--do-mmsd")     { g_do_mmsd         = true;  }
         else if (a == "--no-gs")       { g_do_gs           = false; }
@@ -1033,6 +1196,10 @@ int main(int argc, char* argv[]) {
     if (g_trajectory.enabled() && (g_trajectory.record_start == 0 ||
         g_trajectory.record_length == 0 || g_trajectory.record_walkers == 0)) {
         fprintf(stderr, "[error] trajectory output requires --record-start, --record-length, and --record-walkers\n");
+        return 1;
+    }
+    if (g_episode.enabled() && (g_episode.walkers < 1 || g_episode.walkers > g_n_particles)) {
+        fprintf(stderr, "[error] episode output requires 1<=--episode-walkers<=--n-particles\n");
         return 1;
     }
 
