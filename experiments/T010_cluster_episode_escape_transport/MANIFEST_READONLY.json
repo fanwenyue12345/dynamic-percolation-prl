@@ -1,0 +1,24 @@
+{
+  "schema": "T010-readonly-reproducibility-v1",
+  "frozen_source_commit": "5cc7f7446dc00531fe534d0f2d1024eabfab7cba",
+  "production_provenance": "production/analysis/provenance.json",
+  "required_files": [
+    {"path": "PREREGISTRATION.md", "sha256": "3460d35b97902abfc7d4438d68686eeb69034031866befd37404bbcb96b17f2d"},
+    {"path": "scripts/aggregate_phase_b.py", "sha256": "afe3d7cfe5cbfbce28eeb48dae6975db393b64a2f6c5a3778a090949390292a2"},
+    {"path": "scripts/episode_increment_correlations.py", "sha256": "7da95d7c454a7437b15e75210d830cae408266e488b3f6ada380479c074fab6e"},
+    {"path": "production/analysis/provenance.json", "sha256": "adafba80c01477984cba6d712aa664cad3fff04d1cf2a1abf72399b04a6626f3"},
+    {"path": "production/analysis/diffusion_closure.csv", "sha256": "dec2adc8ac652ee1e856a7717dcc23ac86311e64db3e29276df5cc72a83e20f2"},
+    {"path": "production/analysis/episode_increment_correlations.csv", "sha256": "61807a666122f2ad6f304bc3aa5160d28a07218ced84b957514e005e693361e7"},
+    {"path": "production/analysis/episode_summary_by_run.csv", "sha256": "060f94a224e6799d7a4f9be21f1ff15704fc13f374fd92acd40c584afacfcab8"},
+    {"path": "production/analysis/escape_hazard.csv", "sha256": "1cad0af01a83a0725f61b2ef4263838ba14044293f925326119ad4aa47b4d0a0"},
+    {"path": "production/analysis/escape_survival.csv", "sha256": "43ae494e9be55c71ac3d187f1d6430bcdcb2c625c32df6b6825b86f01ebdd649"},
+    {"path": "production/analysis/msd_episode_decomposition.csv", "sha256": "ab07e52992127bc226f8d4cf2074b3c59cbbacaecb6a4bdc62299b935d455d9f"}
+  ],
+  "audit_contract": [
+    "episode timing and right-censoring",
+    "restricted Kaplan-Meier mean through H=100000",
+    "walker-local increment correlations and lag-32 Bartlett sum",
+    "run-ID-only bootstrap",
+    "direct finite-horizon D estimate and 4 D_episode = Sigma / restricted_mean"
+  ]
+}
