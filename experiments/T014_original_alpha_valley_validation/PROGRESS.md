@@ -2,7 +2,7 @@
 
 TASK: T014_original_alpha_valley_validation
 
-STATUS: RUNNING
+STATUS: COMPLETED
 
 LAST UPDATE: 2026-09-03
 
@@ -11,15 +11,17 @@ COMPLETED MILESTONES:
 - Located the historical manuscript estimator and sealed its SHA-256.
 - Sealed provenance-distinct historical discovery MSD/alpha curves.
 - Froze all six interval endpoints, bootstrap seed, count, summaries, and decision rule before T011 numerical data access.
+- Proved direct-call, bitwise equality to the historical estimator on a fixed synthetic MSD curve.
+- Executed the 10,000-resample complete-run bootstrap and wrote the sealed output tables and figure.
 
-CURRENT MILESTONE: Commit the frozen packet, then build a minimal direct-call confirmation adapter and its synthetic equivalence regression test.
+CURRENT MILESTONE: Completed; ready for independent reviewer verification.
 
-CURRENT NUMERICAL RESULT: No T011 numerical confirmation values inspected.
+CURRENT NUMERICAL RESULT: Overall FAIL.  tau=1000 has simultaneous lower bounds (-0.09185, 0.38075) for (Delta_down, Delta_up); tau=10000 has (-0.03545, 0.50966).
 
 BLOCKERS: None.
 
-NEXT STEP: Run the frozen confirmation only after the packet commit and synthetic test pass.
+NEXT STEP: Return to the required human decision gate; do not tune intervals, alpha settings, or mechanism claims.
 
 GIT BRANCH: agent/physics-research-codex/3ff160effe28
 
-LATEST COMMIT: af5575ac44a9c6154711f4f24b3f1472140e8b2c (frozen packet)
+LATEST COMMIT: pending T014 completion commit

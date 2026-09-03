@@ -1,0 +1,40 @@
+{
+  "task": "T014_original_alpha_valley_validation",
+  "frozen_packet_sha256": "35cf075fe2f4a796560bc2ff07a76d2796e51153637670aed5462d853cb1dc11",
+  "estimator_sha256": "f929c50ecd253c8a8fd83474f6ad63bcc7c44b2d88bee108946bc82d474fd5ec",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20260903,
+    "percentile": "linear interpolation at (n-1)*p"
+  },
+  "conditions": {
+    "1000": {
+      "alpha_early": 0.4324262716568226,
+      "alpha_valley": 0.44490117265618945,
+      "alpha_late": 0.9050305459088167,
+      "delta_down": -0.012474900999366823,
+      "delta_up": 0.46012937325262726,
+      "simultaneous_95_lower_down": -0.09184944644773527,
+      "simultaneous_95_lower_up": 0.38075482780425884,
+      "max_t_q975": 0.07937454544836844,
+      "condition_decision": "FAIL",
+      "minimum_alpha_time": 38.0,
+      "minimum_alpha": 0.36211707398391263
+    },
+    "10000": {
+      "alpha_early": 0.3240498895182059,
+      "alpha_valley": 0.273779037082353,
+      "alpha_late": 0.8691554362974604,
+      "delta_down": 0.050270852435852886,
+      "delta_up": 0.5953763992151073,
+      "simultaneous_95_lower_down": -0.035448530664444616,
+      "simultaneous_95_lower_up": 0.5096570161148098,
+      "max_t_q975": 0.0857193831002975,
+      "condition_decision": "FAIL",
+      "minimum_alpha_time": 302.0,
+      "minimum_alpha": 0.24416778220142252
+    }
+  },
+  "overall_decision": "FAIL",
+  "interpretation_limit": "This result tests reproducibility of the estimator-defined valley only; it makes no mechanism claim."
+}
