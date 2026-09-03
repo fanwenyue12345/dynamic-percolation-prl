@@ -1,0 +1,5 @@
+{
+  "frozen_packet_sha256": "83a36b081bc952a3da584fd6afcae2273baac851becbe7e76425a74ba779bc40",
+  "source_t010_commit": "198ffcc514d968f44aed37bb6afedfdc06321c88",
+  "definition": "censored KM and fixed lag-32 walker-local factor"
+}
