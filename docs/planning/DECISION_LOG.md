@@ -34,3 +34,47 @@ Do not delete previous decisions when the research direction changes.
 - **Decision:** Integrate T002 as a scoped finite-time transport-validation PASS. Do not infer escape, topology change, structural memory, or any asymptotic diffusion result from this decision.
 - **New direction:** Gate 2 is ready for a separately scoped independent structural-memory discrimination test. Before execution, pre-register the structural observable, renewal-matched null/control, time horizon, independent-run uncertainty treatment, and acceptance criterion.
 - **PRL implication:** The current manuscript program may cite only the finite-time reconstruction validation. No \(D_\infty\) or structural-memory claim is supported by T002 alone.
+
+## 2026-09-03 — Canonical route repaired: return-memory transfer is primary
+
+- **Related task ID:** Program-state repair; next task reserved as
+  **T017 — Dynamic Return-Memory Transfer and \(Q_{\rm tr}\) Identification**
+  (**BLOCKED** pending an independent audit of existing trajectory and
+  observable support for the first negative-tail calculation).
+- **Previous hypothesis:** The program had drifted toward an alpha-valley or
+  cluster-escape-first account of dynamic transport.
+- **New evidence:** T001 establishes the exact finite-cluster spectral /
+  Green--Kubo foundation: negative return correlations cancel the positive
+  instantaneous contribution responsible for static localization. T002
+  independently validates the finite-time stationary Green--Kubo/MSD
+  reconstruction framework. T010 independently passes a bounded,
+  censoring-aware real-space episode closure at the two sealed conditions only
+  when walker-local inter-episode correlations are retained. T013 is a valid
+  negative result for its preregistered block-slope alpha diagnostic, and T014
+  fails the exact original-manuscript alpha estimator's frozen simultaneous
+  criterion at both permitted tau values. T015 supplies bounded descriptive
+  size-conditioned escape/exploration evidence; T016 falsifies its three
+  pre-sealed, zero-parameter finite-horizon escape-clock candidates. None of
+  these results establishes the missing microscopic return-memory transfer.
+- **Interpretation:** Escape and alpha diagnostics preserve useful bounded
+  information, but neither supplies the primary explanatory bridge. The
+  nontrivial question is how renewal interrupts or weakens the frozen negative
+  return-correlation cancellation, thereby changing the Green--Kubo sum.
+- **Decision:** Make the Green--Kubo / return-memory route authoritative.
+  Preserve all task history without relabeling past task identifiers;
+  specifically, historical T015 remains the cluster-resolved
+  escape/exploration packet and is not repurposed as the correlation-transfer
+  study.
+- **New direction:** Before any new physics calculation, audit whether existing
+  T002, T010, and T011 records support a first run-ID-resolved comparison of
+  \(C_{\rm fr}(k)\), \(C_{\rm dyn}(k;\tau_{\rm bond})\), their difference,
+  and the cumulative Green--Kubo sum. If they do, start the smallest T017
+  negative-tail study; only then identify the simplest stable \(Q_{\rm tr}\)
+  and test whether it predicts transport information held out from its
+  definition.
+- **PRL implication:** The prospective central claim is narrowly framed:
+  renewal selectively weakens frozen negative return-memory cancellation and
+  thus restores transport. A manuscript may not claim a universal transfer
+  object, a predictive \(C_{\rm fr}\to C_{\rm dyn}\) map, an asymptotic
+  transport coefficient, or equivalence to the escape coarse-graining until
+  those statements are independently demonstrated.
