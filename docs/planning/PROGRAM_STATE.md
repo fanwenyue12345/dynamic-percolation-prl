@@ -27,6 +27,25 @@ Before a Gate-2 claim can be evaluated, the task must pre-register:
 
 The frozen-network and dynamic controls remain controls rather than asymptotic transport claims. No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been validated.
 
+### T022 fixed-clock control — completed, INCONCLUSIVE
+
+T022 tested the minimum fixed-clock control for the candidate local
+transition-kernel-persistence bridge: at fixed \(M=100\), \(\gamma=1\), and
+\(\tau_{\rm bond}=50\), it compared static and renewing networks at only
+\(p=0.30,0.45\), with eight independent runs per condition. The immutable
+32-record raw archive is committed and independently verified; a clean
+reduction reproduces the committed results exactly. All four finite-horizon
+Green--Kubo/MSD reconstruction checks pass (\(|z|\leq2\)), but the two
+preregistered joint anti-ordering fractions are both \(0.6395\), between the
+PASS threshold \(0.80\) and falsification threshold \(0.20\).
+
+**Disposition:** T022 neither establishes nor falsifies the proposed
+fixed-clock structural-memory \(\to\) transport-release relation. It does not
+remove the common-clock ambiguity, and it supplies no basis for a
+mechanism-level PRL claim, a flexible-kernel extension, or a post-hoc parameter
+addition. The one authorized discrimination test is exhausted. The program is
+at a human research-direction gate before any further scientific task.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

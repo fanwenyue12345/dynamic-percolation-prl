@@ -36,6 +36,22 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
+## Gate 2 disposition — human research-direction decision required
+
+T022 was the sole authorized fixed-clock local-transition-kernel-persistence
+control. Its raw archive, manifest, and deterministic reducer have been
+independently verified. The reconstruction controls passed, but both
+preregistered anti-ordering fractions were \(0.6395\), which is neither PASS
+(\(\geq0.80\)) nor falsification (\(\leq0.20\)). Thus the candidate
+structural-to-transport bridge is **INCONCLUSIVE**. It is not a mechanism
+confirmation, and it is not a falsification of the candidate.
+
+No automatic next simulation, extra occupancy, replication, alternative
+observable, or flexible transport kernel is authorized. The researcher must
+decide whether to authorize a specifically bounded new discrimination study or
+to accept a PRL no-go for the present mechanism target and redirect/narrow the
+program. Until that decision, manuscript consolidation remains paused.
+
 ## Manuscript-level target mechanism chain
 
 The whole Paper-II story should be kept organized around the following causal chain:
