@@ -32,4 +32,4 @@ NEXT STEP:
 
 GIT BRANCH: agent/physics-research-codex/d52b0699e0e1
 
-LATEST COMMIT: 05e08f6 (preregistration; final analysis commit follows)
+LATEST COMMIT: 9499024 (analysis packet; final progress pointer commit follows)
