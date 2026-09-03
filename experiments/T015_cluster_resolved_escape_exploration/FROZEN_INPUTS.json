@@ -1,0 +1,19 @@
+{
+  "task": "T015_cluster_resolved_escape_exploration",
+  "inputs": {
+    "t010_provenance": {"path": "experiments/T010_cluster_episode_escape_transport/production/analysis/provenance.json", "sha256": "adafba80c01477984cba6d712aa664cad3fff04d1cf2a1abf72399b04a6626f3"},
+    "t010_aggregator": {"path": "experiments/T010_cluster_episode_escape_transport/scripts/aggregate_phase_b.py", "sha256": "afe3d7cfe5cbfbce28eeb48dae6975db393b64a2f6c5a3778a090949390292a2"},
+    "t001_spectral_table": {"path": "experiments/T001_static_cluster_spectral_validation/outputs/tables/random_cluster_validation.csv", "sha256": "a8323c7f8f67369dcf9dd06d7f4d11590a20842bbfcc4ef8be7826ae43522dd5"}
+  },
+  "parameters": {"M": 200, "p": 0.38, "gamma": 1, "horizon": 100000, "taus": [1000, 10000], "run_ids": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], "bootstrap_resamples": 10000, "bootstrap_seed": 20260903, "bartlett_max_lag": 32},
+  "size_bins": ["[1]", "[2,3]", "[4,7]", "[8,15]", "[16,31]", "[32,63]", "[64,127]", "[128,255]", "[256,511]"],
+  "definitions": {
+    "survival": "discrete Kaplan-Meier within each tau and initial-size bin, retaining right-censored episodes in the same-time risk set",
+    "restricted_mean": "sum_{t=0}^{H-1} S(t|bin), H=100000; no exponential extrapolation",
+    "effective_rate": "1/restricted_mean, explicitly horizon-limited",
+    "correlation_factor": "g_corr(bin) = [m2(bin)+2 sum_{lag=1}^{32}(1-lag/33) C_lag(bin)]/m2(bin), with focal increments selected by the initial-size bin and walker-local pairs only",
+    "static_exploration": "median T001 exact spectral adaptive_plateau_time at p=0.38 in the same bin; never extrapolated to bins with no T001 support",
+    "lambda": "restricted_mean / static_exploration_time where static support exists"
+  },
+  "prohibitions": ["no trajectory generation", "no tau scan", "no T010 modification or re-audit", "no exponential model", "no law fitting or discovery", "no alpha-valley analysis"]
+}
