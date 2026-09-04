@@ -84,6 +84,9 @@ class T025RawCollectorContractTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 MODULE.require_new_targets(task_root)
 
+    def test_required_literal_authorization_token_is_accepted_as_a_flag(self):
+        self.assertTrue(MODULE.parse_authorization([MODULE.EXECUTION_TOKEN]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

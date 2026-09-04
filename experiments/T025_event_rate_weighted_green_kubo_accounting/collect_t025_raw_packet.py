@@ -165,12 +165,17 @@ def collect(repository_root):
     return provenance_path
 
 
-def main():
+def parse_authorization(arguments):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("authorization", nargs="?")
-    arguments = parser.parse_args()
-    if arguments.authorization != EXECUTION_TOKEN:
+    parser.add_argument(EXECUTION_TOKEN, action="store_true", dest="authorized")
+    parsed = parser.parse_args(arguments)
+    if not parsed.authorized:
         parser.error(f"refusing collection: pass the exact authorization token {EXECUTION_TOKEN}")
+    return True
+
+
+def main():
+    parse_authorization(None)
     repository_root = TASK_DIR.parents[1]
     provenance_path = collect(repository_root)
     print(f"raw prospective packet locked in {provenance_path}")
