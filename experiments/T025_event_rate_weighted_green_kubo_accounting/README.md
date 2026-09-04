@@ -27,3 +27,19 @@ The collector refuses to overwrite `data/prospective_raw/`,
 `data/t025_prospective_raw.tar.gz`, or `PROSPECTIVE_PACKET_PROVENANCE.json`.
 The uncompressed raw directory is ignored; the archive and hash provenance are
 the immutable packet submitted for later, access-controlled analysis.
+
+## Authorised development response
+
+Only after independent confirmation of the raw archive may the separately
+gated development reducer be run:
+
+```bash
+python3 experiments/T025_event_rate_weighted_green_kubo_accounting/freeze_t025_development_response.py \
+  --execute-authorized-t025-development-response
+```
+
+It first verifies the archive SHA-256, then opens only dynamic-development
+records 301--306 at each occupancy. It freezes condition-specific `S_dev` and
+the equal-run `delta_m` values, with run-level contrasts and input hashes in
+`results/DEVELOPMENT_RESPONSE.json` and its provenance lock. It rejects an
+existing artifact and cannot select held-out or static archive members.
