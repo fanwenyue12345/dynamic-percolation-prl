@@ -68,3 +68,13 @@ Do not delete previous decisions when the research direction changes.
 - **Decision:** Preserve T022 as an auditable negative/inconclusive gate result. Do not add a post-hoc replication, occupancy, observable, or fit automatically. Manuscript integration for the mechanism claim remains paused.
 - **New direction:** Raise a human research-direction gate: authorize one explicitly bounded new discrimination design, if scientifically justified, or accept a PRL no-go for the current mechanism target and decide whether to narrow/redirect the project.
 - **PRL implication:** The validated foundations and the T003/T017--T021 diagnostics remain useful, but the present evidence does not support the required predictive bridge to dynamic transport, an asymptotic \(D_\infty\) claim, or PRL manuscript consolidation around that mechanism.
+
+## 2026-09-04 — T023 walker-centred discrimination authorised after T022
+
+- **Related task ID:** T023 / WENY-17.
+- **Previous hypothesis:** Fixed-probe scalar local-kernel persistence could be the independent transport-relevant structural variable at fixed renewal clock.
+- **New evidence:** T022's immutable packet is inconclusive under its frozen rule; its fixed-probe scalar time has insufficient discrimination at fixed \(\tau_{\rm bond}\). The Stage-A audit then established that no T010, T022, or D001 record contains both a tagged walker's same-step periodic location and its pre/post-renewal local kernel, although T022/D001 retain contiguous velocities.
+- **Interpretation:** T022 does not falsify the broader return-memory mechanism. It specifically weakens the fixed-probe scalar variable. The missing information is walker-centred structural change experienced immediately before a move.
+- **Decision:** The human authorised exactly one new bounded test. The reviewer has preregistered T023's sole event, matched unchanged-kernel control, finite-horizon return-budget response, run-level bootstrap rule, two permitted occupancies, and source-invariance gate. No additional T022 analysis or automatic expansion is allowed.
+- **New direction:** Implement and validate only the passive T023 event recorder; run an excluded event-count/schema preflight before its frozen production packet. A PASS may motivate a later held-out walker-centred \(Q_{\rm tr}\) gate; a FAIL or INCONCLUSIVE outcome returns to a human decision gate.
+- **PRL implication:** T023 can supply the missing, non-circular walker-centred structural-to-return-memory link. Until it passes, no predictive transport closure, \(D_\infty\), or mechanism-level PRL claim is justified.

@@ -36,7 +36,7 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
-## Gate 2 disposition — human research-direction decision required
+## Gate 2 disposition — T023 authorised and preregistered
 
 T022 was the sole authorized fixed-clock local-transition-kernel-persistence
 control. Its raw archive, manifest, and deterministic reducer have been
@@ -46,11 +46,18 @@ preregistered anti-ordering fractions were \(0.6395\), which is neither PASS
 structural-to-transport bridge is **INCONCLUSIVE**. It is not a mechanism
 confirmation, and it is not a falsification of the candidate.
 
-No automatic next simulation, extra occupancy, replication, alternative
-observable, or flexible transport kernel is authorized. The researcher must
-decide whether to authorize a specifically bounded new discrimination study or
-to accept a PRL no-go for the present mechanism target and redirect/narrow the
-program. Until that decision, manuscript consolidation remains paused.
+The researcher has authorised exactly one physically distinct follow-up:
+**T023 — Walker-Centred Structural-Renewal / Return-Memory Discrimination**.
+Its Stage-A audit established that existing records cannot reconstruct the
+event; a passive, source-invariant event recorder is therefore necessary. The
+frozen design is at
+`experiments/T023_walker_centered_structural_renewal_return_memory/PREREGISTRATION.md`.
+It permits only `M=100`, `gamma=1`, `tau_bond=50`, and `p=0.30,0.45`, and tests
+whether a tagged walker's pre-move local transition mask changes across renewal
+predict a less-negative future return-memory budget than matched
+attempted-but-unchanged controls. No T022 extension, extra parameter,
+alternative matching scheme, flexible kernel, or manuscript consolidation is
+authorised.
 
 ## Manuscript-level target mechanism chain
 
