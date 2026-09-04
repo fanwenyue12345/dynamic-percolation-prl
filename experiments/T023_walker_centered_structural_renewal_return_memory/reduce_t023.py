@@ -3,8 +3,10 @@
 
 import argparse
 import json
+import math
 import pathlib
 import random
+import statistics
 import struct
 
 
@@ -72,6 +74,95 @@ def _mean(values):
     if not values:
         raise ValueError("mean of empty values")
     return sum(values) / len(values)
+
+
+def _validate_velocity_window(velocities, horizon):
+    if horizon < 1 or horizon > len(velocities):
+        raise ValueError("horizon exceeds the velocity record")
+    walkers = len(velocities[0])
+    if walkers == 0 or any(len(row) != walkers for row in velocities):
+        raise ValueError("velocity walker dimensions differ")
+
+
+def velocity_correlation(velocities, horizon):
+    """Frozen C(k)=<v_t dot v_{t+k}> from one run's velocity records only."""
+    _validate_velocity_window(velocities, horizon)
+    return [
+        statistics.fmean(
+            dot(left, right)
+            for time in range(len(velocities) - lag)
+            for left, right in zip(velocities[time], velocities[time + lag])
+        )
+        for lag in range(horizon)
+    ]
+
+
+def direct_msd_at_horizon(velocities, horizon):
+    """Frozen direct multiple-origin MSD at one finite horizon for one run."""
+    _validate_velocity_window(velocities, horizon)
+    terms = []
+    for time in range(len(velocities) - horizon + 1):
+        for walker in range(len(velocities[0])):
+            dx = sum(velocities[time + lag][walker][0] for lag in range(horizon))
+            dy = sum(velocities[time + lag][walker][1] for lag in range(horizon))
+            terms.append(dx * dx + dy * dy)
+    return statistics.fmean(terms)
+
+
+def green_kubo_msd(correlation, horizon):
+    """Frozen discrete finite Green--Kubo reconstruction of MSD(horizon)."""
+    if len(correlation) < horizon:
+        raise ValueError("correlation does not cover the requested horizon")
+    return horizon * correlation[0] + 2.0 * sum(
+        (horizon - lag) * correlation[lag] for lag in range(1, horizon)
+    )
+
+
+def _mean_sem(values):
+    if len(values) < 2:
+        raise ValueError("outer-run SEM needs at least two runs")
+    return statistics.fmean(values), statistics.stdev(values) / math.sqrt(len(values))
+
+
+def paired_reconstruction_z(reconstructed, direct):
+    """Absolute outer-run paired z score for the frozen reconstruction check."""
+    if len(reconstructed) != len(direct):
+        raise ValueError("paired reconstruction arrays differ in length")
+    average, sem = _mean_sem([left - right for left, right in zip(reconstructed, direct)])
+    if sem == 0.0:
+        return 0.0 if average == 0.0 else math.inf
+    return abs(average) / sem
+
+
+def run_reconstruction(velocities, horizon=HORIZON):
+    """Compute frozen direct/GK reconstruction inputs for one run from velocities."""
+    correlation = velocity_correlation(velocities, horizon)
+    return {
+        "velocity_correlation": correlation,
+        "direct_msd_horizon": direct_msd_at_horizon(velocities, horizon),
+        "green_kubo_msd_horizon": green_kubo_msd(correlation, horizon),
+    }
+
+
+def condition_reconstruction(run_velocities, horizon=HORIZON):
+    """Summarize independent run-level frozen reconstructions for one occupancy."""
+    runs = [run_reconstruction(velocities, horizon) for velocities in run_velocities]
+    if len(runs) < 2:
+        raise ValueError("condition reconstruction needs at least two independent runs")
+    direct = [run["direct_msd_horizon"] for run in runs]
+    reconstructed = [run["green_kubo_msd_horizon"] for run in runs]
+    direct_mean, direct_sem = _mean_sem(direct)
+    gk_mean, gk_sem = _mean_sem(reconstructed)
+    return {
+        "velocity_correlation_by_run": [run["velocity_correlation"] for run in runs],
+        "direct_msd_horizon_by_run": direct,
+        "green_kubo_msd_horizon_by_run": reconstructed,
+        "direct_msd_horizon_mean_outer_run": direct_mean,
+        "direct_msd_horizon_sem_outer_run": direct_sem,
+        "green_kubo_msd_horizon_mean_outer_run": gk_mean,
+        "green_kubo_msd_horizon_sem_outer_run": gk_sem,
+        "paired_reconstruction_z": paired_reconstruction_z(reconstructed, direct),
+    }
 
 
 def run_contrasts(events_by_time, velocities_by_time, horizon=HORIZON):

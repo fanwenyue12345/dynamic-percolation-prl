@@ -1,6 +1,10 @@
 {
   "scope": "excluded technical run-ID-0 count/schema preflight only",
   "source_commit": "733d5ed278e16d99dc34e4cbefa54b93ee5f02b0",
+  "archive": {
+    "path": "data/t023_preflight_raw.tar.gz",
+    "sha256": "213bf3567c34c16d976f4b6a7d7206410710086343b170857fc644e042606251"
+  },
   "forbidden_calculations_not_run": [
     "return_budget_B",
     "direct_response",
