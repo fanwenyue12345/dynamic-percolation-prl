@@ -78,3 +78,37 @@ Do not delete previous decisions when the research direction changes.
 - **Decision:** The human authorised exactly one new bounded test. The reviewer has preregistered T023's sole event, matched unchanged-kernel control, finite-horizon return-budget response, run-level bootstrap rule, two permitted occupancies, and source-invariance gate. No additional T022 analysis or automatic expansion is allowed.
 - **New direction:** Implement and validate only the passive T023 event recorder; run an excluded event-count/schema preflight before its frozen production packet. A PASS may motivate a later held-out walker-centred \(Q_{\rm tr}\) gate; a FAIL or INCONCLUSIVE outcome returns to a human decision gate.
 - **PRL implication:** T023 can supply the missing, non-circular walker-centred structural-to-return-memory link. Until it passes, no predictive transport closure, \(D_\infty\), or mechanism-level PRL claim is justified.
+
+## 2026-09-04 — T023 PASS; advance only to a held-out \(Q_{\rm tr}\) design audit
+
+- **Related task ID:** T023 / WENY-17.
+- **Previous hypothesis:** A renewal step that changes the tagged walker's
+  locally available transition mask should be associated with a less-negative
+  subsequent return-memory budget than a same-mask attempted-renewal control.
+- **New evidence:** Independent review reran the full D001 source-invariance
+  suite (8/8) and focused T023 suite (7/7), verified the immutable 16-record
+  production archive SHA-256
+  `bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`,
+  regenerated the frozen results exactly, confirmed eight eligible run IDs at
+  each of \(p=0.30,0.45\), and confirmed both reconstruction z-scores satisfy
+  the preregistered bound. The fixed 2,000-draw run-level joint-positive
+  fraction is \(1.0000\).
+- **Interpretation:** At the fixed T023 conditions \(M=100\), \(\gamma=1\),
+  \(\tau_{\rm bond}=50\), and \(H=256\), the outcome-independent local
+  mask-change label is associated with a less-negative future return-memory
+  budget than exact-pre-mask matched attempted-but-unchanged controls. This is
+  a quantitatively non-circular finite-horizon association. The secondary
+  direct contrast is mixed and non-decisive.
+- **Decision:** Record T023 as a frozen Gate-2 PASS with the claim above. Do
+  not reopen, extend, or reinterpret it. Do not claim a lag-resolved transport
+  kernel, held-out transport prediction, unique causality, or \(D_\infty\).
+- **New direction:** Conduct only a read-only T024 Stage-A capability audit
+  and reviewer-facing preregistration proposal for a structural, lag-resolved
+  walker-centred \(Q_{\rm tr}\) that would predict held-out run-level
+  \(C_{\rm dyn}\) and finite-horizon MSD. A new recorded packet is required;
+  existing T023 records lack the fixed-origin lag history, independent static
+  reference, and genuine holdout needed for this test.
+- **PRL implication:** T023 supports the local structure--return-memory link,
+  but a predictive held-out closure remains BLOCKING for a mechanism-level PRL
+  claim. Size/renewal-time robustness is strengthening only after that test;
+  broad scans remain optional.

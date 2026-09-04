@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-03
+Last updated: 2026-09-04
 
 ## Validated foundations
 
@@ -46,7 +46,7 @@ mechanism-level PRL claim, a flexible-kernel extension, or a post-hoc parameter
 addition. The one authorized discrimination test is exhausted. The program is
 at a human research-direction gate before any further scientific task.
 
-### T023 walker-centred discrimination — preregistered after the human decision
+### T023 walker-centred discrimination — PASS, with a bounded claim
 
 The researcher has retained the PRL mechanism target and authorised one
 physically distinct Gate-2 test. The Stage-A audit verified that T010, T022,
@@ -56,13 +56,44 @@ to fabricate that label. T023 therefore requires only a passive recorder,
 whose source-invariance gate is byte-identical legacy output against D001's
 reference simulator.
 
-The frozen primary event is a change of the tagged walker's pre-move 4-bit
-local transition mask across an unchanged renewal step. Its matched control is
+The frozen primary event was a change of the tagged walker's pre-move 4-bit
+local transition mask across an unchanged renewal step. Its matched control was
 an attempted renewal with the same pre-event mask but no local mask change.
-The primary response is the finite-horizon Green--Kubo-weighted future return
-budget; the outer uncertainty unit is an independent run. T023 has not yet
-produced a scientific result. Its preflight and production scope are fixed in
-`experiments/T023_walker_centered_structural_renewal_return_memory/PREREGISTRATION.md`.
+The primary response was the finite-horizon Green--Kubo-weighted future return
+budget; the outer uncertainty unit was an independent run.
+
+T023 passed its frozen Gate-2 rule at \(M=100\), \(\gamma=1\),
+\(\tau_{\rm bond}=50\), \(H=256\), and \(p=0.30,0.45\). Independent review
+verified the 16-record immutable archive
+`experiments/T023_walker_centered_structural_renewal_return_memory/data/t023_production_raw.tar.gz`
+(SHA-256 `bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`),
+the eight eligible run IDs at each occupancy, both finite-horizon
+direct/Green--Kubo reconstruction checks, and the preregistered joint-positive
+fraction \(f_+=1.0000\). Thus, within this packet, a locally changed pre-move
+transition mask is associated with a less-negative subsequent return-memory
+budget than exact-pre-mask matched attempted-but-unchanged controls.
+
+This is a non-circular, finite-horizon structure--return-memory association.
+It does **not** identify a lag-resolved \(Q_{\rm tr}\), predict held-out
+\(C_{\rm dyn}\) or MSD, establish unique causality, or support \(D_\infty\).
+The mixed secondary direct contrast is non-decisive. T023 is frozen; its scope,
+raw packet, reduction, and claim must not be expanded or reinterpreted.
+
+## Next bounded gate
+
+**T024 Stage-A — lag-resolved walker-centred \(Q_{\rm tr}\) capability and
+preregistration audit** is the sole next design activity. It is read-only and
+must not calculate a new structural or transport statistic, alter T023, launch
+a simulation, or modify the manuscript. Its purpose is to establish whether a
+strictly structural, lag-resolved predictor can be recorded and then tested
+against truly held-out run-level \(C_{\rm dyn}\) and finite-horizon MSD.
+
+The existing T023 records are insufficient for that test: they provide a local
+mask at the walker location only at each same step, not the later mask at a
+fixed walker-centred origin, no separately recorded frozen-reference ensemble,
+and no outcome-uninspected dynamic holdout. T024 therefore begins with a
+reviewer-facing preregistration proposal, not a new calculation or production
+run.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 

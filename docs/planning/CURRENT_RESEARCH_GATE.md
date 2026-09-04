@@ -1,6 +1,6 @@
 # Current Research Gate — Dynamic Percolation Paper II
 
-Last updated: 2026-09-03
+Last updated: 2026-09-04
 
 This is the short synchronization file for any new Codex / Multica / reviewer task.
 
@@ -36,7 +36,7 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
-## Gate 2 disposition — T023 authorised and preregistered
+## Gate 2 disposition — T023 PASS; T024 design audit only
 
 T022 was the sole authorized fixed-clock local-transition-kernel-persistence
 control. Its raw archive, manifest, and deterministic reducer have been
@@ -46,18 +46,32 @@ preregistered anti-ordering fractions were \(0.6395\), which is neither PASS
 structural-to-transport bridge is **INCONCLUSIVE**. It is not a mechanism
 confirmation, and it is not a falsification of the candidate.
 
-The researcher has authorised exactly one physically distinct follow-up:
-**T023 — Walker-Centred Structural-Renewal / Return-Memory Discrimination**.
-Its Stage-A audit established that existing records cannot reconstruct the
-event; a passive, source-invariant event recorder is therefore necessary. The
-frozen design is at
-`experiments/T023_walker_centered_structural_renewal_return_memory/PREREGISTRATION.md`.
-It permits only `M=100`, `gamma=1`, `tau_bond=50`, and `p=0.30,0.45`, and tests
-whether a tagged walker's pre-move local transition mask changes across renewal
-predict a less-negative future return-memory budget than matched
-attempted-but-unchanged controls. No T022 extension, extra parameter,
-alternative matching scheme, flexible kernel, or manuscript consolidation is
-authorised.
+T023 — **Walker-Centred Structural-Renewal / Return-Memory Discrimination** —
+passed its frozen criterion. Independent review verified the tracked 16-record
+archive (SHA-256
+`bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`), the
+D001 suite (8/8), focused T023 suite (7/7), exact frozen reduction,
+reconstruction checks, all eight eligible run IDs at each occupancy, and the
+joint-positive run bootstrap fraction \(f_+=1.0000\). At its fixed two
+occupancies and \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), \(H=256\), a
+changed pre-move local transition mask is associated with a less-negative
+subsequent return-memory budget than exact-pre-mask matched
+attempted-but-unchanged controls.
+
+That narrow finite-horizon association is the full T023 claim. It is not a
+lag-resolved \(Q_{\rm tr}\), held-out \(C_{\rm dyn}\)/MSD prediction, unique
+causal identification, or evidence for \(D_\infty\). T023 remains frozen; no
+T022 extension, new T023 statistic, extra parameter, alternative matching
+scheme, flexible fit, or manuscript consolidation is authorised.
+
+The current activity is **T024 Stage-A — lag-resolved walker-centred
+\(Q_{\rm tr}\) capability audit and preregistration proposal**. It is
+read-only. It must report the data fields, independent-run holdout, and frozen
+predictor/response map required for a future held-out closure, and whether the
+T023 packet can supply them. It must not calculate a new structural/transport
+statistic, modify T023, run simulations, or select a protocol after outcomes.
+No T024 data collection is authorised until the reviewer approves a frozen
+preregistration.
 
 ## Manuscript-level target mechanism chain
 
