@@ -1,0 +1,998 @@
+{
+  "archive": {
+    "bytes": 23712233,
+    "filename": "t024_production_raw.tar.gz",
+    "layout": "record directories directly at archive root",
+    "sha256": "10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc"
+  },
+  "record_count": 36,
+  "records": [
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "b6565ed031c781d22bef11aebaf6b0ec2675019717abeeedff774dc57c35ffe0"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "01a4e09159726e9b44aff91a85078746a3b918b69dddc97eb9c79f102eda5e86"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "2d303f60e23efe2dd6924551c25d46c4538a84b3718f2d52367944afef4c3a5d"
+        }
+      ],
+      "record": "dynamic_p030_id101",
+      "run_id": 101,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "9789fddc2b1ed38a3332710e7f4bf802ea13ab75849c39fb3c63e5e87f4260ee"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "b40ca74347fe8023244262600de5b160c51c99508e4643572cb6809b4f182ba0"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "42fc638f785f3fcc8406f44902d2c55266aaa9288889ccee49c65f9b033269d3"
+        }
+      ],
+      "record": "dynamic_p030_id102",
+      "run_id": 102,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "fafa3d98ad446ec885b334d90f92236d1111517b0f40fe1a51685b7f6945a4c7"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "d75cda4847514c519f4ffedeed9e563eb7ae38df6323b800e1b25b1b44d14089"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "68981aa840c1cd19c202060d9cb129f6b39a590537716dbe6e76c31658528974"
+        }
+      ],
+      "record": "dynamic_p030_id103",
+      "run_id": 103,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "08e435b826126d5b69824031a5f6e8c2bdce321cb84f1f1d5ac4fb179e4672d0"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "870bedc449e590bba587f5fcd03b3a37290040c1d1fd40bf87d846562498f614"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "85f105414ed6852fcdd7561b9df7360b3e59b55e974fa8c7d659ac126779e2af"
+        }
+      ],
+      "record": "dynamic_p030_id104",
+      "run_id": 104,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "e6512cc1451454ad85349e7cc28a4ebaa23797e6f34f623edc2cbd7807850454"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "416b8626fe8a1b37b237c50bf2e176a953e2304df8e2092ba07dff7e180f58f2"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "0b0e11de04cafa57ecc715e90ba00404bd58d8b9003180cd046455832f3fb8bd"
+        }
+      ],
+      "record": "dynamic_p030_id105",
+      "run_id": 105,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "4acf8690b41ff65a04f11a2dac349d90328a1639dcccf0a8aed86f3ab8b8b1b0"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "d7d57ccef119e282e81e532e6654fa4cb8bc95476aa38dd64a65f84f8c753275"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "d81666fcc2de9148ed4a63187dddabef08df330215268c652ae1fec59437fcf2"
+        }
+      ],
+      "record": "dynamic_p030_id106",
+      "run_id": 106,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "819af87feb39a14317cc8f88b181489c22f6d39bc920dc9a3754c1b2a62a26ee"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "48efe4c749e31ba071888270af21d988daf0678e28e3025f80a5182089677962"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "eadbbcf7c4dfc10fd6d71fe76e4a8d0a06d6fc6946e615b49b2a832761b2b147"
+        }
+      ],
+      "record": "dynamic_p030_id107",
+      "run_id": 107,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "bc91cfa836816043a383c4e6e01eaf2662c5419e2c0893e788e2f5a0615ac535"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "8d3f3104e95c6b5649b0f41a385ed3b66619c508216590b0c71da80b22912a2a"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "c55221d2337330681a07e31422b69d130ca28f1b79d0c6e0c9d3a2834bd64b5b"
+        }
+      ],
+      "record": "dynamic_p030_id108",
+      "run_id": 108,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "35227cafe63f47b2df7598d71004a4c7591ebb24d52ea1a402cfb9e8a970ff6b"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "abd4cce5db373b11ca1a1d5c94571c387c86cf0ce40f5e13f0fea114f6e8d359"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "9144c7a437113404ff362d3c5507c059b0e34d18ea4da41d1819d3ff131a6366"
+        }
+      ],
+      "record": "dynamic_p030_id109",
+      "run_id": 109,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "9a67365f73cdd6fa0b807ecdf576a45e2b3f3efa37a13ddc69e678d8a342d919"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "f53a4c4e3f030e3f3cb707eea5a53f0d8dc7277d2f748830532d4c4ee1ce5d1c"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "94d7aaf79eda1aaa000a111c90e9f8e92a7f843f7cb3957e744344058147e22e"
+        }
+      ],
+      "record": "dynamic_p030_id110",
+      "run_id": 110,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1176,
+          "name": "metadata.json",
+          "sha256": "b19e37dbed8bcaf9037af44b3e15a8d46b8444d3f1f72d6827659a62d8d198bb"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "b6bde8e09a4e768fe77cadc30b1d824985ba0e79128cff82778f93b92b56bd47"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "dfc124dd93a9448318a8f05855e3210f1f6e3438f629464f59818ebfa35537a1"
+        }
+      ],
+      "record": "dynamic_p030_id111",
+      "run_id": 111,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "243c0b130129aab1474d841d2b4024c91505af3b15b8ec7d67eac8ca8e595228"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "11160915c5c57d1b379816ae71995c8e5f47b681cadaed7df6e9245568699299"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "a8a308df7138c33b51dd8ec0e49213c319df88479ea1ecbd22c6a5d2d83131be"
+        }
+      ],
+      "record": "dynamic_p030_id112",
+      "run_id": 112,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 567,
+          "name": "metadata.json",
+          "sha256": "1dc00669461d83553cf2e733f6d6bb656d199a87727662af8675aff08ab48334"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "4720efda78640951967493a986d9e4c2921e1b26a61052300af2dabecd157062"
+        }
+      ],
+      "record": "frozen_p030_id201",
+      "run_id": 201,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "623de9c10b877c25aac1a01fc75451b32fc854792f0afb44f5c05f25b32c9423"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "6c6baa09a0141da396a6992948be663aaad1e834f16da8c8d6ce695dd1c01b68"
+        }
+      ],
+      "record": "frozen_p030_id202",
+      "run_id": 202,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 567,
+          "name": "metadata.json",
+          "sha256": "75905608ea86343f47209935ba4faca59b471d4fb056fb6d7741ddf1c77d5e3d"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "85a8e344b6651e0e453eb521a65e5f1bdee268249a468447b38d82979c445bda"
+        }
+      ],
+      "record": "frozen_p030_id203",
+      "run_id": 203,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "3d450d6975bfba4b88fbe231e84c21290ce85bbc959e2ef79feabf628ad07887"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "0da201683d4f9bcdb96cab856def3319aa75c33d309e7aa7617383e4a6b1cd17"
+        }
+      ],
+      "record": "frozen_p030_id204",
+      "run_id": 204,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "9d2257d757967f3dedb7717569205b0fb653114db35f8e81c0aa5a1e9974eab8"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "78012eb7827cff859f6c5181eb610fdf342791b9c9143b0e66957840d7dc8afb"
+        }
+      ],
+      "record": "frozen_p030_id205",
+      "run_id": 205,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.3,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "7e5f1b1b1fe22549315b151e4238a7d0821fbcd724d18bbc72f96db04bfe5d01"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "3558ff32e8be2841a3b313e2722a3a18fd3dd68c657c894d35ab1c8b98988d1a"
+        }
+      ],
+      "record": "frozen_p030_id206",
+      "run_id": 206,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "460fec801b91ebfff4471fbfc7c4a22e69aa11d7745cfe9684e76f71e83d41c3"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "304d485586b657b83bd5afc35531e0c3ed15416d37b60cb9989c90dc69abdf36"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "7192a69aeba30bf0864cbc3c6f6259104a9e954e9693fb1c2bb6bef823e1f73a"
+        }
+      ],
+      "record": "dynamic_p045_id101",
+      "run_id": 101,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "2ddc6150889a33e5a27c18b99cc89b5ece250acb63e98e4569cd148bbcf91dca"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "e0ca9285bcfdd23296f4502f1d466439bbccc9013bf25f9a98a00c4ed1087b94"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "e6a7fc6db08a54814571a94755c13970e4454c566e3cef06e8031a46d4895c72"
+        }
+      ],
+      "record": "dynamic_p045_id102",
+      "run_id": 102,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "71e81597eb6383aa8d749a0eb6f34957864c875c328e093323eb60be2c297e62"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "b0b89cd836201a57a64ea2245fad8eae357b02ed892d50e38f66e564a4e671eb"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "078421aa44e9bec8c559e88b6a2cc063a407a62ff2cad76489f897f4d2ed2c9d"
+        }
+      ],
+      "record": "dynamic_p045_id103",
+      "run_id": 103,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "89c8df9e95157c6319a3976365afd29ff219ac9664c441835902ce7457c8e6a8"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "ce51ddc104e79b3a7479e451cfb7c2347ab703ff9917283211678f063e3cefdc"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "a4c0ccdf8aafa983448e034aa8800a2b938e9a5507f28fca65d23fee098d7929"
+        }
+      ],
+      "record": "dynamic_p045_id104",
+      "run_id": 104,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "93f19708e422c903a027059ca7441e6c68b9f9b260a590e390c9081d2901e146"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "4c29b51a992b2d7fc6365077b2287cf7424672474d83c45f8549a06d476c9778"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "28979b84a9c459ed8663e9a83c9462ac923fcbcbe948303c528c1b0aa8b8cbd8"
+        }
+      ],
+      "record": "dynamic_p045_id105",
+      "run_id": 105,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "1bedbff4714d0ca6c2e4d06f6634a389ebb44b8cb2383435ea967089f4f2c6be"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "59ffb650ddb2816b6d053b7d0786389326e6ccb166b09114768fc6f112b756cc"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "b8fbf904b2b5aa525fab29f676e145df8dd001105b6c1c7f7f984554e2184a85"
+        }
+      ],
+      "record": "dynamic_p045_id106",
+      "run_id": 106,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "74378eb0d22f2ee421bdf7edeb5819c2bd0661a3dd112871e2cd92fafc727a5f"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "0b94bffb91bc2827d996d99664917048b100bcac8945f49e61da18ae245e0bf5"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "f9861cda6e16b242c0898474eb1dd83c20f29c70f28588c1a2c736ed67501c54"
+        }
+      ],
+      "record": "dynamic_p045_id107",
+      "run_id": 107,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "01ca559c9c25423697ca93537ef5e3d2b6054c33bb179e639a81eefee7ec7cce"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "2c9b28aa05f68962c9fc8a32c7e379c3f5fa9140192cb5a23616ab1ea8178d53"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "eb8c50ae0ea297d68a1e824340f452554798baac4d80f7d27d2cf9276f6d1440"
+        }
+      ],
+      "record": "dynamic_p045_id108",
+      "run_id": 108,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1177,
+          "name": "metadata.json",
+          "sha256": "5735c5e11cc39597301ff19b37c3cc17270cbc952c9cad956f6a8a62158aac8f"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "c09b8b293d9763b21af733f7421ee04ada316203e3d3e560e2a0e20e134d8ee5"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "6562b4ed7b3093031db92be5b49ea2d240294cf8dcbe8b605669be64158ef2a4"
+        }
+      ],
+      "record": "dynamic_p045_id109",
+      "run_id": 109,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "b4d315f3dbe5dde467430a7e6bb637a4a15a78a0b85f9deae343b3d8d5a41f0a"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "b971512fb1bbcb2676b814a76c2451f85a1b25523439e79046e616890c9ce646"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "b426ef4ced287d1efb99ce694d4a64da55b27c60c00e2d86bee1a0b7fbf3cadd"
+        }
+      ],
+      "record": "dynamic_p045_id110",
+      "run_id": 110,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "18687152a400b509cb15197fe524dd8408cd4eede2364e283650ae1aca3fd790"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "bd09cc9c740ba225cb80b938aeb7a095192acbe9a62cac5e79fb37ed7926c12f"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "03a469ecee6c1b01983ed90900c60ee343170fb69ed45a3d47a34d69bc0d296b"
+        }
+      ],
+      "record": "dynamic_p045_id111",
+      "run_id": 111,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 1178,
+          "name": "metadata.json",
+          "sha256": "748d5ddc842d8493f86498bb7c9fc3908513b0b22cd9a148429593f8d4d5e58d"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "65a659db057eecafab2c32de7c2cc5d5cc92900e0fa87a19da35f570da9d7739"
+        },
+        {
+          "bytes": 13189888,
+          "name": "fixed_origin_masks.bin",
+          "sha256": "608ba8154718e4f47592675dcf0e6ce12cc783892a7a21d08c1ffd27da2facb6"
+        }
+      ],
+      "record": "dynamic_p045_id112",
+      "run_id": 112,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": false
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 569,
+          "name": "metadata.json",
+          "sha256": "defd7577fa4f8388923e08cba3bcf6af49f0d5d88a0bbeeec1b5565ad00c5f42"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "44b6c888f318eb2afc98c3801470bd594670665092e278b15a76f6a21ecbfc81"
+        }
+      ],
+      "record": "frozen_p045_id201",
+      "run_id": 201,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 569,
+          "name": "metadata.json",
+          "sha256": "c70a71ff2ad4f37933c3e25b098c6870237d39462863eedd6a4a27893cd83c7c"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "48c133c43fb86e9f911a9bdeda6663850eab7a3de2a5313eca542c6469b161fa"
+        }
+      ],
+      "record": "frozen_p045_id202",
+      "run_id": 202,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "7029f790b3754af9aa197ec54f1ba6a4259f51b559bd8564f502caaf06f63b65"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "fe6a2bf74cac365d3ec5c99e342dc5363d96e87d96e44cf3282f8f9f3309a208"
+        }
+      ],
+      "record": "frozen_p045_id203",
+      "run_id": 203,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 569,
+          "name": "metadata.json",
+          "sha256": "9e215a4213f92acbeea51345baf66398a7e9600811013496f308d9f30b27615e"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "b7a5dc463ecec9788ac85d117cb637b249153e86892f7e25d79f246033e9ed16"
+        }
+      ],
+      "record": "frozen_p045_id204",
+      "run_id": 204,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 568,
+          "name": "metadata.json",
+          "sha256": "7dc0ce1d116c84cee8f73af22795bd53dc3bef503cd1559309b61b587cae9a36"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "94b195b557e3cf7082ef828bd95bdaa421d218e53847d000a613fca8be9b363c"
+        }
+      ],
+      "record": "frozen_p045_id205",
+      "run_id": 205,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    },
+    {
+      "occupancy": 0.45,
+      "payloads": [
+        {
+          "bytes": 569,
+          "name": "metadata.json",
+          "sha256": "82afc098f4ba838f9218641ae8e9ecd44dc07bda1ed46aeb3e5f24faf6be8588"
+        },
+        {
+          "bytes": 182,
+          "name": "walker_ids.txt",
+          "sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+        },
+        {
+          "bytes": 131072,
+          "name": "velocity.bin",
+          "sha256": "e22adb46d93f6ca4daecd3b60068c6f7cd5b4a8a8b43d9341a9edc814552fdc1"
+        }
+      ],
+      "record": "frozen_p045_id206",
+      "run_id": 206,
+      "source_code_commit_or_hash": "45274a49ae7d75a3ddd469d78e6e4378efe967c6",
+      "static_mode": true
+    }
+  ],
+  "scope": "immutable blinded raw production packet",
+  "task": "T024",
+  "validation_scope": "metadata, byte counts, and SHA-256 only"
+}

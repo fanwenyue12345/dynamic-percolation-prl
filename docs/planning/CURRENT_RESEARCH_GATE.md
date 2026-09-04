@@ -1,6 +1,6 @@
 # Current Research Gate — Dynamic Percolation Paper II
 
-Last updated: 2026-09-03
+Last updated: 2026-09-04
 
 This is the short synchronization file for any new Codex / Multica / reviewer task.
 
@@ -35,6 +35,63 @@ The current working hypothesis is:
 > Renewal may restore diffusion because it changes the return-correlation budget that produces localization on a frozen finite cluster. In particular, dynamic renewal may prevent the negative frozen return memory from completing its cancellation of the instantaneous step variance.
 
 This hypothesis is **not yet validated**.
+
+## Gate 2 disposition — T023 PASS; T024 fixed-origin closure INCONCLUSIVE
+
+T022 was the sole authorized fixed-clock local-transition-kernel-persistence
+control. Its raw archive, manifest, and deterministic reducer have been
+independently verified. The reconstruction controls passed, but both
+preregistered anti-ordering fractions were \(0.6395\), which is neither PASS
+(\(\geq0.80\)) nor falsification (\(\leq0.20\)). Thus the candidate
+structural-to-transport bridge is **INCONCLUSIVE**. It is not a mechanism
+confirmation, and it is not a falsification of the candidate.
+
+T023 — **Walker-Centred Structural-Renewal / Return-Memory Discrimination** —
+passed its frozen criterion. Independent review verified the tracked 16-record
+archive (SHA-256
+`bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`), the
+D001 suite (8/8), focused T023 suite (7/7), exact frozen reduction,
+reconstruction checks, all eight eligible run IDs at each occupancy, and the
+joint-positive run bootstrap fraction \(f_+=1.0000\). At its fixed two
+occupancies and \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), \(H=256\), a
+changed pre-move local transition mask is associated with a less-negative
+subsequent return-memory budget than exact-pre-mask matched
+attempted-but-unchanged controls.
+
+That narrow finite-horizon association is the full T023 claim. It is not a
+lag-resolved \(Q_{\rm tr}\), held-out \(C_{\rm dyn}\)/MSD prediction, unique
+causal identification, or evidence for \(D_\infty\). T023 remains frozen; no
+T022 extension, new T023 statistic, extra parameter, alternative matching
+scheme, flexible fit, or manuscript consolidation is authorised.
+
+T024 has now completed its single preregistered held-out reduction. Its
+passive fixed-origin \(Q_{\rm tr}\) was recorded post-renewal/pre-walker and
+reduced structurally without opening velocity data; the predictor was fixed as
+\(\widehat C_{\rm dyn}=Q_{\rm tr}\overline C_{\rm fr}\), with no fitted
+parameter. Independent review verified the immutable 36-record archive
+(SHA-256 `10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`),
+its 132 payload hashes, held-out-only allowlist (dynamic IDs 107--112 and
+frozen IDs 201--206 per occupancy), scorer, and recorder contracts.
+
+The held-out weighted correlation score gives \(f_{\rm pred}=1.000\), so
+this precise walker-centred observable has finite-horizon predictive
+information for \(C_{\rm dyn}\) relative to the frozen baseline at both
+occupancies. But this is not a complete transport prediction: actual
+Green--Kubo/direct-MSD reconstruction passes (\(|z|=0.727,1.772\)) while the
+predicted Green--Kubo MSD fails badly (\(|z|=17.563,15.326\)). Under the
+frozen rule T024 is **INCONCLUSIVE**. It limits the simple fixed-origin
+multiplicative closure, not T023 or the broader return-memory mechanism.
+
+**Current status:** no new scientific task is authorised. A human
+research-direction decision is required before any further work. The sole
+candidate worthy of authorisation is one bounded, preregistered, held-out
+event-rate-weighted Green--Kubo accounting test. It must ask whether the T023
+changed-mask versus exact matched-control conditional return-budget difference
+accounts quantitatively for the dynamic--frozen finite-horizon correlation
+budget and direct MSD. It directly tests the missing physical information:
+the moving walker's path-conditioned coupling to renewed local kernels, which
+the fixed-origin overlap does not carry. It must not fit, rescale, shift, or
+redefine \(Q_{\rm tr}\).
 
 ## Manuscript-level target mechanism chain
 
@@ -123,19 +180,19 @@ Do not infer asymptotic `D_infty` from the finite-horizon T002 PASS alone.
 
 ## Strong mechanism test
 
-Only after an independent structural observable is supported should the project test a closure of the form
+T024 has exhausted the first strict no-fit test of
 
 \[
-C_{\rm dyn}(\ell)\simeq Q_{\rm tr}(\ell)C_{\rm fr}(\ell),
+C_{\rm dyn}(\ell)\simeq Q_{\rm tr}(\ell)C_{\rm fr}(\ell).
 \]
 
-and then ask whether the same independently measured `Q_tr` predicts:
-
-- the dynamic stationary correlation;
-- the complete stationary MSD;
-- the long-time diffusion coefficient `D_infty`.
-
-The structural quantity must not be inferred from the dynamic MSD and then used to reconstruct the same MSD.
+It succeeds only as a relative, held-out correlation-curve predictor and fails
+as a full signed-Green--Kubo/MSD closure. Do not repair it with an amplitude,
+intercept, lag shift, smoothing, alternative window, or redefinition. The next
+question, if the human authorises it, is whether event-conditioned
+walker--renewal coupling quantitatively accounts for the correlation budget;
+only a pass of that bounded test could advance the mechanism toward an MSD
+claim. `D_infty` remains untested.
 
 ## Escape is a separate cross-check
 

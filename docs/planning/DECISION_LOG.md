@@ -58,3 +58,105 @@ Do not delete previous decisions when the research direction changes.
 - **Stop rule:** Do not add new physical observables merely because they are interesting. A new observable must resolve a specific failed test or ambiguity created by the current gate.
 - **Agent synchronization:** Before any new scientific task, read `CURRENT_RESEARCH_GATE.md`, `PROGRAM_STATE.md`, `DECISION_LOG.md`, and the PRL roadmap. A task already in progress must finish under its original hypothesis, protocol, and acceptance criteria; updated planning must not retroactively change a running task.
 - **PRL implication:** A PRL-level claim requires more than event statistics. The decisive upgrade would be an independently measured structural-memory quantity that predicts the dynamic correlation budget, the stationary MSD, and ultimately \(D_\infty\) across multiple parameters without fitting an independent long-time linear channel. Collapse / robustness tests come only after the central mechanism survives this discrimination gate.
+
+## 2026-09-03 — T022 fixed-clock structural-memory control INCONCLUSIVE; pause for direction decision
+
+- **Related task ID:** T022 / WENY-17.
+- **Previous hypothesis:** At fixed microscopic renewal clock, independently measured local transition-kernel persistence anti-orders with the matched frozen-to-dynamic finite transport release, thereby resolving the T003 common-clock ambiguity.
+- **New evidence:** The frozen packet contains static and dynamic conditions at \(p=0.30,0.45\), eight independent runs each, with no extra parameter, fit, or diagnostic. All four direct/Green--Kubo reconstructions satisfy \(|z|\leq2\). Dynamic \(t_{\rm struct}=(42,41)\), \(\Delta M=(14.9218,32.9880)\), and \(W=(14.7708,32.2627)\), but both 2,000-resample joint anti-ordering fractions equal \(0.6395\). The committed raw archive SHA-256 is `951ee4f9ec21a332953bdeba29dda5c42b360665cfc8b20e96923e7b0f35620f`; independent archive verification and a clean temporary reduction reproduce the committed `RESULTS.json` exactly.
+- **Interpretation:** The sign is compatible with the candidate but does not pass the preregistered \(0.80\) standard; nor does it meet the \(0.20\) falsification rule. T022 is therefore inconclusive, not positive evidence for a non-circular structural-to-transport mechanism and not a reason to introduce a more flexible clock/kernel closure.
+- **Decision:** Preserve T022 as an auditable negative/inconclusive gate result. Do not add a post-hoc replication, occupancy, observable, or fit automatically. Manuscript integration for the mechanism claim remains paused.
+- **New direction:** Raise a human research-direction gate: authorize one explicitly bounded new discrimination design, if scientifically justified, or accept a PRL no-go for the current mechanism target and decide whether to narrow/redirect the project.
+- **PRL implication:** The validated foundations and the T003/T017--T021 diagnostics remain useful, but the present evidence does not support the required predictive bridge to dynamic transport, an asymptotic \(D_\infty\) claim, or PRL manuscript consolidation around that mechanism.
+
+## 2026-09-04 — T023 walker-centred discrimination authorised after T022
+
+- **Related task ID:** T023 / WENY-17.
+- **Previous hypothesis:** Fixed-probe scalar local-kernel persistence could be the independent transport-relevant structural variable at fixed renewal clock.
+- **New evidence:** T022's immutable packet is inconclusive under its frozen rule; its fixed-probe scalar time has insufficient discrimination at fixed \(\tau_{\rm bond}\). The Stage-A audit then established that no T010, T022, or D001 record contains both a tagged walker's same-step periodic location and its pre/post-renewal local kernel, although T022/D001 retain contiguous velocities.
+- **Interpretation:** T022 does not falsify the broader return-memory mechanism. It specifically weakens the fixed-probe scalar variable. The missing information is walker-centred structural change experienced immediately before a move.
+- **Decision:** The human authorised exactly one new bounded test. The reviewer has preregistered T023's sole event, matched unchanged-kernel control, finite-horizon return-budget response, run-level bootstrap rule, two permitted occupancies, and source-invariance gate. No additional T022 analysis or automatic expansion is allowed.
+- **New direction:** Implement and validate only the passive T023 event recorder; run an excluded event-count/schema preflight before its frozen production packet. A PASS may motivate a later held-out walker-centred \(Q_{\rm tr}\) gate; a FAIL or INCONCLUSIVE outcome returns to a human decision gate.
+- **PRL implication:** T023 can supply the missing, non-circular walker-centred structural-to-return-memory link. Until it passes, no predictive transport closure, \(D_\infty\), or mechanism-level PRL claim is justified.
+
+## 2026-09-04 — T023 PASS; advance only to a held-out \(Q_{\rm tr}\) design audit
+
+- **Related task ID:** T023 / WENY-17.
+- **Previous hypothesis:** A renewal step that changes the tagged walker's
+  locally available transition mask should be associated with a less-negative
+  subsequent return-memory budget than a same-mask attempted-renewal control.
+- **New evidence:** Independent review reran the full D001 source-invariance
+  suite (8/8) and focused T023 suite (7/7), verified the immutable 16-record
+  production archive SHA-256
+  `bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`,
+  regenerated the frozen results exactly, confirmed eight eligible run IDs at
+  each of \(p=0.30,0.45\), and confirmed both reconstruction z-scores satisfy
+  the preregistered bound. The fixed 2,000-draw run-level joint-positive
+  fraction is \(1.0000\).
+- **Interpretation:** At the fixed T023 conditions \(M=100\), \(\gamma=1\),
+  \(\tau_{\rm bond}=50\), and \(H=256\), the outcome-independent local
+  mask-change label is associated with a less-negative future return-memory
+  budget than exact-pre-mask matched attempted-but-unchanged controls. This is
+  a quantitatively non-circular finite-horizon association. The secondary
+  direct contrast is mixed and non-decisive.
+- **Decision:** Record T023 as a frozen Gate-2 PASS with the claim above. Do
+  not reopen, extend, or reinterpret it. Do not claim a lag-resolved transport
+  kernel, held-out transport prediction, unique causality, or \(D_\infty\).
+- **New direction:** Conduct only a read-only T024 Stage-A capability audit
+  and reviewer-facing preregistration proposal for a structural, lag-resolved
+  walker-centred \(Q_{\rm tr}\) that would predict held-out run-level
+  \(C_{\rm dyn}\) and finite-horizon MSD. A new recorded packet is required;
+  existing T023 records lack the fixed-origin lag history, independent static
+  reference, and genuine holdout needed for this test.
+- **PRL implication:** T023 supports the local structure--return-memory link,
+  but a predictive held-out closure remains BLOCKING for a mechanism-level PRL
+  claim. Size/renewal-time robustness is strengthening only after that test;
+  broad scans remain optional.
+
+## 2026-09-04 — T024 held-out fixed-origin \(Q_{\rm tr}\) closure INCONCLUSIVE
+
+- **Related task ID:** T024 / WENY-17.
+- **Previous hypothesis:** The passive, walker-centred fixed-origin
+  transition-kernel overlap can supply a no-fit multiplicative closure,
+  \(\widehat C_{\rm dyn}(\ell)=Q_{\rm tr}(\ell)C_{\rm fr}(\ell)\), that
+  predicts both held-out dynamic correlations and the matching finite-horizon
+  Green--Kubo MSD.
+- **New evidence:** Independent review verified the preregistration, the
+  post-renewal/pre-walker recorder phase, legacy-byte invariance, structural-only
+  reducer, frozen scoring logic, and all one-shot/allowlist contracts (21
+  focused tests passed). The 36-record raw archive SHA-256 is
+  `10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`; its
+  132-payload hash manifest matches the immutable archive. The sole reduction
+  uses only dynamic IDs 107--112 and frozen IDs 201--206 at each occupancy.
+  The frozen 2,000-draw paired run-ID fraction is \(f_{\rm pred}=1.000\).
+  Actual Green--Kubo/direct-MSD reconstruction passes at \(p=0.30,0.45\)
+  with \(|z|=0.727,1.772\), whereas predicted-Green--Kubo/direct-MSD gives
+  \(|z|=17.563,15.326\).
+- **Interpretation:** \(f_{\rm pred}=1.000\) is a real, finite-horizon
+  held-out result: this independently measured structural curve contains
+  predictive information about \(C_{\rm dyn}\) relative to the frozen
+  baseline under the frozen weighted score. It does not establish a prediction
+  of the signed correlation integral or MSD. The large predicted-MSD z values
+  cannot be attributed to a failure of the actual response reconstruction.
+  They limit the fixed-origin multiplicative representation, whose implicit
+  factorisation omits the moving walker's path-conditioned coupling to renewed
+  local transition kernels. They neither overturn T023's event-conditioned
+  association nor falsify the broader return-memory mechanism.
+- **Decision:** The frozen disposition is **INCONCLUSIVE**, not PASS and not
+  a post-hoc FAIL. Preserve the positive correlation-prediction result and the
+  failed full-MSD closure together; do not rerun, rescore, re-threshold,
+  redefine \(Q_{\rm tr}\), add data, launch a successor, or start manuscript
+  consolidation.
+- **New direction:** A human decision is required before any further packet.
+  The one bounded candidate is a preregistered held-out event-rate-weighted
+  Green--Kubo accounting test: determine whether the T023 changed-mask versus
+  exact matched-control conditional return-budget difference quantitatively
+  accounts for the dynamic--frozen finite-horizon correlation budget and direct
+  MSD. This addresses the missing path-conditioned coupling without adding a
+  flexible multiplier or a new post-hoc observable.
+- **PRL implication:** T023--T024 now supports a narrow, non-circular
+  structure--return-memory association plus a held-out structural predictor of
+  correlation shape. It does not support a quantitative MSD closure, unique
+  causality, \(D_\infty\), or manuscript-level mechanism claim. The failed
+  simple closure is scientifically informative rather than a refutation of the
+  broader mechanism.
