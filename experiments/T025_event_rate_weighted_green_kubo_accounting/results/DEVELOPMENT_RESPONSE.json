@@ -1,0 +1,1304 @@
+{
+  "access_scope": "dynamic-development IDs 301--306 only; no held-out or static payload accessed",
+  "conditions": {
+    "p030": {
+      "S_dev": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "delta_m": {
+        "0": -104.63176521908163,
+        "1": -36.55076648570166,
+        "10": 245.94176569454964,
+        "11": 162.10539889507177,
+        "12": 81.28417843952717,
+        "13": 105.72544896275821,
+        "14": 153.31591610403262,
+        "15": 82.28615866033178,
+        "2": -62.28849016974977,
+        "3": 52.49680482681574,
+        "4": 3.362701149965614,
+        "5": 257.44318998935057,
+        "6": 46.29981399580703,
+        "7": 60.60345568917893,
+        "8": -67.06233515241287,
+        "9": 55.493630228684175
+      },
+      "run_level_by_mask": {
+        "0": [
+          {
+            "control_count": 8758,
+            "delta": -136.2512077294686,
+            "event_count": 207,
+            "run_id": 301
+          },
+          {
+            "control_count": 8911,
+            "delta": -93.82959641255606,
+            "event_count": 223,
+            "run_id": 302
+          },
+          {
+            "control_count": 9347,
+            "delta": -11.026548672566372,
+            "event_count": 226,
+            "run_id": 303
+          },
+          {
+            "control_count": 10848,
+            "delta": -108.26244343891403,
+            "event_count": 221,
+            "run_id": 304
+          },
+          {
+            "control_count": 9513,
+            "delta": -122.5414847161572,
+            "event_count": 229,
+            "run_id": 305
+          },
+          {
+            "control_count": 9140,
+            "delta": -155.8793103448276,
+            "event_count": 232,
+            "run_id": 306
+          }
+        ],
+        "1": [
+          {
+            "control_count": 3815,
+            "delta": -34.12814241398493,
+            "event_count": 139,
+            "run_id": 301
+          },
+          {
+            "control_count": 4168,
+            "delta": -33.948351073111155,
+            "event_count": 132,
+            "run_id": 302
+          },
+          {
+            "control_count": 4294,
+            "delta": -13.597045711624205,
+            "event_count": 133,
+            "run_id": 303
+          },
+          {
+            "control_count": 3384,
+            "delta": 15.967792309193833,
+            "event_count": 109,
+            "run_id": 304
+          },
+          {
+            "control_count": 3888,
+            "delta": -100.1829012345679,
+            "event_count": 100,
+            "run_id": 305
+          },
+          {
+            "control_count": 4041,
+            "delta": -53.4159507901156,
+            "event_count": 126,
+            "run_id": 306
+          }
+        ],
+        "10": [
+          {
+            "control_count": 2804,
+            "delta": 244.24042684120727,
+            "event_count": 102,
+            "run_id": 301
+          },
+          {
+            "control_count": 2308,
+            "delta": 134.6732915897952,
+            "event_count": 93,
+            "run_id": 302
+          },
+          {
+            "control_count": 2493,
+            "delta": 323.46869849439815,
+            "event_count": 101,
+            "run_id": 303
+          },
+          {
+            "control_count": 2861,
+            "delta": 81.43299070526632,
+            "event_count": 103,
+            "run_id": 304
+          },
+          {
+            "control_count": 2631,
+            "delta": 230.54796055132127,
+            "event_count": 114,
+            "run_id": 305
+          },
+          {
+            "control_count": 2568,
+            "delta": 461.28722598530965,
+            "event_count": 109,
+            "run_id": 306
+          }
+        ],
+        "11": [
+          {
+            "control_count": 1380,
+            "delta": 234.1289855072464,
+            "event_count": 100,
+            "run_id": 301
+          },
+          {
+            "control_count": 1593,
+            "delta": 160.0666917765223,
+            "event_count": 75,
+            "run_id": 302
+          },
+          {
+            "control_count": 1533,
+            "delta": 170.99300243135858,
+            "event_count": 66,
+            "run_id": 303
+          },
+          {
+            "control_count": 1670,
+            "delta": 93.29473684210524,
+            "event_count": 76,
+            "run_id": 304
+          },
+          {
+            "control_count": 1439,
+            "delta": 77.32258847760744,
+            "event_count": 83,
+            "run_id": 305
+          },
+          {
+            "control_count": 1467,
+            "delta": 236.8263883355908,
+            "event_count": 77,
+            "run_id": 306
+          }
+        ],
+        "12": [
+          {
+            "control_count": 2871,
+            "delta": 133.28474399164054,
+            "event_count": 116,
+            "run_id": 301
+          },
+          {
+            "control_count": 3100,
+            "delta": 157.05280764635603,
+            "event_count": 108,
+            "run_id": 302
+          },
+          {
+            "control_count": 2933,
+            "delta": 95.59451241664945,
+            "event_count": 122,
+            "run_id": 303
+          },
+          {
+            "control_count": 2556,
+            "delta": -69.52112676056339,
+            "event_count": 90,
+            "run_id": 304
+          },
+          {
+            "control_count": 2585,
+            "delta": 53.66586431692815,
+            "event_count": 108,
+            "run_id": 305
+          },
+          {
+            "control_count": 2551,
+            "delta": 117.6282690261522,
+            "event_count": 91,
+            "run_id": 306
+          }
+        ],
+        "13": [
+          {
+            "control_count": 1572,
+            "delta": 155.8115039507165,
+            "event_count": 76,
+            "run_id": 301
+          },
+          {
+            "control_count": 1599,
+            "delta": 196.2432972220541,
+            "event_count": 93,
+            "run_id": 302
+          },
+          {
+            "control_count": 1530,
+            "delta": 40.10753353973166,
+            "event_count": 76,
+            "run_id": 303
+          },
+          {
+            "control_count": 1393,
+            "delta": 16.5678391959799,
+            "event_count": 70,
+            "run_id": 304
+          },
+          {
+            "control_count": 1619,
+            "delta": -6.930136140184629,
+            "event_count": 73,
+            "run_id": 305
+          },
+          {
+            "control_count": 1385,
+            "delta": 232.55265600825166,
+            "event_count": 70,
+            "run_id": 306
+          }
+        ],
+        "14": [
+          {
+            "control_count": 1561,
+            "delta": -14.802268714551303,
+            "event_count": 82,
+            "run_id": 301
+          },
+          {
+            "control_count": 1432,
+            "delta": 283.5929405789741,
+            "event_count": 88,
+            "run_id": 302
+          },
+          {
+            "control_count": 1412,
+            "delta": 235.01505463375153,
+            "event_count": 70,
+            "run_id": 303
+          },
+          {
+            "control_count": 1507,
+            "delta": 133.58783114695524,
+            "event_count": 65,
+            "run_id": 304
+          },
+          {
+            "control_count": 1613,
+            "delta": 47.78690992826148,
+            "event_count": 77,
+            "run_id": 305
+          },
+          {
+            "control_count": 1533,
+            "delta": 234.7150290508048,
+            "event_count": 86,
+            "run_id": 306
+          }
+        ],
+        "15": [
+          {
+            "control_count": 1083,
+            "delta": 39.3367720571847,
+            "event_count": 58,
+            "run_id": 301
+          },
+          {
+            "control_count": 714,
+            "delta": 45.276073219985676,
+            "event_count": 43,
+            "run_id": 302
+          },
+          {
+            "control_count": 726,
+            "delta": 190.95443949989402,
+            "event_count": 39,
+            "run_id": 303
+          },
+          {
+            "control_count": 791,
+            "delta": 8.590062111801217,
+            "event_count": 46,
+            "run_id": 304
+          },
+          {
+            "control_count": 798,
+            "delta": 74.6015037593985,
+            "event_count": 56,
+            "run_id": 305
+          },
+          {
+            "control_count": 698,
+            "delta": 134.95810131372656,
+            "event_count": 53,
+            "run_id": 306
+          }
+        ],
+        "2": [
+          {
+            "control_count": 3616,
+            "delta": -169.39489779126745,
+            "event_count": 121,
+            "run_id": 301
+          },
+          {
+            "control_count": 3853,
+            "delta": -61.14935925331105,
+            "event_count": 133,
+            "run_id": 302
+          },
+          {
+            "control_count": 3573,
+            "delta": 23.706064215466114,
+            "event_count": 129,
+            "run_id": 303
+          },
+          {
+            "control_count": 3846,
+            "delta": -88.65024634883702,
+            "event_count": 118,
+            "run_id": 304
+          },
+          {
+            "control_count": 4095,
+            "delta": -82.51465853908601,
+            "event_count": 131,
+            "run_id": 305
+          },
+          {
+            "control_count": 3738,
+            "delta": 4.272156698536769,
+            "event_count": 115,
+            "run_id": 306
+          }
+        ],
+        "3": [
+          {
+            "control_count": 2565,
+            "delta": 70.67687400318978,
+            "event_count": 110,
+            "run_id": 301
+          },
+          {
+            "control_count": 2524,
+            "delta": 42.41543637223009,
+            "event_count": 114,
+            "run_id": 302
+          },
+          {
+            "control_count": 2735,
+            "delta": -40.61923490919034,
+            "event_count": 107,
+            "run_id": 303
+          },
+          {
+            "control_count": 2520,
+            "delta": 139.90646570554827,
+            "event_count": 109,
+            "run_id": 304
+          },
+          {
+            "control_count": 2490,
+            "delta": 88.6761162296244,
+            "event_count": 102,
+            "run_id": 305
+          },
+          {
+            "control_count": 2683,
+            "delta": 13.925171559492242,
+            "event_count": 102,
+            "run_id": 306
+          }
+        ],
+        "4": [
+          {
+            "control_count": 3516,
+            "delta": -18.411338306804794,
+            "event_count": 113,
+            "run_id": 301
+          },
+          {
+            "control_count": 4058,
+            "delta": -58.572072141448984,
+            "event_count": 128,
+            "run_id": 302
+          },
+          {
+            "control_count": 4275,
+            "delta": 3.2328967959805652,
+            "event_count": 142,
+            "run_id": 303
+          },
+          {
+            "control_count": 3254,
+            "delta": -9.934042716656421,
+            "event_count": 128,
+            "run_id": 304
+          },
+          {
+            "control_count": 3691,
+            "delta": 95.25698780404572,
+            "event_count": 131,
+            "run_id": 305
+          },
+          {
+            "control_count": 4086,
+            "delta": 8.603775464677597,
+            "event_count": 113,
+            "run_id": 306
+          }
+        ],
+        "5": [
+          {
+            "control_count": 2827,
+            "delta": 441.58352204542973,
+            "event_count": 107,
+            "run_id": 301
+          },
+          {
+            "control_count": 2772,
+            "delta": 213.24052675233776,
+            "event_count": 127,
+            "run_id": 302
+          },
+          {
+            "control_count": 2760,
+            "delta": 281.2027448397013,
+            "event_count": 99,
+            "run_id": 303
+          },
+          {
+            "control_count": 2409,
+            "delta": 204.6249844868684,
+            "event_count": 97,
+            "run_id": 304
+          },
+          {
+            "control_count": 2520,
+            "delta": 210.35181405895693,
+            "event_count": 98,
+            "run_id": 305
+          },
+          {
+            "control_count": 2848,
+            "delta": 193.655547752809,
+            "event_count": 128,
+            "run_id": 306
+          }
+        ],
+        "6": [
+          {
+            "control_count": 2879,
+            "delta": -55.494576327162775,
+            "event_count": 122,
+            "run_id": 301
+          },
+          {
+            "control_count": 2640,
+            "delta": -15.8659090909091,
+            "event_count": 110,
+            "run_id": 302
+          },
+          {
+            "control_count": 2468,
+            "delta": -1.0717218491934943,
+            "event_count": 105,
+            "run_id": 303
+          },
+          {
+            "control_count": 2639,
+            "delta": 77.36585827965138,
+            "event_count": 104,
+            "run_id": 304
+          },
+          {
+            "control_count": 2490,
+            "delta": 123.73972411384668,
+            "event_count": 115,
+            "run_id": 305
+          },
+          {
+            "control_count": 2593,
+            "delta": 149.1255088486095,
+            "event_count": 108,
+            "run_id": 306
+          }
+        ],
+        "7": [
+          {
+            "control_count": 1777,
+            "delta": 64.23741566710714,
+            "event_count": 89,
+            "run_id": 301
+          },
+          {
+            "control_count": 1600,
+            "delta": -13.317736486486524,
+            "event_count": 74,
+            "run_id": 302
+          },
+          {
+            "control_count": 1409,
+            "delta": 3.1852589430420153,
+            "event_count": 67,
+            "run_id": 303
+          },
+          {
+            "control_count": 1497,
+            "delta": 43.81444941164381,
+            "event_count": 78,
+            "run_id": 304
+          },
+          {
+            "control_count": 1661,
+            "delta": 231.18354999591205,
+            "event_count": 81,
+            "run_id": 305
+          },
+          {
+            "control_count": 1617,
+            "delta": 34.51779660385512,
+            "event_count": 83,
+            "run_id": 306
+          }
+        ],
+        "8": [
+          {
+            "control_count": 3634,
+            "delta": -16.515485927922114,
+            "event_count": 116,
+            "run_id": 301
+          },
+          {
+            "control_count": 3528,
+            "delta": -75.90753916245397,
+            "event_count": 109,
+            "run_id": 302
+          },
+          {
+            "control_count": 3554,
+            "delta": -143.86817149169428,
+            "event_count": 108,
+            "run_id": 303
+          },
+          {
+            "control_count": 3865,
+            "delta": -126.04832667754093,
+            "event_count": 115,
+            "run_id": 304
+          },
+          {
+            "control_count": 3921,
+            "delta": -80.9164495017191,
+            "event_count": 133,
+            "run_id": 305
+          },
+          {
+            "control_count": 3714,
+            "delta": 40.88196184685316,
+            "event_count": 127,
+            "run_id": 306
+          }
+        ],
+        "9": [
+          {
+            "control_count": 2795,
+            "delta": 83.78672800068148,
+            "event_count": 105,
+            "run_id": 301
+          },
+          {
+            "control_count": 2665,
+            "delta": 62.31105827280666,
+            "event_count": 101,
+            "run_id": 302
+          },
+          {
+            "control_count": 2492,
+            "delta": -44.90257519715263,
+            "event_count": 92,
+            "run_id": 303
+          },
+          {
+            "control_count": 2542,
+            "delta": 106.56955528080624,
+            "event_count": 105,
+            "run_id": 304
+          },
+          {
+            "control_count": 2507,
+            "delta": 18.96943397197525,
+            "event_count": 124,
+            "run_id": 305
+          },
+          {
+            "control_count": 2838,
+            "delta": 106.22758104298802,
+            "event_count": 96,
+            "run_id": 306
+          }
+        ]
+      }
+    },
+    "p045": {
+      "S_dev": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "delta_m": {
+        "0": -57.61254779157692,
+        "1": -70.37404841556625,
+        "10": 212.42464105117378,
+        "11": 1.4827961735108108,
+        "12": 48.43024557692993,
+        "13": 83.4461456944769,
+        "14": 32.312966739501384,
+        "15": 84.08026562308375,
+        "2": -114.21299861455104,
+        "3": 31.810539402914827,
+        "4": -147.1958306367202,
+        "5": 261.3891032764247,
+        "6": -82.33297848874176,
+        "7": 53.866667818126025,
+        "8": -153.32972488707466,
+        "9": 102.38501942512033
+      },
+      "run_level_by_mask": {
+        "0": [
+          {
+            "control_count": 2820,
+            "delta": -62.13592233009709,
+            "event_count": 103,
+            "run_id": 301
+          },
+          {
+            "control_count": 2615,
+            "delta": 173.47252747252747,
+            "event_count": 91,
+            "run_id": 302
+          },
+          {
+            "control_count": 2804,
+            "delta": -209.48,
+            "event_count": 100,
+            "run_id": 303
+          },
+          {
+            "control_count": 2921,
+            "delta": 137.68,
+            "event_count": 100,
+            "run_id": 304
+          },
+          {
+            "control_count": 3094,
+            "delta": -191.8918918918919,
+            "event_count": 111,
+            "run_id": 305
+          },
+          {
+            "control_count": 2704,
+            "delta": -193.32,
+            "event_count": 100,
+            "run_id": 306
+          }
+        ],
+        "1": [
+          {
+            "control_count": 2040,
+            "delta": 187.19166666666666,
+            "event_count": 80,
+            "run_id": 301
+          },
+          {
+            "control_count": 2165,
+            "delta": 156.87800570574652,
+            "event_count": 68,
+            "run_id": 302
+          },
+          {
+            "control_count": 2117,
+            "delta": -60.442426681129234,
+            "event_count": 81,
+            "run_id": 303
+          },
+          {
+            "control_count": 2080,
+            "delta": -103.73878205128204,
+            "event_count": 78,
+            "run_id": 304
+          },
+          {
+            "control_count": 2180,
+            "delta": -425.53236030025016,
+            "event_count": 88,
+            "run_id": 305
+          },
+          {
+            "control_count": 2215,
+            "delta": -176.6003938331492,
+            "event_count": 94,
+            "run_id": 306
+          }
+        ],
+        "10": [
+          {
+            "control_count": 3235,
+            "delta": 145.68299845440495,
+            "event_count": 140,
+            "run_id": 301
+          },
+          {
+            "control_count": 3009,
+            "delta": 309.3265053324874,
+            "event_count": 132,
+            "run_id": 302
+          },
+          {
+            "control_count": 3003,
+            "delta": -33.3613417832168,
+            "event_count": 128,
+            "run_id": 303
+          },
+          {
+            "control_count": 3138,
+            "delta": 228.1839980327507,
+            "event_count": 127,
+            "run_id": 304
+          },
+          {
+            "control_count": 2950,
+            "delta": 357.13996918335897,
+            "event_count": 110,
+            "run_id": 305
+          },
+          {
+            "control_count": 2841,
+            "delta": 267.5757170872573,
+            "event_count": 98,
+            "run_id": 306
+          }
+        ],
+        "11": [
+          {
+            "control_count": 3589,
+            "delta": -77.96010757507844,
+            "event_count": 138,
+            "run_id": 301
+          },
+          {
+            "control_count": 3516,
+            "delta": 91.82789236780926,
+            "event_count": 138,
+            "run_id": 302
+          },
+          {
+            "control_count": 3740,
+            "delta": 245.54785001719986,
+            "event_count": 171,
+            "run_id": 303
+          },
+          {
+            "control_count": 3419,
+            "delta": -23.19518599271447,
+            "event_count": 176,
+            "run_id": 304
+          },
+          {
+            "control_count": 3735,
+            "delta": -143.9870069810924,
+            "event_count": 121,
+            "run_id": 305
+          },
+          {
+            "control_count": 3562,
+            "delta": -83.33666479505894,
+            "event_count": 130,
+            "run_id": 306
+          }
+        ],
+        "12": [
+          {
+            "control_count": 2892,
+            "delta": 5.437702650613332,
+            "event_count": 122,
+            "run_id": 301
+          },
+          {
+            "control_count": 2951,
+            "delta": 154.74504954977095,
+            "event_count": 131,
+            "run_id": 302
+          },
+          {
+            "control_count": 3106,
+            "delta": -4.613755160789367,
+            "event_count": 136,
+            "run_id": 303
+          },
+          {
+            "control_count": 3105,
+            "delta": -207.32367149758454,
+            "event_count": 108,
+            "run_id": 304
+          },
+          {
+            "control_count": 3088,
+            "delta": 185.16783016255982,
+            "event_count": 131,
+            "run_id": 305
+          },
+          {
+            "control_count": 3200,
+            "delta": 157.16831775700936,
+            "event_count": 107,
+            "run_id": 306
+          }
+        ],
+        "13": [
+          {
+            "control_count": 3463,
+            "delta": 177.43837712965637,
+            "event_count": 140,
+            "run_id": 301
+          },
+          {
+            "control_count": 3535,
+            "delta": 224.96686018281997,
+            "event_count": 134,
+            "run_id": 302
+          },
+          {
+            "control_count": 3281,
+            "delta": 4.6403593014094895,
+            "event_count": 159,
+            "run_id": 303
+          },
+          {
+            "control_count": 3560,
+            "delta": 92.20979306442484,
+            "event_count": 139,
+            "run_id": 304
+          },
+          {
+            "control_count": 3356,
+            "delta": -48.80225815803885,
+            "event_count": 148,
+            "run_id": 305
+          },
+          {
+            "control_count": 3482,
+            "delta": 50.223742646589585,
+            "event_count": 153,
+            "run_id": 306
+          }
+        ],
+        "14": [
+          {
+            "control_count": 3456,
+            "delta": -13.232486598440573,
+            "event_count": 171,
+            "run_id": 301
+          },
+          {
+            "control_count": 3896,
+            "delta": 46.96902806297061,
+            "event_count": 150,
+            "run_id": 302
+          },
+          {
+            "control_count": 3715,
+            "delta": 110.5159664297777,
+            "event_count": 157,
+            "run_id": 303
+          },
+          {
+            "control_count": 3498,
+            "delta": -213.23288184381224,
+            "event_count": 145,
+            "run_id": 304
+          },
+          {
+            "control_count": 3462,
+            "delta": 110.6265742345465,
+            "event_count": 160,
+            "run_id": 305
+          },
+          {
+            "control_count": 3515,
+            "delta": 152.2316001519663,
+            "event_count": 161,
+            "run_id": 306
+          }
+        ],
+        "15": [
+          {
+            "control_count": 3814,
+            "delta": 192.1975336283238,
+            "event_count": 178,
+            "run_id": 301
+          },
+          {
+            "control_count": 3768,
+            "delta": -115.42658174097664,
+            "event_count": 175,
+            "run_id": 302
+          },
+          {
+            "control_count": 3711,
+            "delta": 185.54269901480896,
+            "event_count": 182,
+            "run_id": 303
+          },
+          {
+            "control_count": 3826,
+            "delta": -12.542935618478964,
+            "event_count": 173,
+            "run_id": 304
+          },
+          {
+            "control_count": 3899,
+            "delta": 80.43509731840072,
+            "event_count": 171,
+            "run_id": 305
+          },
+          {
+            "control_count": 3781,
+            "delta": 174.27578113642454,
+            "event_count": 151,
+            "run_id": 306
+          }
+        ],
+        "2": [
+          {
+            "control_count": 2052,
+            "delta": 86.57222222222222,
+            "event_count": 80,
+            "run_id": 301
+          },
+          {
+            "control_count": 2305,
+            "delta": 57.63291471629181,
+            "event_count": 76,
+            "run_id": 302
+          },
+          {
+            "control_count": 2074,
+            "delta": -268.6902217936355,
+            "event_count": 75,
+            "run_id": 303
+          },
+          {
+            "control_count": 2058,
+            "delta": 30.568999028182702,
+            "event_count": 84,
+            "run_id": 304
+          },
+          {
+            "control_count": 1884,
+            "delta": -290.6238271351277,
+            "event_count": 93,
+            "run_id": 305
+          },
+          {
+            "control_count": 1907,
+            "delta": -300.7380787252398,
+            "event_count": 62,
+            "run_id": 306
+          }
+        ],
+        "3": [
+          {
+            "control_count": 3295,
+            "delta": 106.63759723304487,
+            "event_count": 111,
+            "run_id": 301
+          },
+          {
+            "control_count": 2945,
+            "delta": -89.42366371992273,
+            "event_count": 116,
+            "run_id": 302
+          },
+          {
+            "control_count": 2915,
+            "delta": 353.2700711580592,
+            "event_count": 101,
+            "run_id": 303
+          },
+          {
+            "control_count": 3091,
+            "delta": 47.43424046850069,
+            "event_count": 118,
+            "run_id": 304
+          },
+          {
+            "control_count": 2904,
+            "delta": -122.57447515911464,
+            "event_count": 116,
+            "run_id": 305
+          },
+          {
+            "control_count": 2927,
+            "delta": -104.48053356307838,
+            "event_count": 138,
+            "run_id": 306
+          }
+        ],
+        "4": [
+          {
+            "control_count": 2053,
+            "delta": -139.41954620468044,
+            "event_count": 67,
+            "run_id": 301
+          },
+          {
+            "control_count": 1937,
+            "delta": -280.4671933342138,
+            "event_count": 86,
+            "run_id": 302
+          },
+          {
+            "control_count": 2056,
+            "delta": -204.68024971137814,
+            "event_count": 91,
+            "run_id": 303
+          },
+          {
+            "control_count": 1951,
+            "delta": -50.62672556280558,
+            "event_count": 89,
+            "run_id": 304
+          },
+          {
+            "control_count": 2020,
+            "delta": -194.99060613378413,
+            "event_count": 82,
+            "run_id": 305
+          },
+          {
+            "control_count": 2206,
+            "delta": -12.990662873459002,
+            "event_count": 87,
+            "run_id": 306
+          }
+        ],
+        "5": [
+          {
+            "control_count": 2880,
+            "delta": 248.54579646017703,
+            "event_count": 113,
+            "run_id": 301
+          },
+          {
+            "control_count": 2793,
+            "delta": 418.18302900107415,
+            "event_count": 120,
+            "run_id": 302
+          },
+          {
+            "control_count": 3158,
+            "delta": 183.84217534629187,
+            "event_count": 117,
+            "run_id": 303
+          },
+          {
+            "control_count": 3127,
+            "delta": 360.57947868587985,
+            "event_count": 134,
+            "run_id": 304
+          },
+          {
+            "control_count": 3086,
+            "delta": 28.05971453978202,
+            "event_count": 129,
+            "run_id": 305
+          },
+          {
+            "control_count": 3270,
+            "delta": 329.12442562534306,
+            "event_count": 117,
+            "run_id": 306
+          }
+        ],
+        "6": [
+          {
+            "control_count": 3136,
+            "delta": -141.794449775323,
+            "event_count": 109,
+            "run_id": 301
+          },
+          {
+            "control_count": 2865,
+            "delta": 18.24995598387619,
+            "event_count": 113,
+            "run_id": 302
+          },
+          {
+            "control_count": 3062,
+            "delta": -269.72494757468456,
+            "event_count": 114,
+            "run_id": 303
+          },
+          {
+            "control_count": 2969,
+            "delta": 30.221392990728745,
+            "event_count": 114,
+            "run_id": 304
+          },
+          {
+            "control_count": 3158,
+            "delta": 51.35830347943626,
+            "event_count": 134,
+            "run_id": 305
+          },
+          {
+            "control_count": 3015,
+            "delta": -182.30812603648423,
+            "event_count": 134,
+            "run_id": 306
+          }
+        ],
+        "7": [
+          {
+            "control_count": 3413,
+            "delta": 75.46930692222313,
+            "event_count": 137,
+            "run_id": 301
+          },
+          {
+            "control_count": 3749,
+            "delta": 207.24606477869992,
+            "event_count": 159,
+            "run_id": 302
+          },
+          {
+            "control_count": 3470,
+            "delta": 148.73961890834013,
+            "event_count": 134,
+            "run_id": 303
+          },
+          {
+            "control_count": 3643,
+            "delta": -154.80264192694955,
+            "event_count": 163,
+            "run_id": 304
+          },
+          {
+            "control_count": 3489,
+            "delta": 32.69566064775006,
+            "event_count": 150,
+            "run_id": 305
+          },
+          {
+            "control_count": 3717,
+            "delta": 13.851997578692476,
+            "event_count": 144,
+            "run_id": 306
+          }
+        ],
+        "8": [
+          {
+            "control_count": 2379,
+            "delta": -100.67960689790945,
+            "event_count": 79,
+            "run_id": 301
+          },
+          {
+            "control_count": 2335,
+            "delta": -437.44597380608536,
+            "event_count": 86,
+            "run_id": 302
+          },
+          {
+            "control_count": 2077,
+            "delta": -130.0852581035537,
+            "event_count": 74,
+            "run_id": 303
+          },
+          {
+            "control_count": 2088,
+            "delta": -267.91964378171275,
+            "event_count": 74,
+            "run_id": 304
+          },
+          {
+            "control_count": 2071,
+            "delta": 10.91298889425397,
+            "event_count": 95,
+            "run_id": 305
+          },
+          {
+            "control_count": 1806,
+            "delta": 5.239144372559309,
+            "event_count": 76,
+            "run_id": 306
+          }
+        ],
+        "9": [
+          {
+            "control_count": 2813,
+            "delta": 253.02563762675712,
+            "event_count": 118,
+            "run_id": 301
+          },
+          {
+            "control_count": 2938,
+            "delta": 65.72602982649833,
+            "event_count": 119,
+            "run_id": 302
+          },
+          {
+            "control_count": 2995,
+            "delta": 55.709599332220364,
+            "event_count": 112,
+            "run_id": 303
+          },
+          {
+            "control_count": 2807,
+            "delta": 68.13925363582194,
+            "event_count": 113,
+            "run_id": 304
+          },
+          {
+            "control_count": 2886,
+            "delta": 99.78397661875924,
+            "event_count": 115,
+            "run_id": 305
+          },
+          {
+            "control_count": 3188,
+            "delta": 71.925619510665,
+            "event_count": 128,
+            "run_id": 306
+          }
+        ]
+      }
+    }
+  },
+  "horizon": 256,
+  "phase": "development_response_only",
+  "task": "T025_event_rate_weighted_green_kubo_accounting"
+}
