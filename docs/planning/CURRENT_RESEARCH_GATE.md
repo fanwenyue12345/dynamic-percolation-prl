@@ -36,7 +36,7 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
-## Gate 2 disposition — T023 PASS; T024 fixed-origin closure INCONCLUSIVE
+## Gate 2 disposition — T023 PASS; T024 and T025 closures INCONCLUSIVE
 
 T022 was the sole authorized fixed-clock local-transition-kernel-persistence
 control. Its raw archive, manifest, and deterministic reducer have been
@@ -82,16 +82,25 @@ predicted Green--Kubo MSD fails badly (\(|z|=17.563,15.326\)). Under the
 frozen rule T024 is **INCONCLUSIVE**. It limits the simple fixed-origin
 multiplicative closure, not T023 or the broader return-memory mechanism.
 
+T025 then executed that single bounded event-rate-weighted accounting test
+with a locked raw packet, development-only \(\delta[m]\), held-out event-only
+\(P[r]\), and final velocity-only response access. The provenance sequence
+and hashes pass, and the branch's frozen disposition is **INCONCLUSIVE**:
+the \(p=0.45\) dynamic direct/Green--Kubo reconstruction gives \(z=2.897>2\).
+The discrepancy is technical: its direct MSD/return-budget estimator and
+correlation estimator use different finite-record origin windows. In addition,
+the final 2,000-draw bootstrap fixes \(P[r]\) instead of resampling
+development IDs and recomputing \(\delta[m]\) and \(P[r]\), contrary to the
+preregistration. Its residual z-scores therefore do not support a
+preregistered physical PASS or FAIL.
+
 **Current status:** no new scientific task is authorised. A human
-research-direction decision is required before any further work. The sole
-candidate worthy of authorisation is one bounded, preregistered, held-out
-event-rate-weighted Green--Kubo accounting test. It must ask whether the T023
-changed-mask versus exact matched-control conditional return-budget difference
-accounts quantitatively for the dynamic--frozen finite-horizon correlation
-budget and direct MSD. It directly tests the missing physical information:
-the moving walker's path-conditioned coupling to renewed local kernels, which
-the fixed-origin overlap does not carry. It must not fit, rescale, shift, or
-redefine \(Q_{\rm tr}\).
+research-direction decision is required before any further work. No further
+physically motivated test is justified until the human decides whether a
+separately versioned technical-validation protocol is warranted. Do not rerun
+T025, change its threshold or estimator, add data/conditions/horizons, alter
+matching or event classes, add fits, introduce a mode-resolved model, or begin
+major manuscript consolidation.
 
 ## Manuscript-level target mechanism chain
 
@@ -178,21 +187,21 @@ and their difference
 
 Do not infer asymptotic `D_infty` from the finite-horizon T002 PASS alone.
 
-## Strong mechanism test
+## Status of the immediate accounting route
 
-T024 has exhausted the first strict no-fit test of
+T024 exhausted the first strict no-fit test of
 
 \[
 C_{\rm dyn}(\ell)\simeq Q_{\rm tr}(\ell)C_{\rm fr}(\ell).
 \]
 
 It succeeds only as a relative, held-out correlation-curve predictor and fails
-as a full signed-Green--Kubo/MSD closure. Do not repair it with an amplitude,
-intercept, lag shift, smoothing, alternative window, or redefinition. The next
-question, if the human authorises it, is whether event-conditioned
-walker--renewal coupling quantitatively accounts for the correlation budget;
-only a pass of that bounded test could advance the mechanism toward an MSD
-claim. `D_infty` remains untested.
+as a full signed-Green--Kubo/MSD closure. T025 does not repair or supersede
+that limit: its event rate times average immediate event response has not been
+validated as a global Green--Kubo/MSD accounting closure. This may omit the
+instantaneous term and path-/history-conditioned return correlations, but the
+frozen technical issue prevents assigning a quantitative physical residual.
+`D_infty` remains untested.
 
 ## Escape is a separate cross-check
 

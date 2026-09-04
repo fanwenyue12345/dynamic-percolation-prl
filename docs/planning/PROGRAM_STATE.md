@@ -16,9 +16,10 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 ## Current scientific gate
 
 **Gate 2 — independent structural-memory discrimination** is partially passed
-at the event-association level, but its first fixed-origin multiplicative
-closure is inconclusive. No successor task is authorised without a human
-research-direction decision.
+at the event-association level, but neither the fixed-origin multiplicative
+closure nor the immediate event-rate-weighted accounting closure has supplied
+a valid full transport account. No successor task is authorised without a
+human research-direction decision.
 
 Before a Gate-2 claim can be evaluated, the task must pre-register:
 
@@ -130,6 +131,54 @@ T023 changed-mask versus exact matched-control difference quantitatively
 accounts for the dynamic--frozen finite-horizon correlation budget and direct
 MSD. This would test the missing path-conditioned coupling rather than fit or
 redefine \(Q_{\rm tr}\).
+
+### T025 event-rate-weighted Green--Kubo accounting — frozen INCONCLUSIVE; technical protocol qualification
+
+T025 preserved the intended staged blind sequence. The prospective raw packet
+was locked at `622ec10aa956f8c6dbd256a63ef815ffd547ad38`; its archive SHA-256
+is `0f8912f22e727710b2988b55c662d11de963e32cc7a31608d0ee27d50f517017`.
+Development-only \(\delta[m]\) was then locked at
+`bae3872c049d39775cb8424a13b87b17d3e21098` (artifact SHA-256
+`a87773269953a092384035ea285f0cf96f7d6a96658f4fb9916c5616bfed9983`), and
+held-out event-only \(P[r]\) at `56426653c1c695cd850a8503cdca285eb449c61e`
+(artifact SHA-256 `e055708e3a1b9b627de6cd6c717033ee2215fc2111d0c5a9dde6852b576c7566`).
+Only after those locks were held-out and static velocity payloads accessed by
+the final lock `bda06371388bda35a524fcbcf24b1f19ce1e0797` (final artifact
+SHA-256 `2c61a9e6fc3d92d895d2cd3d08d110d59188edc89e0c519de0e3ba1daeab1fc2`).
+The final provenance allowlist contains exactly the 24 permitted velocity
+members. Thus the access and hash provenance audit passes.
+
+The final numerical result remains **INCONCLUSIVE**, as frozen: at \(p=0.30\),
+\(\overline P=1.60149\), \(\Delta B=3.59164\), \(z_B=0.251\),
+\(\Delta M=15.06095\), and \(z_M=24.086\); at \(p=0.45\),
+\(\overline P=1.37357\), \(\Delta B=28.30909\), \(z_B=5.202\), and
+\(\Delta M=31.04207\), \(z_M=14.495\). The code-level disposition is
+INCONCLUSIVE because the dynamic direct/Green--Kubo reconstruction at
+\(p=0.45\) gives \(z=2.897>2\).
+
+However, this final response is **not a fully preregistered uncertainty
+calculation**. The preregistration requires each bootstrap draw to resample
+development, held-out dynamic, and static IDs and recompute \(\delta[m]\) and
+\(P[r]\). The final reducer instead resamples only held-out dynamic/static
+runs while treating the locked \(P[r]\) values as fixed. Consequently, its
+reported residual \(z_B\) and \(z_M\) values cannot support a preregistered
+PASS or FAIL inference. Moreover, its direct MSD and return-budget averages
+use the \(T-H+1\) origins appropriate to a length-\(H\) window, whereas its
+correlations at lag \(\ell\) use \(T-\ell\) origins. Those unequal finite-record
+weights make the reported direct/Green--Kubo residual nonzero by construction;
+the \(p=0.45\) reconstruction failure is an estimator/protocol concern, not
+evidence for a physical discrepancy or a finite-sample fluctuation to be
+interpreted mechanistically.
+
+**Scientific interpretation:** T025 neither overturns T023 nor supplies a
+validated global accounting closure. T023 remains the bounded association of
+walker-centred mask change with subsequent return-memory release. T025 shows
+only that multiplying event frequency by an average immediate response has not
+yet been validated as an account of the full correlation budget or MSD; it
+omits the instantaneous term and potentially path- and history-conditioned
+return-memory contributions. No manuscript mechanism claim, quantitative
+failure claim, or successor test is authorised. A human decision is required
+before any separately versioned technical-validation or physical follow-up.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 

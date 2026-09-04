@@ -160,3 +160,50 @@ Do not delete previous decisions when the research direction changes.
   causality, \(D_\infty\), or manuscript-level mechanism claim. The failed
   simple closure is scientifically informative rather than a refutation of the
   broader mechanism.
+
+## 2026-09-04 — T025 final event-rate-weighted accounting review: INCONCLUSIVE with technical qualification
+
+- **Related task ID:** T025 / WENY-17.
+- **Previous hypothesis:** The frequency of T023's walker-centred changed-mask
+  event, weighted by its development-only conditional immediate return-budget
+  release, could quantitatively account for the held-out dynamic-minus-frozen
+  finite-horizon correlation budget and direct MSD without a fitted amplitude,
+  intercept, lag shift, or revised event definition.
+- **New evidence:** The raw packet, development-response, held-out structural
+  prediction, and final response form an intact ancestry chain
+  `622ec10` \(\rightarrow\) `bae3872` \(\rightarrow\) `5642665` \(\rightarrow\)
+  `bda0637`. Their committed SHA-256 values agree with their provenance
+  manifests, and \(\delta[m]\) and \(P[r]\) were locked before the final
+  velocity allowlist of exactly 24 payloads was opened. The final artifact
+  reports \(p=0.30\): \(\overline P=1.60149\), \(\Delta B=3.59164\),
+  \(z_B=0.251\), \(\Delta M=15.06095\), \(z_M=24.086\); and \(p=0.45\):
+  \(\overline P=1.37357\), \(\Delta B=28.30909\), \(z_B=5.202\),
+  \(\Delta M=31.04207\), \(z_M=14.495\). Its frozen branch disposition is
+  INCONCLUSIVE because dynamic direct/Green--Kubo reconstruction at \(p=0.45\)
+  is \(z=2.897>2\).
+- **Technical audit:** Provenance and staged access pass. The 2,000-draw seed
+  `20260904` bootstrap does **not** implement the frozen uncertainty rule: it
+  resamples held-out dynamic/static runs but not development IDs, and it keeps
+  \(P[r]\) fixed rather than recomputing \(\delta[m]\) and \(P[r]\) per draw.
+  Separately, finite-horizon direct MSD/return-budget values are averaged over
+  \(T-H+1\) origins while the correlation estimator uses \(T-\ell\) origins;
+  this deterministic estimator mismatch explains the \(p=0.45\)
+  reconstruction statistic. It is a protocol issue, not a physical anomaly.
+- **Interpretation:** The code-level INCONCLUSIVE status remains the only
+  permissible frozen disposition: the failed reconstruction independently
+  prevents PASS or FAIL under the stated rule. But the reported residual
+  \(z\)-scores are not valid preregistered uncertainty estimates and cannot be
+  used to claim that immediate event accounting succeeds or fails physically.
+  T023's finite-horizon event--return-memory association remains valid and
+  distinct from T025's unvalidated global accounting closure.
+- **Decision:** Preserve all T025 artifacts unchanged, record the technical
+  qualification, and make no post-hoc estimator repair, rerun, resampling,
+  parameter addition, or model extension. Do not start a successor task or
+  major manuscript consolidation.
+- **New direction:** Human research-direction decision required. The question
+  is whether to authorise a separately versioned technical-validation protocol
+  before considering any new physical test; no physical follow-up is presently
+  authorised.
+- **PRL implication:** T025 cannot enter the manuscript as quantitative
+  closure evidence or as a definitive negative mechanism result. The strongest
+  justified result remains T023's local, finite-horizon association.
