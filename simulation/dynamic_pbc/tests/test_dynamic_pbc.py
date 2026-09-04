@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import struct
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -83,6 +84,31 @@ class DynamicPBCTests(unittest.TestCase):
         self.assertEqual(len(raw), 5 * 3 * 2)
         self.assertTrue(all(byte in (0, 1, 255) for byte in raw))
 
+    def test_t023_event_recorder_writes_pre_renewal_kernel_records(self):
+        output = self.work / "event-recorded"
+        trajectory = output / "trajectory"
+        self.run_simulator(
+            output,
+            "--record-start", "2", "--record-length", "5",
+            "--record-walkers", "3", "--record-stride", "1",
+            "--trajectory-output", str(trajectory), "--record-events",
+        )
+        metadata = json.loads((trajectory / "metadata.json").read_text())
+        raw = (trajectory / "event_records.bin").read_bytes()
+        self.assertEqual(metadata["event_schema_version"], "T023-event-v1")
+        self.assertEqual(metadata["event_array_shape"], [5, 3])
+        self.assertEqual(metadata["event_record_bytes"], 14)
+        self.assertEqual(metadata["event_record_byte_order"], "little-endian")
+        self.assertEqual(
+            metadata["update_order"],
+            "mask_before; bond_renewal; mask_after; walker_update; velocity_write",
+        )
+        self.assertEqual(len(raw), 5 * 3 * 14)
+        records = [struct.unpack("<iiBiB", raw[index:index + 14]) for index in range(0, len(raw), 14)]
+        self.assertTrue(all(0 <= x < 10 and 0 <= y < 10 for x, y, _, _, _ in records))
+        self.assertTrue(all(mask_before <= 15 and mask_after <= 15 for _, _, mask_before, _, mask_after in records))
+        self.assertTrue(all(attempts >= 0 for _, _, _, attempts, _ in records))
+
     def test_disabled_recording_matches_original_and_enabled_recording(self):
         original_output = self.work / "original-output"
         disabled_output = self.work / "disabled-output"
@@ -92,7 +118,7 @@ class DynamicPBCTests(unittest.TestCase):
         self.run_simulator(
             enabled_output, "--record-start", "1", "--record-length", "12",
             "--record-walkers", "4", "--record-stride", "1",
-            "--trajectory-output", str(enabled_output / "trajectory"),
+            "--trajectory-output", str(enabled_output / "trajectory"), "--record-events",
         )
         self.assertEqual(self.files_under(original_output), self.files_under(disabled_output / "legacy"))
         self.assertEqual(self.files_under(disabled_output / "legacy"), self.files_under(enabled_output / "legacy"))
@@ -118,6 +144,19 @@ class DynamicPBCTests(unittest.TestCase):
             for walker, (dx, dy) in enumerate(row):
                 previous = (0, 0) if step == 0 else positions[step - 1][walker]
                 self.assertEqual(positions[step][walker], (previous[0] + dx, previous[1] + dy))
+
+    def test_t023_static_event_records_have_zero_attempts_and_no_mask_changes(self):
+        output = self.work / "event-static"
+        trajectory = output / "trajectory"
+        self.run_simulator(
+            output, "--static", "--record-start", "1", "--record-length", "6",
+            "--record-walkers", "2", "--record-stride", "1",
+            "--trajectory-output", str(trajectory), "--record-events",
+        )
+        raw = (trajectory / "event_records.bin").read_bytes()
+        records = [struct.unpack("<iiBiB", raw[index:index + 14]) for index in range(0, len(raw), 14)]
+        self.assertTrue(all(attempts == 0 for _, _, _, attempts, _ in records))
+        self.assertTrue(all(mask_before == mask_after for _, _, mask_before, _, mask_after in records))
 
     def test_run_id_changes_the_recorded_seed(self):
         first = self.work / "run-one"
