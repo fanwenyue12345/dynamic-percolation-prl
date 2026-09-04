@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: None. No T024 structural reduction, correlation, MSD, 
 BLOCKERS: Held-out response inspection remains deferred until the raw archive and provenance are independently reviewed. The existing four excluded preflight records use the pre-renewal observer revision; they remain historical schema/hash provenance only and are invalid as a post-renewal phase preflight, with no rerun or replacement authorized.
 NEXT STEP: Independent raw-packet/provenance review. Do not reduce or inspect Q_tr, correlations, direct/GK MSD, predictions, scores, or any response outcome.
 GIT BRANCH: agent/physics-research-codex/fce23ba2a3f6
-LATEST COMMIT: pending post-production provenance checkpoint
+LATEST COMMIT: 7fd3626b52c329d5e62059a0d6db5adbf0675194 (post-production provenance checkpoint)
