@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: `f_pred=1.000`; actual-GK-vs-direct reconstruction z i
 BLOCKERS: No computational blocker occurred. The four excluded preflight records remain permanently excluded historical schema/hash provenance only. The frozen result must not be rerun, supplemented, or threshold-adjusted.
 NEXT STEP: Independent reviewer disposition of the recorded INCONCLUSIVE held-out closure; assess its allowed claim limit without reopening the response packet.
 GIT BRANCH: agent/physics-research-codex/a7a692884ff3
-LATEST COMMIT: Pending result/provenance checkpoint.
+LATEST COMMIT: e8ef62998d764d4ee6dcc1b314a9fb1d457705ce (frozen one-shot result/provenance checkpoint).
