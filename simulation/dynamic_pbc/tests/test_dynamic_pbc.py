@@ -40,9 +40,9 @@ class DynamicPBCTests(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.work)
 
-    def run_simulator(self, output, *extra, max_time=12):
+    def run_simulator(self, output, *extra, max_time=12, tau=100):
         cmd = [
-            str(self.binary), "--m", "10", "--p", "0.38", "--tau", "100",
+            str(self.binary), "--m", "10", "--p", "0.38", "--tau", str(tau),
             "--gamma", "1", "--run", "1", "--max-time", str(max_time),
             "--n-particles", "8", "--runs-dir", str(output / "legacy"),
         ]
@@ -162,6 +162,34 @@ class DynamicPBCTests(unittest.TestCase):
         for offset in range(0, len(raw), 268):
             masks = raw[offset + 12:offset + 268]
             self.assertEqual(len(set(masks)), 1)
+
+    def test_t024_lag_zero_is_post_renewal_and_pre_walker(self):
+        output = self.work / "t024-dynamic-phase"
+        trajectory = output / "trajectory"
+        self.run_simulator(
+            output, "--record-start", "1", "--record-length", "256",
+            "--record-walkers", "8", "--record-stride", "1",
+            "--trajectory-output", str(trajectory), "--record-events",
+            "--record-fixed-origin-masks", max_time=256, tau=1,
+        )
+        event_raw = (trajectory / "event_records.bin").read_bytes()
+        events = [struct.unpack_from("<iiBiB", event_raw, 14 * walker) for walker in range(8)]
+        fixed_raw = (trajectory / "fixed_origin_masks.bin").read_bytes()
+        velocities = (trajectory / "velocity.bin").read_bytes()
+        changed = moved = 0
+        for walker, (x_pre, y_pre, mask_before, _, mask_after) in enumerate(events):
+            offset = walker * 268
+            _, origin_x, origin_y = struct.unpack_from("<iii", fixed_raw, offset)
+            lag_zero = fixed_raw[offset + 12]
+            dx, dy = (byte if byte < 128 else byte - 256 for byte in velocities[2 * walker:2 * walker + 2])
+            self.assertEqual((origin_x, origin_y), (x_pre, y_pre))
+            self.assertEqual(lag_zero, mask_after)
+            changed += int(mask_before != mask_after)
+            if (dx, dy) != (0, 0):
+                moved += 1
+                self.assertNotEqual((origin_x, origin_y), ((x_pre + dx) % 10, (y_pre + dy) % 10))
+        self.assertGreater(changed, 0)
+        self.assertGreater(moved, 0)
 
     def test_reader_reconstructs_coordinates_and_static_has_no_bond_attempts(self):
         output = self.work / "static"

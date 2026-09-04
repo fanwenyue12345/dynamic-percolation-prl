@@ -1057,13 +1057,13 @@ static void simulate_one_run(const Combo& c, int run_idx) {
             for (int a = 0; a < g_trajectory.record_walkers; ++a)
                 masks_before[a] = local_transition_mask(edges, pi[a], pj[a], M);
         }
-        if (fixed_origin_writer && record_now)
-            fixed_origin_writer->observe(record_index, pi, pj, edges, M);
         // 1) Local MC bond update
         int renewal_attempts_t = 0;
         if (!g_static_mode && n_update_mean > 0.0)
             renewal_attempts_t = local_mc_update(edges, total_edges, n_update_mean, c.p, c.gamma, rng);
         bond_update_attempts += renewal_attempts_t;
+        if (fixed_origin_writer && record_now)
+            fixed_origin_writer->observe(record_index, pi, pj, edges, M);
         if (event_writer && record_now) {
             for (int a = 0; a < g_trajectory.record_walkers; ++a)
                 event_writer->append(pi[a], pj[a], masks_before[a], renewal_attempts_t,
