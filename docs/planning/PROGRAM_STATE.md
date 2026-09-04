@@ -15,7 +15,10 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is the next scientific gate.
+**Gate 2 — independent structural-memory discrimination** is partially passed
+at the event-association level, but its first fixed-origin multiplicative
+closure is inconclusive. No successor task is authorised without a human
+research-direction decision.
 
 Before a Gate-2 claim can be evaluated, the task must pre-register:
 
@@ -25,7 +28,11 @@ Before a Gate-2 claim can be evaluated, the task must pre-register:
 - independent-run uncertainty treatment;
 - an acceptance / rejection criterion.
 
-The frozen-network and dynamic controls remain controls rather than asymptotic transport claims. No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been validated.
+The frozen-network and dynamic controls remain controls rather than asymptotic
+transport claims. No Jaccard, escape, asymptotic diffusion coefficient, or
+general memory-filter prediction has been validated. T024 gives a bounded
+held-out correlation-prediction result for its walker-centred \(Q_{\rm tr}\),
+not a validated finite-horizon MSD closure.
 
 ### T022 fixed-clock control — completed, INCONCLUSIVE
 
@@ -79,21 +86,50 @@ It does **not** identify a lag-resolved \(Q_{\rm tr}\), predict held-out
 The mixed secondary direct contrast is non-decisive. T023 is frozen; its scope,
 raw packet, reduction, and claim must not be expanded or reinterpreted.
 
-## Next bounded gate
+### T024 fixed-origin \(Q_{\rm tr}\) closure — completed, INCONCLUSIVE
 
-**T024 Stage-A — lag-resolved walker-centred \(Q_{\rm tr}\) capability and
-preregistration audit** is the sole next design activity. It is read-only and
-must not calculate a new structural or transport statistic, alter T023, launch
-a simulation, or modify the manuscript. Its purpose is to establish whether a
-strictly structural, lag-resolved predictor can be recorded and then tested
-against truly held-out run-level \(C_{\rm dyn}\) and finite-horizon MSD.
+T024 preregistered a passive, post-renewal/pre-walker, fixed-origin local
+transition-kernel overlap \(Q_{\rm tr,r}(\ell)\), measured without opening
+velocity data, and the no-fit predictor
+\[
+\widehat C_{\rm dyn,r}(\ell)=Q_{\rm tr,r}(\ell)\,\overline C_{\rm fr}(\ell).
+\]
+Its 36-record raw archive (SHA-256
+`10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`) and
+132-payload metadata/byte-count/hash manifest were independently verified.
+The one-shot wrapper used only held-out dynamic IDs 107--112 and frozen IDs
+201--206 at each occupancy; development IDs 101--106 were excluded. Recorder
+invariance, phase ordering, structural-only reduction, allowlist, and
+one-shot-refusal contracts passed (21 focused tests).
 
-The existing T023 records are insufficient for that test: they provide a local
-mask at the walker location only at each same step, not the later mask at a
-fixed walker-centred origin, no separately recorded frozen-reference ensemble,
-and no outcome-uninspected dynamic holdout. T024 therefore begins with a
-reviewer-facing preregistration proposal, not a new calculation or production
-run.
+The frozen 2,000-draw paired run-ID score gives
+\(f_{\rm pred}=1.000\): at both \(p=0.30\) and \(p=0.45\), the held-out
+lag-resolved predictor is more accurate than the frozen-correlation baseline
+under the specified weighted correlation-curve score. The actual response
+Green--Kubo/direct-MSD checks pass (paired \(|z|=0.727\) and \(1.772\)), so
+the response pipeline is technically adequate. However, the predicted
+Green--Kubo MSD disagrees strongly with direct MSD (paired \(|z|=17.563\) and
+\(15.326\)). The frozen disposition is therefore **INCONCLUSIVE**, exactly as
+specified: it cannot be PASS despite \(f_{\rm pred}=1.000\).
+
+**Scientific interpretation:** T024 establishes finite-horizon, held-out
+predictive information in this walker-centred structural observable for
+\(C_{\rm dyn}\), relative to leaving the frozen correlation unchanged. It
+falsifies or limits the particular fixed-origin multiplicative representation
+as a full signed-Green--Kubo/MSD closure at the two preregistered conditions.
+It does not falsify the broader return-memory mechanism or T023's
+event-conditioned structure--return-memory association. The missing physical
+quantity is the coupling between a local renewal event and the moving walker's
+subsequent, path-conditioned signed return correlations; fixed-origin
+overlap alone does not retain that information.
+
+**Next action status:** do not run a successor automatically. The sole
+scientifically motivated candidate for human authorisation is one bounded,
+held-out event-rate-weighted Green--Kubo accounting test that asks whether the
+T023 changed-mask versus exact matched-control difference quantitatively
+accounts for the dynamic--frozen finite-horizon correlation budget and direct
+MSD. This would test the missing path-conditioned coupling rather than fit or
+redefine \(Q_{\rm tr}\).
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 

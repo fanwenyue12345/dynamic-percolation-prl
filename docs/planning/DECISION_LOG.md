@@ -112,3 +112,51 @@ Do not delete previous decisions when the research direction changes.
   but a predictive held-out closure remains BLOCKING for a mechanism-level PRL
   claim. Size/renewal-time robustness is strengthening only after that test;
   broad scans remain optional.
+
+## 2026-09-04 — T024 held-out fixed-origin \(Q_{\rm tr}\) closure INCONCLUSIVE
+
+- **Related task ID:** T024 / WENY-17.
+- **Previous hypothesis:** The passive, walker-centred fixed-origin
+  transition-kernel overlap can supply a no-fit multiplicative closure,
+  \(\widehat C_{\rm dyn}(\ell)=Q_{\rm tr}(\ell)C_{\rm fr}(\ell)\), that
+  predicts both held-out dynamic correlations and the matching finite-horizon
+  Green--Kubo MSD.
+- **New evidence:** Independent review verified the preregistration, the
+  post-renewal/pre-walker recorder phase, legacy-byte invariance, structural-only
+  reducer, frozen scoring logic, and all one-shot/allowlist contracts (21
+  focused tests passed). The 36-record raw archive SHA-256 is
+  `10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`; its
+  132-payload hash manifest matches the immutable archive. The sole reduction
+  uses only dynamic IDs 107--112 and frozen IDs 201--206 at each occupancy.
+  The frozen 2,000-draw paired run-ID fraction is \(f_{\rm pred}=1.000\).
+  Actual Green--Kubo/direct-MSD reconstruction passes at \(p=0.30,0.45\)
+  with \(|z|=0.727,1.772\), whereas predicted-Green--Kubo/direct-MSD gives
+  \(|z|=17.563,15.326\).
+- **Interpretation:** \(f_{\rm pred}=1.000\) is a real, finite-horizon
+  held-out result: this independently measured structural curve contains
+  predictive information about \(C_{\rm dyn}\) relative to the frozen
+  baseline under the frozen weighted score. It does not establish a prediction
+  of the signed correlation integral or MSD. The large predicted-MSD z values
+  cannot be attributed to a failure of the actual response reconstruction.
+  They limit the fixed-origin multiplicative representation, whose implicit
+  factorisation omits the moving walker's path-conditioned coupling to renewed
+  local transition kernels. They neither overturn T023's event-conditioned
+  association nor falsify the broader return-memory mechanism.
+- **Decision:** The frozen disposition is **INCONCLUSIVE**, not PASS and not
+  a post-hoc FAIL. Preserve the positive correlation-prediction result and the
+  failed full-MSD closure together; do not rerun, rescore, re-threshold,
+  redefine \(Q_{\rm tr}\), add data, launch a successor, or start manuscript
+  consolidation.
+- **New direction:** A human decision is required before any further packet.
+  The one bounded candidate is a preregistered held-out event-rate-weighted
+  Green--Kubo accounting test: determine whether the T023 changed-mask versus
+  exact matched-control conditional return-budget difference quantitatively
+  accounts for the dynamic--frozen finite-horizon correlation budget and direct
+  MSD. This addresses the missing path-conditioned coupling without adding a
+  flexible multiplier or a new post-hoc observable.
+- **PRL implication:** T023--T024 now supports a narrow, non-circular
+  structure--return-memory association plus a held-out structural predictor of
+  correlation shape. It does not support a quantitative MSD closure, unique
+  causality, \(D_\infty\), or manuscript-level mechanism claim. The failed
+  simple closure is scientifically informative rather than a refutation of the
+  broader mechanism.
