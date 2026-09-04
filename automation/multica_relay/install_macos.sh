@@ -5,12 +5,14 @@ LABEL="ai.openai.multica-command-relay"
 ISSUE_KEY="WENY-17"
 REMOTE_NAME="origin"
 RELAY_BRANCH="automation/multica-command-relay"
-REPO_DIR="${1:-$PWD}"
+REMOTE_URL="https://github.com/fanwenyue12345/dynamic-percolation-prl.git"
+RELAY_REPO_DIR="$HOME/.local/share/multica-command-relay/repo"
 INSTALL_DIR="$HOME/.local/libexec/multica-command-relay"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/multica-command-relay"
 PLIST_DIR="$HOME/Library/LaunchAgents"
 PLIST_PATH="$PLIST_DIR/${LABEL}.plist"
 REMOTE_REF="refs/remotes/${REMOTE_NAME}/${RELAY_BRANCH}"
+DOMAIN="gui/$(id -u)"
 
 unset MULTICA_DAEMON_PORT 2>/dev/null || true
 
@@ -18,10 +20,6 @@ fail() {
   printf 'ERROR: %s\n' "$*" >&2
   exit 1
 }
-
-[[ -d "$REPO_DIR" ]] || fail "repository directory does not exist: $REPO_DIR"
-/usr/bin/git -C "$REPO_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
-  || fail "not a Git checkout: $REPO_DIR"
 
 MULTICA_BIN="$(command -v multica || true)"
 [[ -n "$MULTICA_BIN" ]] || fail "multica CLI is not installed or not in PATH"
@@ -31,11 +29,27 @@ MULTICA_BIN="$(command -v multica || true)"
 "$MULTICA_BIN" issue get "$ISSUE_KEY" >/dev/null \
   || fail "cannot read Multica controller issue $ISSUE_KEY"
 
-/usr/bin/git -C "$REPO_DIR" fetch --quiet "$REMOTE_NAME" \
-  "${RELAY_BRANCH}:${REMOTE_REF}"
+# Remove the old LaunchAgent first. Earlier installer revisions used a Desktop
+# repository as WorkingDirectory, which macOS background privacy can reject.
+/bin/launchctl bootout "$DOMAIN" "$PLIST_PATH" >/dev/null 2>&1 || true
 
-mkdir -p "$INSTALL_DIR" "$STATE_DIR" "$PLIST_DIR"
-/usr/bin/git -C "$REPO_DIR" show \
+mkdir -p "${RELAY_REPO_DIR:h}" "$INSTALL_DIR" "$STATE_DIR" "$PLIST_DIR"
+
+# Keep a tiny dedicated checkout under ~/.local/share. launchd can read this
+# location without needing Desktop/Documents privacy permission.
+if [[ -d "$RELAY_REPO_DIR/.git" ]]; then
+  /usr/bin/git -C "$RELAY_REPO_DIR" remote set-url "$REMOTE_NAME" "$REMOTE_URL"
+else
+  rm -rf "$RELAY_REPO_DIR"
+  /usr/bin/git clone --quiet --no-checkout --filter=blob:none \
+    --single-branch --branch "$RELAY_BRANCH" \
+    "$REMOTE_URL" "$RELAY_REPO_DIR"
+fi
+
+/usr/bin/git -C "$RELAY_REPO_DIR" fetch --quiet --force "$REMOTE_NAME" \
+  "+refs/heads/${RELAY_BRANCH}:${REMOTE_REF}"
+
+/usr/bin/git -C "$RELAY_REPO_DIR" show \
   "${REMOTE_REF}:automation/multica_relay/relay_once.sh" \
   > "$INSTALL_DIR/relay_once.sh"
 chmod 700 "$INSTALL_DIR/relay_once.sh"
@@ -53,7 +67,8 @@ xml_escape() {
     -e "s/'/\&apos;/g"
 }
 
-REPO_XML="$(xml_escape "$REPO_DIR")"
+HOME_XML="$(xml_escape "$HOME")"
+REPO_XML="$(xml_escape "$RELAY_REPO_DIR")"
 SCRIPT_XML="$(xml_escape "$INSTALL_DIR/relay_once.sh")"
 LOG_XML="$(xml_escape "$STATE_DIR/relay.log")"
 ERR_XML="$(xml_escape "$STATE_DIR/relay.err")"
@@ -74,10 +89,12 @@ cat > "$PLIST_PATH" <<PLIST
   </array>
 
   <key>WorkingDirectory</key>
-  <string>${REPO_XML}</string>
+  <string>${HOME_XML}</string>
 
   <key>EnvironmentVariables</key>
   <dict>
+    <key>HOME</key>
+    <string>${HOME_XML}</string>
     <key>PATH</key>
     <string>${PATH_XML}</string>
     <key>MULTICA_RELAY_REPO</key>
@@ -109,22 +126,21 @@ PLIST
 
 /usr/bin/plutil -lint "$PLIST_PATH" >/dev/null
 
-# A disabled placeholder command is present initially, so this verifies the
-# installation without posting anything to Multica.
-MULTICA_RELAY_REPO="$REPO_DIR" \
+# Run once interactively before launchd starts. This catches auth/CLI errors and
+# may deliver a currently queued approved command exactly once.
+MULTICA_RELAY_REPO="$RELAY_REPO_DIR" \
 MULTICA_RELAY_REMOTE="$REMOTE_NAME" \
 MULTICA_RELAY_BRANCH="$RELAY_BRANCH" \
 MULTICA_RELAY_ISSUE_KEY="$ISSUE_KEY" \
   "$INSTALL_DIR/relay_once.sh"
 
-DOMAIN="gui/$(id -u)"
-/bin/launchctl bootout "$DOMAIN" "$PLIST_PATH" >/dev/null 2>&1 || true
 /bin/launchctl bootstrap "$DOMAIN" "$PLIST_PATH"
 /bin/launchctl enable "$DOMAIN/$LABEL"
 /bin/launchctl kickstart -k "$DOMAIN/$LABEL"
 
 printf '\nMultica command relay installed.\n'
 printf 'Issue: %s\n' "$ISSUE_KEY"
+printf 'Relay checkout: %s\n' "$RELAY_REPO_DIR"
 printf 'Branch: %s\n' "$RELAY_BRANCH"
 printf 'Polling interval: 30 seconds\n'
 printf 'Log: %s\n' "$STATE_DIR/relay.log"
