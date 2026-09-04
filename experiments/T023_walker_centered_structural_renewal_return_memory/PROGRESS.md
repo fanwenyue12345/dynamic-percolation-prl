@@ -1,11 +1,11 @@
 # T023 progress
 TASK: T023_walker_centered_structural_renewal_return_memory
-STATUS: RUNNING
+STATUS: REVIEW
 LAST UPDATE: 2026-09-04
-COMPLETED MILESTONES: Reviewer-frozen preregistration received; D001 baseline invariance suite passed; passive recorder, schema, deterministic reducer, and focused tests implemented before preflight.
-CURRENT MILESTONE: Commit and push the implementation, then run the two excluded run-ID-0 count/schema preflights only.
-CURRENT NUMERICAL RESULT: No scientific outcome has been calculated or inspected.
+COMPLETED MILESTONES: Reviewer-frozen preregistration received; D001 baseline invariance suite passed; passive recorder, schema, deterministic reducer, and focused tests implemented and pushed before preflight; exactly two excluded run-ID-0 count/schema preflights completed at p=0.30 and p=0.45.
+CURRENT MILESTONE: Recorder/preflight packet ready for independent review; production remains unlaunched.
+CURRENT NUMERICAL RESULT: Technical counts only: p030 has 2,416 changed-kernel and 63,120 attempted-unchanged records; p045 has 2,614 and 62,922. No scientific outcome has been calculated or inspected.
 BLOCKERS: None.
-NEXT STEP: Run only p=0.30 and p=0.45 excluded count/schema preflights after the implementation commit is pushed.
+NEXT STEP: Independent review of source invariance, raw schema/provenance, and excluded-preflight counts. No production action is authorized pending that review.
 GIT BRANCH: agent/physics-research-codex/4d81d737e693
-LATEST COMMIT: pending implementation commit
+LATEST COMMIT: 733d5ed278e16d99dc34e4cbefa54b93ee5f02b0 (implementation; preflight checkpoint pending)
