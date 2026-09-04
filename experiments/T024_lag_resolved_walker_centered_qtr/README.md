@@ -24,3 +24,23 @@ than overwriting the excluded records. Production remains unauthorised.
 remain schema/hash provenance only after the recorder-phase correction. They
 must not be rerun, replaced, structurally reduced, or used as a valid
 post-renewal preflight.
+
+## Authorised blinded production collection
+
+`run_t024_production.sh` is the sole refusal-gated collector for the frozen
+36-record packet. It creates only the preregistered dynamic IDs 101--112 and
+frozen-reference IDs 201--206 at each occupancy, then validates metadata,
+payload byte counts, and SHA-256 digests before producing a deterministic raw
+archive and `PRODUCTION_PROVENANCE.json`. It does not call a reducer or parse a
+response outcome.
+
+The authorised command is:
+
+```bash
+bash experiments/T024_lag_resolved_walker_centered_qtr/run_t024_production.sh \
+  --execute-authorized-t024-production
+```
+
+The runner refuses a missing/wrong token and refuses to overwrite any existing
+raw packet, archive, or provenance manifest. Do not use it to rerun the four
+excluded preflight records or to produce any additional data.

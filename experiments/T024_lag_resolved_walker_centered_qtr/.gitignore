@@ -1,4 +1,5 @@
 /data/preflight_excluded/
+/data/production_raw/
 /work/
 __pycache__/
 /tests/__pycache__/

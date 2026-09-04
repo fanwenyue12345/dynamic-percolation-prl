@@ -20,6 +20,7 @@ def load_module(name, filename):
 
 STRUCTURAL = load_module("reduce_t024_structural", "reduce_t024_structural.py")
 SCORING = load_module("t024_response_score_contracts", "response_score_contracts.py")
+PRODUCTION = load_module("validate_t024_production", "validate_t024_production.py")
 
 
 class T024ContractTests(unittest.TestCase):
@@ -71,6 +72,60 @@ class T024ContractTests(unittest.TestCase):
         self.assertEqual(SCORING.classify_disposition(0.20, [1.0, 2.0], [1.0, 2.0]), "FAIL")
         self.assertEqual(SCORING.classify_disposition(0.50, [1.0, 2.0], [1.0, 2.0]), "INCONCLUSIVE")
         self.assertEqual(SCORING.classify_disposition(0.95, [2.1, 1.0], [1.0, 2.0]), "INCONCLUSIVE")
+
+    def test_production_packet_layout_is_exact_and_refusal_gated(self):
+        expected = []
+        for label in ("p030", "p045"):
+            expected.extend(f"dynamic_{label}_id{run_id}" for run_id in range(101, 113))
+            expected.extend(f"frozen_{label}_id{run_id}" for run_id in range(201, 207))
+        self.assertEqual(PRODUCTION.refusal_token(), "--execute-authorized-t024-production")
+        self.assertEqual(PRODUCTION.production_packet_layout(), expected)
+        self.assertEqual(len(PRODUCTION.production_packet_layout()), 36)
+
+    def test_production_manifest_is_metadata_and_hash_only(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary) / "production_raw"
+            root.mkdir()
+            for label, occupancy in (("p030", 0.30), ("p045", 0.45)):
+                for run_id in range(101, 113):
+                    directory = root / f"dynamic_{label}_id{run_id}"
+                    directory.mkdir()
+                    (directory / "metadata.json").write_text(json.dumps({
+                        "run_id": run_id, "M": 100, "p": occupancy, "tau_bond": 50,
+                        "gamma": 1, "record_start": 513, "record_length": 1024,
+                        "number_of_walkers_recorded": 64, "static_mode": False,
+                        "trajectory_array_shape": [1024, 64, 2],
+                        "velocity_file_bytes": 131072,
+                        "fixed_origin_schema_version": "T024-fixed-origin-v1",
+                        "fixed_origin_file": "fixed_origin_masks.bin",
+                        "fixed_origin_horizon": 256,
+                        "fixed_origin_record_bytes": 268,
+                        "fixed_origin_file_bytes": 13189888,
+                        "fixed_origin_array_shape": [769, 64, 256],
+                        "fixed_origin_phase": "bond_renewal; fixed_origin_mask_observation; walker_update; velocity_write",
+                        "source_code_commit_or_hash": "test-source",
+                    }))
+                    (directory / "walker_ids.txt").write_text("0\n")
+                    (directory / "velocity.bin").write_bytes(b"v" * 131072)
+                    with (directory / "fixed_origin_masks.bin").open("wb") as handle:
+                        handle.truncate(13189888)
+                for run_id in range(201, 207):
+                    directory = root / f"frozen_{label}_id{run_id}"
+                    directory.mkdir()
+                    (directory / "metadata.json").write_text(json.dumps({
+                        "run_id": run_id, "M": 100, "p": occupancy, "tau_bond": 50,
+                        "gamma": 1, "record_start": 513, "record_length": 1024,
+                        "number_of_walkers_recorded": 64, "static_mode": True,
+                        "trajectory_array_shape": [1024, 64, 2],
+                        "velocity_file_bytes": 131072,
+                        "source_code_commit_or_hash": "test-source",
+                    }))
+                    (directory / "walker_ids.txt").write_text("0\n")
+                    (directory / "velocity.bin").write_bytes(b"v" * 131072)
+            manifest = PRODUCTION.validate_production_packet(root)
+        self.assertEqual(manifest["record_count"], 36)
+        self.assertEqual(manifest["validation_scope"], "metadata, byte counts, and SHA-256 only")
+        self.assertNotIn("velocity.bin", PRODUCTION.__doc__ or "")
 
 
 if __name__ == "__main__":
