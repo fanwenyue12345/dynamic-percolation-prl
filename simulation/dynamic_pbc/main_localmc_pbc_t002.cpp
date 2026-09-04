@@ -96,6 +96,8 @@ struct TrajectoryOptions {
     int record_walkers = 0;
     int record_stride = 1;
     std::string output_dir;
+    bool record_events = false;
+    bool record_fixed_origin_masks = false;
     bool enabled() const { return !output_dir.empty(); }
 };
 static TrajectoryOptions g_trajectory;
@@ -216,6 +218,15 @@ static std::vector<int64_t> select_lag_times(
 // ======================================================================
 static inline int eidx(int i, int j, int dir, int M) {
     return i * M * 2 + j * 2 + dir;
+}
+
+static uint8_t local_transition_mask(const std::vector<uint8_t>& edges, int i, int j, int M) {
+    const int jw = (j - 1 + M) % M;
+    const int in_ = (i - 1 + M) % M;
+    return static_cast<uint8_t>((edges[eidx(i, j, 0, M)] ? 1 : 0) |
+                                (edges[eidx(i, j, 1, M)] ? 2 : 0) |
+                                (edges[eidx(i, jw, 0, M)] ? 4 : 0) |
+                                (edges[eidx(in_, j, 1, M)] ? 8 : 0));
 }
 
 static std::vector<uint8_t> build_edges(int M, double p, std::mt19937_64& rng) {
@@ -733,7 +744,10 @@ public:
     }
 
     void write_metadata(const Combo& c, int run_idx, uint64_t seed,
-                        int total_walkers, int64_t bond_attempts) const {
+                        int total_walkers, int64_t bond_attempts,
+                        bool event_records, int64_t event_bytes,
+                        bool fixed_origin_records, int64_t fixed_origin_bytes,
+                        int64_t fixed_origin_origins) const {
         std::ofstream meta((options_.output_dir + "/metadata.json").c_str());
         if (!meta.is_open()) throw std::runtime_error("cannot open trajectory metadata.json");
         meta << "{\n"
@@ -749,14 +763,46 @@ public:
              << "  \"record_length\": " << steps_ << ",\n"
              << "  \"record_stride\": " << options_.record_stride << ",\n"
              << "  \"max_time\": " << g_max_time << ",\n"
-             << "  \"update_order\": \"bond renewal; walker update; trajectory write\",\n"
+             << "  \"update_order\": \""
+             << (fixed_origin_records ? "bond_renewal; fixed_origin_mask_observation; walker_update; velocity_write"
+                 : event_records ? "mask_before; bond_renewal; mask_after; walker_update; velocity_write"
+                               : "bond renewal; walker update; trajectory write") << "\",\n"
              << "  \"static_mode\": " << (g_static_mode ? "true" : "false") << ",\n"
              << "  \"bond_update_attempts\": " << bond_attempts << ",\n"
              << "  \"trajectory_array_shape\": [" << steps_ << ", " << walkers_ << ", 2],\n"
              << "  \"trajectory_dtype\": \"int8\",\n"
              << "  \"velocity_file_bytes\": " << expected_bytes_ << ",\n"
-             << "  \"source_code_commit_or_hash\": \"" << D001_SOURCE_CODE_ID << "\"\n"
-             << "}\n";
+             << "  \"source_code_commit_or_hash\": \"" << D001_SOURCE_CODE_ID << "\"";
+        if (event_records) {
+            meta << ",\n  \"event_schema_version\": \"T023-event-v1\""
+                 << ",\n  \"event_file\": \"event_records.bin\""
+                 << ",\n  \"event_record_bytes\": 14"
+                 << ",\n  \"event_file_bytes\": " << event_bytes
+                 << ",\n  \"event_record_byte_order\": \"little-endian\""
+                 << ",\n  \"event_array_shape\": [" << steps_ << ", " << walkers_ << "]"
+                 << ",\n  \"event_fields\": [\"x_pre\", \"y_pre\", \"mask_before\", \"renewal_attempts_t\", \"mask_after\"]"
+                 << ",\n  \"tagged_walker_ids\": [";
+            for (int a = 0; a < walkers_; ++a) {
+                if (a) meta << ", ";
+                meta << a;
+            }
+            meta << "]";
+        }
+        if (fixed_origin_records) {
+            meta << ",\n  \"fixed_origin_schema_version\": \"T024-fixed-origin-v1\""
+                 << ",\n  \"fixed_origin_file\": \"fixed_origin_masks.bin\""
+                 << ",\n  \"fixed_origin_record_bytes\": " << (12 + 256)
+                 << ",\n  \"fixed_origin_file_bytes\": " << fixed_origin_bytes
+                 << ",\n  \"fixed_origin_horizon\": 256"
+                 << ",\n  \"fixed_origin_array_shape\": [" << fixed_origin_origins << ", " << walkers_ << ", 256]"
+                 << ",\n  \"fixed_origin_record_byte_order\": \"little-endian\""
+                 << ",\n  \"fixed_origin_fields\": [\"origin_time_index\", \"origin_x\", \"origin_y\", \"masks_lag_0_to_255\"]"
+                 << ",\n  \"fixed_origin_time_reference\": \"zero-based record-window index\""
+                 << ",\n  \"fixed_origin_phase\": \"bond_renewal; fixed_origin_mask_observation; walker_update; velocity_write\"";
+        }
+        if (!event_records && !fixed_origin_records) meta << "\n";
+        else meta << "\n";
+        meta << "}\n";
     }
 
 private:
@@ -771,6 +817,134 @@ private:
     int walkers_;
     std::ofstream velocity_;
     std::vector<char> buffer_;
+};
+
+// T024 fixed-origin records are fixed-width little-endian blocks:
+// (int32 origin_time_index, int32 origin_x, int32 origin_y, uint8 masks[256]).
+// A block is written only after its complete 0..255 lag history exists.  The
+// writer reads lattice state only; it has no RNG or response-payload reference.
+class FixedOriginMaskWriter {
+public:
+    static const int64_t kHorizon = 256;
+    static const int64_t kRecordBytes = 12 + kHorizon;
+
+    FixedOriginMaskWriter(const TrajectoryOptions& options, int64_t steps, int walkers)
+        : steps_(steps), walkers_(walkers), origins_(steps - kHorizon + 1) {
+        if (steps_ < kHorizon || walkers_ < 1 ||
+            origins_ > std::numeric_limits<int64_t>::max() / walkers_ / kRecordBytes)
+            throw std::runtime_error("T024 fixed-origin recording requires length >= 256 without size overflow");
+        expected_bytes_ = origins_ * walkers_ * kRecordBytes;
+        const std::size_t history_size = static_cast<std::size_t>(kHorizon * walkers_);
+        origin_x_.resize(history_size);
+        origin_y_.resize(history_size);
+        masks_.resize(history_size * static_cast<std::size_t>(kHorizon));
+        output_.open((options.output_dir + "/fixed_origin_masks.bin").c_str(),
+                     std::ios::binary | std::ios::out | std::ios::trunc);
+        if (!output_.is_open()) throw std::runtime_error("cannot open T024 fixed_origin_masks.bin");
+    }
+
+    void observe(int64_t record_index, const std::vector<int32_t>& pi,
+                 const std::vector<int32_t>& pj, const std::vector<uint8_t>& edges, int M) {
+        if (record_index < 0 || record_index >= steps_)
+            throw std::runtime_error("T024 record index is outside the configured window");
+        const int64_t new_slot = record_index % kHorizon;
+        for (int a = 0; a < walkers_; ++a) {
+            origin_x_[new_slot * walkers_ + a] = pi[a];
+            origin_y_[new_slot * walkers_ + a] = pj[a];
+        }
+        const int64_t largest_lag = std::min(record_index, kHorizon - 1);
+        for (int64_t lag = 0; lag <= largest_lag; ++lag) {
+            const int64_t slot = (record_index - lag) % kHorizon;
+            for (int a = 0; a < walkers_; ++a) {
+                const std::size_t base = static_cast<std::size_t>((slot * walkers_ + a) * kHorizon);
+                masks_[base + static_cast<std::size_t>(lag)] = local_transition_mask(
+                    edges, origin_x_[slot * walkers_ + a], origin_y_[slot * walkers_ + a], M);
+            }
+        }
+        if (record_index >= kHorizon - 1)
+            write_origin(record_index - kHorizon + 1);
+    }
+
+    void finish() {
+        output_.close();
+        if (origins_written_ != origins_ || bytes_written_ != expected_bytes_)
+            throw std::runtime_error("T024 fixed-origin byte count differs from expected size");
+    }
+
+    int64_t expected_bytes() const { return expected_bytes_; }
+    int64_t origins() const { return origins_; }
+
+private:
+    void write_i32(int32_t value) {
+        const uint32_t unsigned_value = static_cast<uint32_t>(value);
+        for (int shift = 0; shift < 32; shift += 8)
+            output_.put(static_cast<char>((unsigned_value >> shift) & 0xffU));
+    }
+
+    void write_origin(int64_t origin_index) {
+        const int64_t slot = origin_index % kHorizon;
+        for (int a = 0; a < walkers_; ++a) {
+            write_i32(static_cast<int32_t>(origin_index));
+            write_i32(origin_x_[slot * walkers_ + a]);
+            write_i32(origin_y_[slot * walkers_ + a]);
+            const std::size_t base = static_cast<std::size_t>((slot * walkers_ + a) * kHorizon);
+            output_.write(reinterpret_cast<const char*>(&masks_[base]), kHorizon);
+            if (!output_) throw std::runtime_error("failed to write T024 fixed-origin record");
+            bytes_written_ += kRecordBytes;
+        }
+        ++origins_written_;
+    }
+
+    int64_t steps_, walkers_, origins_, expected_bytes_ = 0, bytes_written_ = 0, origins_written_ = 0;
+    std::ofstream output_;
+    std::vector<int32_t> origin_x_, origin_y_;
+    std::vector<uint8_t> masks_;
+};
+
+// T023 event records are fixed-width little-endian
+// (int32 x_pre, int32 y_pre, uint8 mask_before, int32 renewal_attempts_t,
+//  uint8 mask_after). The writer is passive and has no RNG reference.
+class EventWriter {
+public:
+    EventWriter(const TrajectoryOptions& options, int64_t steps, int walkers)
+        : steps_(steps), walkers_(walkers) {
+        if (steps_ < 0 || walkers_ < 0 ||
+            (walkers_ > 0 && steps_ > std::numeric_limits<int64_t>::max() / walkers_ / 14))
+            throw std::runtime_error("event output size overflows int64");
+        expected_bytes_ = steps_ * walkers_ * 14;
+        events_.open((options.output_dir + "/event_records.bin").c_str(),
+                     std::ios::binary | std::ios::out | std::ios::trunc);
+        if (!events_.is_open()) throw std::runtime_error("cannot open T023 event_records.bin");
+    }
+
+    void append(int32_t x_pre, int32_t y_pre, uint8_t mask_before,
+                int32_t renewal_attempts, uint8_t mask_after) {
+        write_i32(x_pre);
+        write_i32(y_pre);
+        events_.put(static_cast<char>(mask_before));
+        write_i32(renewal_attempts);
+        events_.put(static_cast<char>(mask_after));
+        if (!events_) throw std::runtime_error("failed to write T023 event record");
+        bytes_written_ += 14;
+    }
+
+    void finish() {
+        events_.close();
+        if (bytes_written_ != expected_bytes_)
+            throw std::runtime_error("T023 event byte count differs from expected size");
+    }
+
+    int64_t expected_bytes() const { return expected_bytes_; }
+
+private:
+    void write_i32(int32_t value) {
+        const uint32_t unsigned_value = static_cast<uint32_t>(value);
+        for (int shift = 0; shift < 32; shift += 8)
+            events_.put(static_cast<char>((unsigned_value >> shift) & 0xffU));
+    }
+
+    int64_t steps_, walkers_, expected_bytes_ = 0, bytes_written_ = 0;
+    std::ofstream events_;
 };
 
 // ======================================================================
@@ -830,6 +1004,8 @@ static void simulate_one_run(const Combo& c, int run_idx) {
     init_walkers(pi, pj, edges, M, N, rng);
 
     std::unique_ptr<TrajectoryWriter> trajectory;
+    std::unique_ptr<EventWriter> event_writer;
+    std::unique_ptr<FixedOriginMaskWriter> fixed_origin_writer;
     std::vector<int32_t> record_before_dx, record_before_dy;
     int64_t recorded_steps = 0;
     if (g_trajectory.enabled()) {
@@ -843,6 +1019,10 @@ static void simulate_one_run(const Combo& c, int run_idx) {
         if (recorded_steps < 1) throw std::runtime_error("recording window does not overlap simulation");
         trajectory.reset(new TrajectoryWriter(g_trajectory, recorded_steps, g_trajectory.record_walkers));
         trajectory->write_walker_ids();
+        if (g_trajectory.record_events)
+            event_writer.reset(new EventWriter(g_trajectory, recorded_steps, g_trajectory.record_walkers));
+        if (g_trajectory.record_fixed_origin_masks)
+            fixed_origin_writer.reset(new FixedOriginMaskWriter(g_trajectory, recorded_steps, g_trajectory.record_walkers));
         record_before_dx.resize(g_trajectory.record_walkers);
         record_before_dy.resize(g_trajectory.record_walkers);
     }
@@ -868,12 +1048,27 @@ static void simulate_one_run(const Combo& c, int run_idx) {
 
     int64_t bond_update_attempts = 0;
     for (int64_t t = 1; t <= g_max_time; ++t) {
-        // 1) Local MC bond update
-        if (!g_static_mode && n_update_mean > 0.0)
-            bond_update_attempts += local_mc_update(edges, total_edges, n_update_mean, c.p, c.gamma, rng);
-
         const bool record_now = trajectory && t >= g_trajectory.record_start &&
             t < g_trajectory.record_start + recorded_steps;
+        const int64_t record_index = t - g_trajectory.record_start;
+        std::vector<uint8_t> masks_before;
+        if (event_writer && record_now) {
+            masks_before.resize(g_trajectory.record_walkers);
+            for (int a = 0; a < g_trajectory.record_walkers; ++a)
+                masks_before[a] = local_transition_mask(edges, pi[a], pj[a], M);
+        }
+        // 1) Local MC bond update
+        int renewal_attempts_t = 0;
+        if (!g_static_mode && n_update_mean > 0.0)
+            renewal_attempts_t = local_mc_update(edges, total_edges, n_update_mean, c.p, c.gamma, rng);
+        bond_update_attempts += renewal_attempts_t;
+        if (fixed_origin_writer && record_now)
+            fixed_origin_writer->observe(record_index, pi, pj, edges, M);
+        if (event_writer && record_now) {
+            for (int a = 0; a < g_trajectory.record_walkers; ++a)
+                event_writer->append(pi[a], pj[a], masks_before[a], renewal_attempts_t,
+                                     local_transition_mask(edges, pi[a], pj[a], M));
+        }
         if (record_now) {
             for (int a = 0; a < g_trajectory.record_walkers; ++a) {
                 record_before_dx[a] = wdx[a];
@@ -920,9 +1115,16 @@ static void simulate_one_run(const Combo& c, int run_idx) {
         if (!results.empty()) save_gs(results, c, run_idx);
         else fprintf(stderr, "[gs] warning: no valid results\n");
     }
-    if (trajectory) {
-        trajectory->finish();
-        trajectory->write_metadata(c, run_idx, seed, N, bond_update_attempts);
+        if (trajectory) {
+            trajectory->finish();
+            if (event_writer) event_writer->finish();
+            if (fixed_origin_writer) fixed_origin_writer->finish();
+            trajectory->write_metadata(c, run_idx, seed, N, bond_update_attempts,
+                                       static_cast<bool>(event_writer),
+                                   event_writer ? event_writer->expected_bytes() : 0,
+                                   static_cast<bool>(fixed_origin_writer),
+                                   fixed_origin_writer ? fixed_origin_writer->expected_bytes() : 0,
+                                   fixed_origin_writer ? fixed_origin_writer->origins() : 0);
     }
 }
 
@@ -954,6 +1156,8 @@ static void print_usage(const char* prog) {
         "  --record-walkers N deterministic walker IDs 0..N-1\n"
         "  --record-stride N must be 1 for one-step velocity output\n"
         "  --trajectory-output DIR directory for velocity.bin and metadata\n"
+        "  --record-events write passive T023 pre/post-renewal local-kernel records\n"
+        "  --record-fixed-origin-masks write passive T024 fixed-origin 256-lag mask blocks\n"
         "  --no-emsd      disable ensemble MSD from t=0 (default: enabled)\n"
         "  --no-mmsd      disable multi-origin MMSD (default: disabled)\n"
         "  --do-mmsd      enable multi-origin MMSD\n"
@@ -1008,6 +1212,8 @@ int main(int argc, char* argv[]) {
         else if (a == "--record-walkers") { g_trajectory.record_walkers = std::atoi(next()); }
         else if (a == "--record-stride") { g_trajectory.record_stride = std::atoi(next()); }
         else if (a == "--trajectory-output") { g_trajectory.output_dir = next(); }
+        else if (a == "--record-events") { g_trajectory.record_events = true; }
+        else if (a == "--record-fixed-origin-masks") { g_trajectory.record_fixed_origin_masks = true; }
         else if (a == "--no-mmsd")     { g_do_mmsd         = false; }
         else if (a == "--do-mmsd")     { g_do_mmsd         = true;  }
         else if (a == "--no-gs")       { g_do_gs           = false; }
@@ -1033,6 +1239,14 @@ int main(int argc, char* argv[]) {
     if (g_trajectory.enabled() && (g_trajectory.record_start == 0 ||
         g_trajectory.record_length == 0 || g_trajectory.record_walkers == 0)) {
         fprintf(stderr, "[error] trajectory output requires --record-start, --record-length, and --record-walkers\n");
+        return 1;
+    }
+    if (g_trajectory.record_events && !g_trajectory.enabled()) {
+        fprintf(stderr, "[error] --record-events requires --trajectory-output and recording bounds\n");
+        return 1;
+    }
+    if (g_trajectory.record_fixed_origin_masks && !g_trajectory.enabled()) {
+        fprintf(stderr, "[error] --record-fixed-origin-masks requires --trajectory-output and recording bounds\n");
         return 1;
     }
 

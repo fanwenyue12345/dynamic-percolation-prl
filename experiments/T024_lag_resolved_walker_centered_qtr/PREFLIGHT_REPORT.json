@@ -1,0 +1,58 @@
+{
+  "records": {
+    "dynamic_p030_id100": {
+      "fixed_origin_masks.bin_sha256": "f8669b507233fa5dd48bff7c433aa351f2011a4704e1e8407710a9659b3ebcc5",
+      "metadata.json_sha256": "bb420a6999392f5716d8565fa351ed4168d04c830e31c06d786db7fd73dc01e9",
+      "occupancy": 0.3,
+      "payload_bytes": {
+        "fixed_origin_masks.bin": 13189888,
+        "velocity.bin": 131072
+      },
+      "run_id": 100,
+      "source_code_commit_or_hash": "f3ad1f25e699051cdc1406572dab0d05960bad79",
+      "static_mode": false,
+      "velocity.bin_sha256": "93875fa52229617e5cb5e2d2d62a186b1c9e51a80fbb2061db32cafe76907e2e",
+      "walker_ids.txt_sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "dynamic_p045_id100": {
+      "fixed_origin_masks.bin_sha256": "6a2c563dfdef2d0bc98f1da2c55cca103dd71b385c89103a7902b4173b3c78f2",
+      "metadata.json_sha256": "d0ab3daf832c6f07c2a284d9f2fefe12b244774be4c4f9ec38e1fdebcf0328ca",
+      "occupancy": 0.45,
+      "payload_bytes": {
+        "fixed_origin_masks.bin": 13189888,
+        "velocity.bin": 131072
+      },
+      "run_id": 100,
+      "source_code_commit_or_hash": "f3ad1f25e699051cdc1406572dab0d05960bad79",
+      "static_mode": false,
+      "velocity.bin_sha256": "9b0e317def814c3f033b282c5381bb97380bd181bb6a0d3a4dc3f2837925d5b0",
+      "walker_ids.txt_sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "frozen_p030_id200": {
+      "metadata.json_sha256": "7490d5cad407c35770e999160ece622cd4bdaad558c7c92cb318b4aa2c85344c",
+      "occupancy": 0.3,
+      "payload_bytes": {
+        "velocity.bin": 131072
+      },
+      "run_id": 200,
+      "source_code_commit_or_hash": "f3ad1f25e699051cdc1406572dab0d05960bad79",
+      "static_mode": true,
+      "velocity.bin_sha256": "d6fd4036b9f178b6bbada2c32419e2cf116681131ca4186a69369159475792db",
+      "walker_ids.txt_sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "frozen_p045_id200": {
+      "metadata.json_sha256": "11280a12a9c74c3aa7d0c0845028990a700008ec44900f4560f65efc64778dff",
+      "occupancy": 0.45,
+      "payload_bytes": {
+        "velocity.bin": 131072
+      },
+      "run_id": 200,
+      "source_code_commit_or_hash": "f3ad1f25e699051cdc1406572dab0d05960bad79",
+      "static_mode": true,
+      "velocity.bin_sha256": "844a8fe82ac78ef01fb64f5a5bb0cbcb1b41f6d2178f33f83274848906714837",
+      "walker_ids.txt_sha256": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    }
+  },
+  "scope": "excluded technical schema/hash preflight",
+  "task": "T024"
+}
