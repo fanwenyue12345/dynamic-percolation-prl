@@ -10,3 +10,12 @@ scientific outcome.
 is retained as historical context. `run_t024_preflight.sh` is refusal-gated and
 may create exactly one excluded technical record per prescribed ID; it must not
 be repurposed for reduction or production.
+
+The one authorised preflight reproduction command is:
+
+```bash
+bash experiments/T024_lag_resolved_walker_centered_qtr/run_t024_preflight.sh
+```
+
+It is deliberately non-repeatable in one checkout: rerunning it refuses rather
+than overwriting the excluded records. Production remains unauthorised.
