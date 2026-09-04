@@ -1,0 +1,107 @@
+{
+  "archive": {
+    "path": "experiments/T023_walker_centered_structural_renewal_return_memory/data/t023_production_raw.tar.gz",
+    "sha256": "bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d"
+  },
+  "record_count": 16,
+  "records": {
+    "p030_run1": {
+      "event_records.bin": "70d3899ac85f4c8dad8085dab42549c594a54d97e536de943d1ef0b918476ee7",
+      "metadata.json": "8d903f16504b9cbf5fb15fd81c95f00321a6a220d7fa40f2711435a57af3edcb",
+      "velocity.bin": "9144f270c05350d1230b97a40551743eda1cc2118fdb40fae75ef7b21e32d609",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run2": {
+      "event_records.bin": "761d83c2f6dfe57eed83eb792417e34e20d4634dcfe2db97689f95fccd837466",
+      "metadata.json": "acbcd912cbb1afb02619a8190f5912a642d5e9228e11de5dd1905cfc27d15382",
+      "velocity.bin": "db0e8fd1bc57d71b0e6aee9b1384da3f7c2917841cf585a8348de7df7c0280aa",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run3": {
+      "event_records.bin": "2045000e9209a9de740e50e0f58c94b111eb8e8c63b4963e2c133d357d80bb43",
+      "metadata.json": "15b1e02ca79d6f85d3672a3d36ea71d20e76838c73cbaaa25b5b84a45e07c9fe",
+      "velocity.bin": "399f4675de3a964af7b53410292744cb0be8aa99559496acce1594d1e2c5f5eb",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run4": {
+      "event_records.bin": "643e1023d2327fe36d28e30dd439209535fe1b0a4651b8e2ebc8e93914dda0ec",
+      "metadata.json": "aa563c35060751d22ac73319e9c2fa918795ecbf4dac72c5afbe7accb1073a80",
+      "velocity.bin": "ab9b558209f6591792dbb578358e6cacc883d6fc0a6364757cadce12d8309b54",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run5": {
+      "event_records.bin": "cbc54553764cb487a93fc5b33a5eea24b7cdb08a2c1f13fec5604bd54b2b2aca",
+      "metadata.json": "9334e2bef54594e63ff73a3b9e7b1d9b81f6fd4d1d5f2299206ff0da57ba873f",
+      "velocity.bin": "93f2e93d243e16d8b92c4155e4f83c463455559ca1fcb23000a1cc0ff32c3d08",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run6": {
+      "event_records.bin": "7f9aea37760b4e97b1821b8c2788755a49f6197be1415aca58c42af701715747",
+      "metadata.json": "cc12ca88dc34b7eac5295355d045f3f789b474fc02524099d18705612d6596e9",
+      "velocity.bin": "2c81abbc8ad56892a2e4f9f1a6f48dcd41b440630dba01a7713f3789b7912c7e",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run7": {
+      "event_records.bin": "6edb3fa93c7afec72142c7339ea6264341edce7fff21aea9da995689328e7aab",
+      "metadata.json": "a6dd8442d64a505face529911ab615d0cbab34d411af831f3055ea6d2cd32680",
+      "velocity.bin": "952153f64995c813cbdb35a4d27163abcd1ab3fd4df9b99a66e3312182a790c3",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p030_run8": {
+      "event_records.bin": "de63a467f97202e58990356f4d45b0ee14436de62070f2189dd73f956617b76c",
+      "metadata.json": "32081b34bfe146d0b231ef25c7112fc62765a70f663061bf8cc1fe5c29616577",
+      "velocity.bin": "2f3645218dc71c23c576f2c57afe4906645190cbfffc4529dfdc438303c837aa",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run1": {
+      "event_records.bin": "5f78c25ecb0a693dd7050982139d4c54d0f28acc5152eaae494097fb888615a5",
+      "metadata.json": "0bace2d1d080d68699352889c9ce9df552934153e65c00a87789f49ba216eadc",
+      "velocity.bin": "693cf26fef13b2e818ab380ed40e522d5ddbba6b9a28866fe8a39da73f014041",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run2": {
+      "event_records.bin": "8e4eba7fc0da5b6bd0d508e691b6b48324f7ee52a6ca6074b44111272b84a2b9",
+      "metadata.json": "812e2f2579cb08ce2906e9f7971e90125852e7303aadcfaf820c9db873e27246",
+      "velocity.bin": "c0b838fea9ea531b0c03e7d36623a9dab2c02a85645c333ff85b35d590d7c326",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run3": {
+      "event_records.bin": "210db58d77fa4a2cacb4fe35ee8ced284649f599ba7f890fbd955ad238451ec7",
+      "metadata.json": "749c4ded105d317c34c2ba51e98928cae6d9ce730b845505684264cca48e9624",
+      "velocity.bin": "731b34f0794180b78466981d3147612857228f5f5580e1bd5ed6bd6a282b8073",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run4": {
+      "event_records.bin": "37c468eebb80676d2595eb8642f40fdfe166aafdb688b7064e2f3a5248de4f42",
+      "metadata.json": "15570f9a1e44fb6b681b55b95d8a8f68b77e7053aae5607afaa41ff1fbbd65be",
+      "velocity.bin": "3e4660a8e9730119b822bc60baa2e29b43a9670faffd7677107e45e0394a404f",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run5": {
+      "event_records.bin": "3fbf56a8ae869eccdd5d6cab9e46f8755c0c7ab4fc24815e1ca737902d8274bf",
+      "metadata.json": "2daeba5956756d88f817783226643933055768ff51e8fafcf88cbbe2c2bf3d57",
+      "velocity.bin": "53c3061a57d59065fa6773fe8654408bfa62aa4aa7db4e8bfb92d27db48650bb",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run6": {
+      "event_records.bin": "d353b2984e8809c87c1fab56da2f10174795353f0d40abaa6339671e3e7b3b24",
+      "metadata.json": "0c6d9ffb5d416876e228c0b751e99e31e6dfa8f7bed0132be37cb6480131d6d3",
+      "velocity.bin": "750430d22640a792589c149f31fd78d845a36d9c553046c4b0948a05dd794258",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run7": {
+      "event_records.bin": "77c09171e7443699800fb13a646904f79c0dd06e1bd8a213c1308ae0e245e950",
+      "metadata.json": "d3e9764515d46a548a3b43bb654263a6b4773e795e7bbaf020fe16650c7db62a",
+      "velocity.bin": "1a2ffb730677c0789d4cbc41f2c84cb3a9c69dcb998c8312d734587d180dc416",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    },
+    "p045_run8": {
+      "event_records.bin": "bfcb9d3f6695f4e83eae353fc3d06d768351c6346dd24b329b5cf7d2c5352aed",
+      "metadata.json": "4b512f1a819fc71c1f7bf9badae914508ae5dd4ab9d442e9130a0e17accb8af0",
+      "velocity.bin": "07ea92b552d6d9e0a45a9ccaf15bc27ffb04ab6c0eb4688668c570c76eacc4e1",
+      "walker_ids.txt": "7c50363b0f5c186263877fe0ba5877137b0ad6e2167988e9b46e1753012343fa"
+    }
+  },
+  "results_sha256": "95788a1dffc4cd72220ebdd77c8e168fc50110eb318daca58dd02a817a0a8908",
+  "task": "T023_walker_centered_structural_renewal_return_memory"
+}
