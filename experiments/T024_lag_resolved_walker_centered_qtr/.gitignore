@@ -1,0 +1,4 @@
+/data/preflight_excluded/
+/work/
+__pycache__/
+/tests/__pycache__/

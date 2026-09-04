@@ -1,9 +1,12 @@
 # T024 — Lag-resolved walker-centred \(Q_{\rm tr}\)
 
-This directory contains only the Stage-A capability audit and a proposal for
-reviewer preregistration. It contains no new simulation, structural statistic,
-transport statistic, or outcome analysis.
+This directory contains the reviewer-frozen preregistration, passive
+fixed-origin recorder contract, structural-only reducer, response/score
+contracts, and the excluded technical-preflight protocol. It contains no T024
+production run, structural result, correlation result, MSD result, score, or
+scientific outcome.
 
-See `STAGE_A_CAPABILITY_AUDIT_AND_PREREGISTRATION_PROPOSAL.md` for the exact
-required fields, structural-only definition, run-level holdout, and frozen
-predictor/response map proposed for review.
+`PREREGISTRATION.md` is the authoritative frozen protocol. The Stage-A proposal
+is retained as historical context. `run_t024_preflight.sh` is refusal-gated and
+may create exactly one excluded technical record per prescribed ID; it must not
+be repurposed for reduction or production.

@@ -1,12 +1,12 @@
 # T024 progress
 
 TASK: T024_lag_resolved_walker_centered_qtr
-STATUS: REVIEW
+STATUS: RUNNING
 LAST UPDATE: 2026-09-04
-COMPLETED MILESTONES: Read-only schema/archive capability audit completed; reviewer-facing preregistration proposal drafted; factual T023 state/history and clean replay documentation added.
-CURRENT MILESTONE: Reviewer decision on the proposed structural definition, fixed data contract, and holdout gate.
-CURRENT NUMERICAL RESULT: None. No new structural or transport statistic was computed.
-BLOCKERS: Existing T023 records do not contain fixed-origin lag masks, an independent frozen-reference ensemble, or uninspected holdout runs.
-NEXT STEP: Reviewer may approve, revise, or reject the proposal before any recorder implementation, simulation, or response unblinding.
-GIT BRANCH: agent/physics-research-codex/t024-qtr-stage-a
-LATEST COMMIT: 8813afe46d5d14c42efc8c0ffea414e875cd13a3
+COMPLETED MILESTONES: Read-only Stage-A audit completed; reviewer-frozen scoring rule received; D001 baseline byte-invariance suite passed; passive fixed-origin recorder, schema/provenance, structural-only reducer, response/score contracts, and focused tests implemented.
+CURRENT MILESTONE: Commit/push the frozen implementation before the sole excluded technical preflight.
+CURRENT NUMERICAL RESULT: None. No T024 structural reduction, correlation, MSD, score, or scientific outcome has been computed or inspected.
+BLOCKERS: None. T024 production and response unblinding remain unauthorized.
+NEXT STEP: After the preflight commit is pushed, run exactly dynamic ID 100 and frozen ID 200 per occupancy; validate schema/bytes/hashes only; commit/push the resulting technical report.
+GIT BRANCH: agent/physics-research-codex/t024-recorder-preflight
+LATEST COMMIT: pending preflight implementation commit

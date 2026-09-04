@@ -40,18 +40,18 @@ class DynamicPBCTests(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.work)
 
-    def run_simulator(self, output, *extra):
+    def run_simulator(self, output, *extra, max_time=12):
         cmd = [
             str(self.binary), "--m", "10", "--p", "0.38", "--tau", "100",
-            "--gamma", "1", "--run", "1", "--max-time", "12",
+            "--gamma", "1", "--run", "1", "--max-time", str(max_time),
             "--n-particles", "8", "--runs-dir", str(output / "legacy"),
         ]
         subprocess.run(cmd + list(extra), check=True, capture_output=True, text=True)
 
-    def run_original(self, output):
+    def run_original(self, output, max_time=12):
         cmd = [
             str(self.original), "--m", "10", "--p", "0.38", "--tau", "100",
-            "--gamma", "1", "--run", "1", "--max-time", "12",
+            "--gamma", "1", "--run", "1", "--max-time", str(max_time),
             "--n-particles", "8", "--runs-dir", str(output),
         ]
         subprocess.run(cmd, check=True, capture_output=True, text=True)
@@ -122,6 +122,46 @@ class DynamicPBCTests(unittest.TestCase):
         )
         self.assertEqual(self.files_under(original_output), self.files_under(disabled_output / "legacy"))
         self.assertEqual(self.files_under(disabled_output / "legacy"), self.files_under(enabled_output / "legacy"))
+
+    def test_t024_fixed_origin_recorder_preserves_legacy_bytes_and_writes_complete_lag_blocks(self):
+        original_output = self.work / "t024-original"
+        enabled_output = self.work / "t024-enabled"
+        trajectory = enabled_output / "trajectory"
+        self.run_original(original_output, max_time=256)
+        self.run_simulator(
+            enabled_output, "--record-start", "1", "--record-length", "256",
+            "--record-walkers", "2", "--record-stride", "1",
+            "--trajectory-output", str(trajectory), "--record-fixed-origin-masks",
+            max_time=256,
+        )
+        self.assertEqual(self.files_under(original_output), self.files_under(enabled_output / "legacy"))
+        metadata = json.loads((trajectory / "metadata.json").read_text())
+        self.assertEqual(metadata["fixed_origin_schema_version"], "T024-fixed-origin-v1")
+        self.assertEqual(metadata["fixed_origin_horizon"], 256)
+        self.assertEqual(metadata["fixed_origin_array_shape"], [1, 2, 256])
+        self.assertEqual(metadata["fixed_origin_record_bytes"], 268)
+        raw = (trajectory / "fixed_origin_masks.bin").read_bytes()
+        self.assertEqual(len(raw), 2 * 268)
+        for offset in range(0, len(raw), 268):
+            origin_time, x, y = struct.unpack_from("<iii", raw, offset)
+            masks = raw[offset + 12:offset + 268]
+            self.assertEqual(origin_time, 0)
+            self.assertTrue(0 <= x < 10 and 0 <= y < 10)
+            self.assertTrue(all(mask <= 15 for mask in masks))
+
+    def test_t024_static_fixed_origin_lag_masks_are_constant(self):
+        output = self.work / "t024-static"
+        trajectory = output / "trajectory"
+        self.run_simulator(
+            output, "--static", "--record-start", "1", "--record-length", "256",
+            "--record-walkers", "2", "--record-stride", "1",
+            "--trajectory-output", str(trajectory), "--record-fixed-origin-masks",
+            max_time=256,
+        )
+        raw = (trajectory / "fixed_origin_masks.bin").read_bytes()
+        for offset in range(0, len(raw), 268):
+            masks = raw[offset + 12:offset + 268]
+            self.assertEqual(len(set(masks)), 1)
 
     def test_reader_reconstructs_coordinates_and_static_has_no_bond_attempts(self):
         output = self.work / "static"
