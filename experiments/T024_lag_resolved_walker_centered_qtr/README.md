@@ -44,3 +44,30 @@ bash experiments/T024_lag_resolved_walker_centered_qtr/run_t024_production.sh \
 The runner refuses a missing/wrong token and refuses to overwrite any existing
 raw packet, archive, or provenance manifest. Do not use it to rerun the four
 excluded preflight records or to produce any additional data.
+
+The completed blinded packet is durably archived at
+`data/t024_production_raw.tar.gz` with SHA-256
+`10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`.
+The archive contains the 36 record directories directly; the tracked
+`PRODUCTION_PROVENANCE.json` records the SHA-256 and byte count of each of its
+132 raw payload files. Neither artifact contains a structural reduction or a
+response outcome.
+
+To reproduce the raw-packet provenance check without unblinding it:
+
+```bash
+task_dir=experiments/T024_lag_resolved_walker_centered_qtr
+replay_dir=$(mktemp -d)
+mkdir "$replay_dir/production_raw"
+tar -xzf "$task_dir/data/t024_production_raw.tar.gz" -C "$replay_dir/production_raw"
+python3 "$task_dir/validate_t024_production.py" "$replay_dir/production_raw" \
+  --archive "$replay_dir/t024_production_raw.replayed.tar.gz" \
+  --output "$replay_dir/PRODUCTION_PROVENANCE.json"
+shasum -a 256 "$task_dir/data/t024_production_raw.tar.gz" \
+  "$replay_dir/t024_production_raw.replayed.tar.gz"
+```
+
+Both printed archive hashes must equal the SHA-256 above. The replay command is
+limited to metadata, byte-count, and SHA-256 validation; it must not be
+followed by any reducer or response inspection until independent review
+authorises unblinding.
