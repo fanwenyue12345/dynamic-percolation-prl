@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: None. No new structural or transport statistic was com
 BLOCKERS: Existing T023 records do not contain fixed-origin lag masks, an independent frozen-reference ensemble, or uninspected holdout runs.
 NEXT STEP: Reviewer may approve, revise, or reject the proposal before any recorder implementation, simulation, or response unblinding.
 GIT BRANCH: agent/physics-research-codex/t024-qtr-stage-a
-LATEST COMMIT: pending
+LATEST COMMIT: 8813afe46d5d14c42efc8c0ffea414e875cd13a3
