@@ -108,7 +108,8 @@ if [[ "$issue_key" != "$EXPECTED_ISSUE_KEY" ]]; then
   exit 4
 fi
 
-if [[ -z "$command_id" || ! "$command_id" =~ '^[A-Za-z0-9._:-]+$' ]]; then
+if [[ -z "$command_id" ]] || ! printf '%s' "$command_id" | \
+    /usr/bin/grep -Eq '^[A-Za-z0-9._:-]+$'; then
   log "ERROR invalid or empty command_id"
   exit 4
 fi
