@@ -43,3 +43,18 @@ records 301--306 at each occupancy. It freezes condition-specific `S_dev` and
 the equal-run `delta_m` values, with run-level contrasts and input hashes in
 `results/DEVELOPMENT_RESPONSE.json` and its provenance lock. It rejects an
 existing artifact and cannot select held-out or static archive members.
+
+## Authorised final response
+
+After independent acceptance of the held-out structural prediction lock, the
+final response reducer is the sole permitted velocity decoder:
+
+```bash
+python3 experiments/T025_event_rate_weighted_green_kubo_accounting/freeze_t025_final_response.py \
+  --execute-authorized-t025-final-response
+```
+
+It verifies the raw/development/structural hash chain, opens exactly the 24
+velocity payloads for dynamic held-out IDs 307--312 and static-reference IDs
+401--406 at both occupancies, preserves the frozen structural predictions, and
+refuses to overwrite `results/FINAL_RESPONSE.json` or its provenance.
