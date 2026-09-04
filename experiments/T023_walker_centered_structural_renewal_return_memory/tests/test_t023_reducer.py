@@ -1,7 +1,10 @@
 """Focused contracts for the frozen T023 event classification and reducer."""
 
 import importlib.util
+import json
 import pathlib
+import struct
+import tempfile
 import unittest
 
 
@@ -17,6 +20,36 @@ VALIDATOR_SPEC.loader.exec_module(VALIDATOR_MODULE)
 
 
 class T023ReducerTests(unittest.TestCase):
+    def test_production_packet_layout_and_loader_are_exact_and_deterministic(self):
+        self.assertEqual(
+            MODULE.production_packet_layout(),
+            tuple(f"p{label}_run{run_id}" for label in ("030", "045") for run_id in range(1, 9)),
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary) / "production_raw"
+            for name in MODULE.production_packet_layout():
+                label, run = name.split("_run")
+                directory = root / name
+                directory.mkdir(parents=True)
+                occupancy = 0.30 if label == "p030" else 0.45
+                (directory / "metadata.json").write_text(json.dumps({
+                    "run_id": int(run), "M": 100, "p": occupancy, "tau_bond": 50,
+                    "gamma": 1, "record_start": 513, "record_length": 2,
+                    "number_of_walkers_recorded": 1, "event_schema_version": "T023-event-v1",
+                    "event_record_bytes": 14,
+                }))
+                events = b"".join((
+                    struct.pack("<iiBiB", 0, 0, 1, 1, 2),
+                    struct.pack("<iiBiB", 0, 0, 1, 1, 1),
+                ))
+                (directory / "event_records.bin").write_bytes(events)
+                (directory / "velocity.bin").write_bytes(bytes((1, 0, 255, 0)))
+                (directory / "walker_ids.txt").write_text("0\n")
+            loaded = MODULE.load_production_records(root, steps=2, walkers=1)
+        self.assertEqual([packet["run_id"] for packet in loaded["p030"]], list(range(1, 9)))
+        self.assertEqual(loaded["p030"][0]["events"][0][0][2:], (1, 1, 2))
+        self.assertEqual(loaded["p045"][7]["velocities"][1][0], (-1, 0))
+
     def test_event_and_control_matching_uses_only_the_pre_event_mask(self):
         records = [
             (1, 1, 2),  # changed mask 1: event
