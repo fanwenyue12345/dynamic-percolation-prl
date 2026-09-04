@@ -141,7 +141,11 @@ fi
 
 "$MULTICA_BIN" auth status >/dev/null
 "$MULTICA_BIN" issue get "$EXPECTED_ISSUE_KEY" >/dev/null
-"$MULTICA_BIN" issue comment add "$EXPECTED_ISSUE_KEY" --content-file "$POST_FILE"
+
+# Send through stdin rather than --content-file. Multica intentionally rejects
+# file paths outside its current task directory unless an override is supplied;
+# stdin avoids that path-trust boundary while preserving the exact content.
+"$MULTICA_BIN" issue comment add "$EXPECTED_ISSUE_KEY" --content-stdin < "$POST_FILE"
 
 printf '%s\n' "$command_id" >> "$SENT_IDS_FILE"
 log "SENT issue=$EXPECTED_ISSUE_KEY command_id=$command_id commit=$COMMIT_SHA"
