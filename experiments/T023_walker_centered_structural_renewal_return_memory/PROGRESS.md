@@ -8,4 +8,4 @@ CURRENT NUMERICAL RESULT: Frozen disposition PASS. Reconstruction paired z is 1.
 BLOCKERS: None.
 NEXT STEP: Independent audit of the tracked production archive, raw hashes, frozen reduction, and scoped scientific conclusion. No additional production is authorized.
 GIT BRANCH: agent/physics-research-codex/be0817d73734
-LATEST COMMIT: production-output checkpoint pending commit
+LATEST COMMIT: 8215fcf3903429340b4ac77cf376ed9bf267ccbd (immutable production archive and frozen outputs)
