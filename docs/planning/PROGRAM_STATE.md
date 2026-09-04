@@ -27,6 +27,43 @@ Before a Gate-2 claim can be evaluated, the task must pre-register:
 
 The frozen-network and dynamic controls remain controls rather than asymptotic transport claims. No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been validated.
 
+### T022 fixed-clock control — completed, INCONCLUSIVE
+
+T022 tested the minimum fixed-clock control for the candidate local
+transition-kernel-persistence bridge: at fixed \(M=100\), \(\gamma=1\), and
+\(\tau_{\rm bond}=50\), it compared static and renewing networks at only
+\(p=0.30,0.45\), with eight independent runs per condition. The immutable
+32-record raw archive is committed and independently verified; a clean
+reduction reproduces the committed results exactly. All four finite-horizon
+Green--Kubo/MSD reconstruction checks pass (\(|z|\leq2\)), but the two
+preregistered joint anti-ordering fractions are both \(0.6395\), between the
+PASS threshold \(0.80\) and falsification threshold \(0.20\).
+
+**Disposition:** T022 neither establishes nor falsifies the proposed
+fixed-clock structural-memory \(\to\) transport-release relation. It does not
+remove the common-clock ambiguity, and it supplies no basis for a
+mechanism-level PRL claim, a flexible-kernel extension, or a post-hoc parameter
+addition. The one authorized discrimination test is exhausted. The program is
+at a human research-direction gate before any further scientific task.
+
+### T023 walker-centred discrimination — preregistered after the human decision
+
+The researcher has retained the PRL mechanism target and authorised one
+physically distinct Gate-2 test. The Stage-A audit verified that T010, T022,
+and D001 records lack the joint same-step data required to label a tagged
+walker's local transition-kernel change; no existing trajectory may be replayed
+to fabricate that label. T023 therefore requires only a passive recorder,
+whose source-invariance gate is byte-identical legacy output against D001's
+reference simulator.
+
+The frozen primary event is a change of the tagged walker's pre-move 4-bit
+local transition mask across an unchanged renewal step. Its matched control is
+an attempted renewal with the same pre-event mask but no local mask change.
+The primary response is the finite-horizon Green--Kubo-weighted future return
+budget; the outer uncertainty unit is an independent run. T023 has not yet
+produced a scientific result. Its preflight and production scope are fixed in
+`experiments/T023_walker_centered_structural_renewal_return_memory/PREREGISTRATION.md`.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

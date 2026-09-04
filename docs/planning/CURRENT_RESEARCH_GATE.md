@@ -36,6 +36,29 @@ The current working hypothesis is:
 
 This hypothesis is **not yet validated**.
 
+## Gate 2 disposition — T023 authorised and preregistered
+
+T022 was the sole authorized fixed-clock local-transition-kernel-persistence
+control. Its raw archive, manifest, and deterministic reducer have been
+independently verified. The reconstruction controls passed, but both
+preregistered anti-ordering fractions were \(0.6395\), which is neither PASS
+(\(\geq0.80\)) nor falsification (\(\leq0.20\)). Thus the candidate
+structural-to-transport bridge is **INCONCLUSIVE**. It is not a mechanism
+confirmation, and it is not a falsification of the candidate.
+
+The researcher has authorised exactly one physically distinct follow-up:
+**T023 — Walker-Centred Structural-Renewal / Return-Memory Discrimination**.
+Its Stage-A audit established that existing records cannot reconstruct the
+event; a passive, source-invariant event recorder is therefore necessary. The
+frozen design is at
+`experiments/T023_walker_centered_structural_renewal_return_memory/PREREGISTRATION.md`.
+It permits only `M=100`, `gamma=1`, `tau_bond=50`, and `p=0.30,0.45`, and tests
+whether a tagged walker's pre-move local transition mask changes across renewal
+predict a less-negative future return-memory budget than matched
+attempted-but-unchanged controls. No T022 extension, extra parameter,
+alternative matching scheme, flexible kernel, or manuscript consolidation is
+authorised.
+
 ## Manuscript-level target mechanism chain
 
 The whole Paper-II story should be kept organized around the following causal chain:
