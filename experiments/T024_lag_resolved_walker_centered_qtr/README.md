@@ -71,3 +71,28 @@ Both printed archive hashes must equal the SHA-256 above. The replay command is
 limited to metadata, byte-count, and SHA-256 validation; it must not be
 followed by any reducer or response inspection until independent review
 authorises unblinding.
+
+## Authorised one-shot held-out reduction
+
+After independent provenance authorisation, the sole reduction entry point is
+`reduce_t024_heldout.py`. Before it extracts any response payload, the wrapper
+requires the frozen archive byte count/SHA-256 and the tracked production
+provenance byte count/SHA-256 to match their immutable values. It then extracts,
+hash-checks, and reduces only dynamic IDs 107--112 and frozen-reference IDs
+201--206 at each occupancy. Dynamic development IDs 101--106 are not an
+allowlisted record and must not be extracted, decoded, or reduced.
+
+The wrapper refuses a missing authorisation flag and refuses if either result
+output already exists, thereby preventing a second reduction in the same
+checkout. Its fixed command is:
+
+```bash
+python3 experiments/T024_lag_resolved_walker_centered_qtr/reduce_t024_heldout.py \
+  --execute-authorized-t024-heldout-reduction
+```
+
+It writes only the preregistered run-level structural/correlation/MSD
+quantities, frozen bootstrap score, disposition, and reduction provenance to
+`results/`. It reuses `reduce_t024_structural.py`, the validated velocity-only
+finite-horizon functions from T023, and `response_score_contracts.py` without
+changing those definitions.
