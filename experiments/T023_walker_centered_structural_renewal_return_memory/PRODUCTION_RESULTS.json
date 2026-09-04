@@ -1,0 +1,167 @@
+{
+  "bootstrap_seed": 20260904,
+  "bootstraps": 2000,
+  "conditions": {
+    "p030": {
+      "eligible_run_count": 8,
+      "reconstruction": {
+        "direct_msd_horizon_mean_outer_run": 18.23545188556567,
+        "direct_msd_horizon_sem_outer_run": 0.2911346585934473,
+        "green_kubo_msd_horizon_mean_outer_run": 18.06233269604423,
+        "green_kubo_msd_horizon_sem_outer_run": 0.3129080501511093,
+        "paired_reconstruction_z": 1.099672452149814
+      },
+      "run_level_delta_b": [
+        {
+          "delta_b": 26.872625163723285,
+          "run_id": 1
+        },
+        {
+          "delta_b": 14.477149790545752,
+          "run_id": 2
+        },
+        {
+          "delta_b": 25.103348369882553,
+          "run_id": 3
+        },
+        {
+          "delta_b": 66.06313920964803,
+          "run_id": 4
+        },
+        {
+          "delta_b": 17.307289803808345,
+          "run_id": 5
+        },
+        {
+          "delta_b": 65.72376066463559,
+          "run_id": 6
+        },
+        {
+          "delta_b": 43.89170848889077,
+          "run_id": 7
+        },
+        {
+          "delta_b": 57.05252402424057,
+          "run_id": 8
+        }
+      ],
+      "secondary_direct_contrast": [
+        {
+          "delta_r": 0.3491362113354981,
+          "run_id": 1
+        },
+        {
+          "delta_r": -0.27294475862682077,
+          "run_id": 2
+        },
+        {
+          "delta_r": 0.19795266069181494,
+          "run_id": 3
+        },
+        {
+          "delta_r": -0.7817914248357916,
+          "run_id": 4
+        },
+        {
+          "delta_r": -0.7378641310600678,
+          "run_id": 5
+        },
+        {
+          "delta_r": 0.8043716182564218,
+          "run_id": 6
+        },
+        {
+          "delta_r": -0.24664602762635823,
+          "run_id": 7
+        },
+        {
+          "delta_r": 0.34824855846726877,
+          "run_id": 8
+        }
+      ]
+    },
+    "p045": {
+      "eligible_run_count": 8,
+      "reconstruction": {
+        "direct_msd_horizon_mean_outer_run": 55.86184624918726,
+        "direct_msd_horizon_sem_outer_run": 1.146035397166951,
+        "green_kubo_msd_horizon_mean_outer_run": 55.80793043246648,
+        "green_kubo_msd_horizon_sem_outer_run": 1.0081860386648906,
+        "paired_reconstruction_z": 0.14689589086670088
+      },
+      "run_level_delta_b": [
+        {
+          "delta_b": 80.76127718693948,
+          "run_id": 1
+        },
+        {
+          "delta_b": 66.33193109974334,
+          "run_id": 2
+        },
+        {
+          "delta_b": 15.633900828989823,
+          "run_id": 3
+        },
+        {
+          "delta_b": 73.80395992837822,
+          "run_id": 4
+        },
+        {
+          "delta_b": 55.46403226941652,
+          "run_id": 5
+        },
+        {
+          "delta_b": 43.77404979927596,
+          "run_id": 6
+        },
+        {
+          "delta_b": 28.55518632122329,
+          "run_id": 7
+        },
+        {
+          "delta_b": 64.03084700312345,
+          "run_id": 8
+        }
+      ],
+      "secondary_direct_contrast": [
+        {
+          "delta_r": -0.5188079035520232,
+          "run_id": 1
+        },
+        {
+          "delta_r": 0.5238664063299368,
+          "run_id": 2
+        },
+        {
+          "delta_r": 0.07523332671123484,
+          "run_id": 3
+        },
+        {
+          "delta_r": -0.187357136750947,
+          "run_id": 4
+        },
+        {
+          "delta_r": 0.6946933337002363,
+          "run_id": 5
+        },
+        {
+          "delta_r": 0.572587082288301,
+          "run_id": 6
+        },
+        {
+          "delta_r": -0.3736371342802087,
+          "run_id": 7
+        },
+        {
+          "delta_r": 0.8602637008216405,
+          "run_id": 8
+        }
+      ]
+    }
+  },
+  "disposition": "PASS",
+  "horizon": 256,
+  "joint_positive_bootstrap_fraction": 1.0,
+  "scope": "frozen production packet only",
+  "task": "T023_walker_centered_structural_renewal_return_memory"
+}
