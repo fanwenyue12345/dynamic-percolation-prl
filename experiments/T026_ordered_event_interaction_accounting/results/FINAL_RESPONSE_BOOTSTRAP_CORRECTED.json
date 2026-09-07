@@ -1,0 +1,31 @@
+{
+  "bootstrap": {
+    "control_lower": -0.16029281495213232,
+    "explained_lower": -0.16385668301439482,
+    "explained_upper": 0.28034656619911025,
+    "immediate_z": 6.055872338705843,
+    "pair_z": 4.791082734668371,
+    "support": true,
+    "technical": true,
+    "valid_draws": 2000
+  },
+  "disposition": "INCONCLUSIVE",
+  "invalid_draws": 0,
+  "phase": "corrected_three_population_bootstrap",
+  "prior_response_bytes_unchanged": true,
+  "residuals": {
+    "ctl": {
+      "mean": 16.7868074311965,
+      "z": 4.82889634517541
+    },
+    "imm": {
+      "mean": 17.2232749119899,
+      "z": 6.055872338705843
+    },
+    "pair": {
+      "mean": 16.776110654710337,
+      "z": 4.791082734668371
+    }
+  },
+  "supersedes": "FINAL_RESPONSE.json for uncertainty only"
+}
