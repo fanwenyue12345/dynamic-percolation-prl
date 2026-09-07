@@ -92,14 +92,31 @@ correlation estimator use different finite-record origin windows. In addition,
 the final 2,000-draw bootstrap fixes \(P[r]\) instead of resampling
 development IDs and recomputing \(\delta[m]\) and \(P[r]\), contrary to the
 preregistration. Its residual z-scores therefore do not support a
-preregistered physical PASS or FAIL.
+preregistered physical PASS or FAIL. A separately versioned T025-C correction
+has now repaired those technical defects on the already inspected packet: it
+uses the three-population nested bootstrap and exact matched-window
+displacement-square identity, with all 2,000 draws valid at both occupancies
+and a maximum identity residual of \(2.132\times10^{-14}\). The original T025
+disposition remains **INCONCLUSIVE**; T025-C is a qualified reanalysis, not a
+new blind test.
+
+Its substantive qualified result is p-dependent. The immediate event predictor
+is compatible with the signed return budget at \(p=0.30\)
+(\(\Delta B-P=2.12629\), \(z=0.294\)), but it leaves a positive \(p=0.45\)
+signed-return residual of \(26.51376\) (\(z=5.257\), same sign in every draw).
+The separately reported \(H\Delta C_{\rm window}(0)\) is measured input, not
+part of the original event-only predictor; its auxiliary use must not be
+called an event-accounting PASS.
 
 **Current status:** no new scientific task is authorised. A human
-research-direction decision is required before any further work. No further
-physically motivated test is justified until the human decides whether a
-separately versioned technical-validation protocol is warranted. Do not rerun
-T025, change its threshold or estimator, add data/conditions/horizons, alter
-matching or event classes, add fits, introduce a mode-resolved model, or begin
+research-direction decision is required before any further work. A next
+physical hypothesis is justified only if a general closure remains the target:
+correlated walker-local mask-change history over the return window may supply
+the missing \(p=0.45\) signed return memory. Its one added physical degree of
+freedom is local event history (for example, time since a preceding mask
+change), not an amplitude, intercept, mode model, or changed matching rule.
+Do not launch it automatically; do not rerun the frozen original T025,
+add data/conditions/horizons, alter matching/event classes, add fits, or begin
 major manuscript consolidation.
 
 ## Manuscript-level target mechanism chain
@@ -196,12 +213,12 @@ C_{\rm dyn}(\ell)\simeq Q_{\rm tr}(\ell)C_{\rm fr}(\ell).
 \]
 
 It succeeds only as a relative, held-out correlation-curve predictor and fails
-as a full signed-Green--Kubo/MSD closure. T025 does not repair or supersede
-that limit: its event rate times average immediate event response has not been
-validated as a global Green--Kubo/MSD accounting closure. This may omit the
-instantaneous term and path-/history-conditioned return correlations, but the
-frozen technical issue prevents assigning a quantitative physical residual.
-`D_infty` remains untested.
+as a full signed-Green--Kubo/MSD closure. T025-C resolves the earlier technical
+ambiguity but not the physics gap: its immediate event response is compatible
+with \(p=0.30\)'s signed return budget and insufficient at \(p=0.45\). It
+therefore cannot serve as a general closure. The remaining candidate is
+path-/history-conditioned return memory, which requires a fresh human-authorised
+test; `D_infty` remains untested.
 
 ## Escape is a separate cross-check
 

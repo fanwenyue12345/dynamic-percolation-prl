@@ -180,6 +180,45 @@ return-memory contributions. No manuscript mechanism claim, quantitative
 failure claim, or successor test is authorised. A human decision is required
 before any separately versioned technical-validation or physical follow-up.
 
+### T025-C separately versioned technical correction — technical PASS; qualified reanalysis
+
+The human-authorised correction at `9bd2b652ca4f34542c88b68007551df6e69269d3`
+is directly based on this reviewed state and adds only
+`experiments/T025_technical_correction_spec/`. It preserves every original
+T025 raw/result artifact and SHA-256. Its separate reducer verifies those four
+source hashes, performs the originally specified 2,000-draw independent
+development/held-out/static run bootstrap, and reconstructs the finite-record
+MSD from matched displacement windows. All 2,000 draws are valid at both
+occupancies; the maximum per-run direct-versus-matched reconstruction residual
+is \(2.132\times10^{-14}\). The 12 correction tests and the 17 original T025
+tests pass.
+
+This resolves the two technical defects, but it is a **corrected reanalysis of
+already inspected data**, not a new pristine held-out experiment. The original
+T025 disposition remains INCONCLUSIVE. The qualified corrected accounting is:
+
+| occupancy | \(H\Delta C_{\rm window}(0)\) | \(\Delta B\) | \(P\) | \(\Delta B-P\) | conclusion |
+| --- | ---: | ---: | ---: | ---: | --- |
+| \(p=0.30\) | 11.33644 | 3.72818 | 1.60189 | 2.12629, \(z=0.294\) | immediate event prediction is compatible with the signed return budget, not established as a closure |
+| \(p=0.45\) | 3.11494 | 27.88394 | 1.37018 | 26.51376, \(z=5.257\), same sign in all draws | immediate event prediction is insufficient for the signed return budget |
+
+The direct-MSD residuals are larger because the event-only predictor excludes
+the measured instantaneous contribution. Adding that contribution is reported
+only as the labelled auxiliary comparison
+\(\Delta M-[H\Delta C_{\rm window}(0)+P]\); it equals \(\Delta B-P\) by the
+matched-window identity and is not an augmented event-only PASS. Thus T025-C
+does not establish a general event-rate-weighted Green--Kubo/MSD closure across
+the two occupancies. It strengthens the conclusion that an immediate local
+event response alone misses a large \(p=0.45\) return-memory contribution.
+
+**Next decision:** no new physical task is authorised. If the program is to
+seek a general closure, a single bounded next hypothesis is that correlated
+sequences of walker-local mask changes, rather than isolated immediate events,
+carry the missing signed return budget. The added physical degree of freedom
+would be the local renewal-event history over the return window (for example,
+time since the preceding changed-mask event). This proposal requires a new
+human decision and must not be launched automatically.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

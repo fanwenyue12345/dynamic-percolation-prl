@@ -207,3 +207,44 @@ Do not delete previous decisions when the research direction changes.
 - **PRL implication:** T025 cannot enter the manuscript as quantitative
   closure evidence or as a definitive negative mechanism result. The strongest
   justified result remains T023's local, finite-horizon association.
+
+## 2026-09-07 — T025-C technical correction resolves the estimator and nested-bootstrap defects
+
+- **Related task ID:** T025-C / WENY-17.
+- **Previous hypothesis:** The original T025 technical qualification prevented
+  the immediate event-rate-weighted predictor from being interpreted either as
+  an adequate return-budget account or as a quantitative failure, because the
+  bootstrap held \(P[r]\) fixed and the direct/MSD reconstruction used unequal
+  finite-record weights.
+- **New evidence:** The separately versioned correction is rooted directly at
+  reviewed commit `71b68b9` and leaves the original T025 directory unchanged.
+  Its source-hash audit reproduces all four frozen T025 hashes. It uses the
+  prescribed three-population 2,000-draw resampling and exact matched-window
+  displacement-square identity; all draws are valid and the maximum
+  run-level identity residual is \(2.132\times10^{-14}\). Independent checks
+  pass for 12 correction contracts and 17 original T025 contracts. At
+  \(p=0.30\), \(\Delta B-P=2.12629\) with \(z=0.294\); at \(p=0.45\),
+  \(\Delta B-P=26.51376\) with \(z=5.257\) and a positive residual in every
+  retained draw. The corresponding direct-MSD residuals contain the separately
+  measured instantaneous term and are not relabelled as event-only prediction.
+- **Interpretation:** The implementation errors changed the technical status,
+  not the original data, event label, matching, predictor, or physical model.
+  The corrected packet analysis makes the \(p=0.45\) immediate-event deficit
+  quantitatively robust, while \(p=0.30\) remains statistically compatible
+  with the signed return budget. Therefore the immediate event-rate-weighted
+  predictor is not a general accounting closure over both occupancies.
+- **Decision:** Record T025-C as a technical PASS and a qualified reanalysis
+  of already inspected data. Preserve the original T025 **INCONCLUSIVE**
+  disposition and its blind artifacts unchanged; do not convert T025-C into a
+  pristine held-out PASS or a global preregistered FAIL.
+- **New direction:** A further physical hypothesis is needed only if the
+  project continues to seek a general quantitative closure. The sole bounded
+  candidate is that a walker-local renewal-event history over the return window
+  controls the missing \(p=0.45\) signed return memory. This adds one physical
+  degree of freedom—the time/history of prior changed-mask events—rather than
+  a fit or a new global mode model. Human authorisation is required before any
+  such task.
+- **PRL implication:** T023's local finite-horizon association remains
+  supported. T025-C provides a technically valid, qualified constraint that
+  immediate event accounting is inadequate at \(p=0.45\), but it does not
+  establish causal uniqueness, a universal closure, or \(D_\infty\).
