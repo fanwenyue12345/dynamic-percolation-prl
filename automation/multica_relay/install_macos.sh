@@ -5,7 +5,7 @@ LABEL="ai.openai.multica-command-relay"
 ISSUE_KEY="WENY-17"
 REMOTE_NAME="origin"
 RELAY_BRANCH="automation/multica-command-relay"
-REMOTE_URL="https://github.com/fanwenyue12345/dynamic-percolation-prl.git"
+REMOTE_URL="git@github.com:fanwenyue12345/dynamic-percolation-prl.git"
 RELAY_REPO_DIR="$HOME/.local/share/multica-command-relay/repo"
 INSTALL_DIR="$HOME/.local/libexec/multica-command-relay"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/multica-command-relay"
@@ -36,7 +36,9 @@ MULTICA_BIN="$(command -v multica || true)"
 mkdir -p "${RELAY_REPO_DIR:h}" "$INSTALL_DIR" "$STATE_DIR" "$PLIST_DIR"
 
 # Keep a tiny dedicated checkout under ~/.local/share. launchd can read this
-# location without needing Desktop/Documents privacy permission.
+# location without needing Desktop/Documents privacy permission. Use the same
+# SSH transport as the research repository so the relay does not depend on
+# direct HTTPS access to github.com:443.
 if [[ -d "$RELAY_REPO_DIR/.git" ]]; then
   /usr/bin/git -C "$RELAY_REPO_DIR" remote set-url "$REMOTE_NAME" "$REMOTE_URL"
 else
@@ -141,6 +143,7 @@ MULTICA_RELAY_ISSUE_KEY="$ISSUE_KEY" \
 printf '\nMultica command relay installed.\n'
 printf 'Issue: %s\n' "$ISSUE_KEY"
 printf 'Relay checkout: %s\n' "$RELAY_REPO_DIR"
+printf 'Git transport: SSH\n'
 printf 'Branch: %s\n' "$RELAY_BRANCH"
 printf 'Polling interval: 30 seconds\n'
 printf 'Log: %s\n' "$STATE_DIR/relay.log"
