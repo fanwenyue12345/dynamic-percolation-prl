@@ -2,8 +2,27 @@
 
 **工作文件类型：** Codex 执行用研究 TODO / 理论推导提纲 / 验收标准  
 **适用项目：** 第二篇文章 *From Static Cluster Geometry to Dynamic Escape in Renewing Percolation Networks*  
-**版本：** 2026-08-31  
-**状态：** 研究计划。本文列出的“发现”均先作为待检验假设，只有通过数值、误差分析和模型对照后才能写成论文结论。
+**版本：** 2026-09-07（保留 2026-08-31 历史路线）
+**状态：** 历史路线与当前研究边界并存。本文列出的“发现”均先作为待检验假设，只有通过数值、误差分析和模型对照后才能写成论文结论。
+
+## 当前授权边界（2026-09-07；优先于下文的历史性广泛 TODO）
+
+- 新的生产研究限定为 \(0.30\leq p\leq0.50\)。本阶段不得在
+  \(p>0.50\) 新开生产任务，也不得进行穷举参数扫描；区间外已有参考结果
+  必须保留。小型解析 benchmark 与单元测试不受此生产范围限制。
+- 当前目标是：在有明确物理前提、适用域与失效边界的子区域内，建立
+  `network renewal → structural-memory change → signed return-correlation
+  change → dynamic MSD` 的独立预测。它不要求同一公式同时覆盖所有
+  \(p\)、\(\tau_{\rm bond}\)、系统大小与时间尺度。
+- 不得只挑选成功点；但一个在其预先说明的物理子域内有效的结果，不能仅因在
+  子域外失效而被否定。若方法或子域由已检查数据选择，后续确认必须使用未参与
+  选择的新数据。
+- \(p=0.50\) 仅保留为未来临界端点测试；若研究有限 PBC 临界体系，必须分别
+  报告 non-wrapping clusters、wrapping clusters 与 full ensemble，不能把有限
+  团簇 plateau 公式强加到不适用的 ensemble。
+- \(Q_{\rm tr}\) 是候选描述工具，不是必须靠附加参数、振幅或截距“救活”的公式。
+  大范围参数覆盖、普适标度、规则变体、完整 \(D_\infty\) 证明等，下文历史 TODO
+  中出现时均为条件性的 strengthening / future objectives，而非当前同时必需条件。
 
 ---
 
@@ -37,7 +56,7 @@ $$
 
 ### PRL Go / No-Go 总判据
 
-只有同时达到以下结果，才建议把文章按 PRL 主线组织：
+下列项目保留为较强 PRL 主线的长期检验清单，而非当前同时必须满足的门槛：
 
 - [ ] 不使用自由的长时线性项，也能预测整条动态 MSD；
 - [ ] 预测的 $D_{\rm pred}$ 与直接长时斜率 $D_\infty$ 在误差内一致；
@@ -46,7 +65,7 @@ $$
 - [ ] 至少对一种更新规则或 walker 规则的变体仍然成立；
 - [ ] 明确超越已有的 dynamical percolation crossover / red-bond 标度工作，而不是重复“更新恢复扩散”。
 
-若只完成团簇事件、Jaccard、逃逸效率和 $D_{\rm esc}\simeq D_\infty$，但没有完整输运预测，文章依然有价值，但更稳妥的目标是较强 PRE、JCP 或 Communications Physics。
+若只完成团簇事件、Jaccard、逃逸效率和 $D_{\rm esc}\simeq D_\infty$，但没有完整输运预测，文章仍应按当时证据重新评估；这不是在当前阶段自动降低 PRL 目标的决定。
 
 ---
 

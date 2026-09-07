@@ -1,6 +1,6 @@
 # Current Research Gate — Dynamic Percolation Paper II
 
-Last updated: 2026-09-04
+Last updated: 2026-09-07
 
 This is the short synchronization file for any new Codex / Multica / reviewer task.
 
@@ -35,6 +35,32 @@ The current working hypothesis is:
 > Renewal may restore diffusion because it changes the return-correlation budget that produces localization on a frozen finite cluster. In particular, dynamic renewal may prevent the negative frozen return memory from completing its cancellation of the instantaneous step variance.
 
 This hypothesis is **not yet validated**.
+
+## Human-fixed current research scope — 2026-09-07
+
+The authorised production-research range is \(0.30\leq p\leq0.50\). Do not
+undertake a new production study above \(p=0.50\), an exhaustive parameter
+scan, or a new task merely to make one closure work everywhere. Existing
+reference results outside this range remain preserved; small analytical
+benchmarks and unit tests remain permitted.
+
+The scope is a boundary, not an all-parameter success requirement. A
+prediction may be scientifically useful in a physically motivated subregion if
+its assumptions, domain, and failure boundary are stated, provided that the
+selection is not post-hoc cherry-picking. If already inspected data select a
+method or domain, its confirmation must use data that did not participate in
+that selection. \(p=0.50\) remains a possible future critical-endpoint check,
+not part of T025-C or an automatically authorised successor. For near-critical
+finite periodic systems, report wrapping clusters, non-wrapping clusters, and
+the full ensemble separately; do not impose a finite-cluster plateau formula
+on an ensemble where it is inapplicable.
+
+The retained target is the mechanism chain: network renewal
+\(\to\) transport-relevant structural-memory change
+\(\to\) signed-return-correlation cancellation change
+\(\to\) dynamic-MSD prediction within an explicitly justified domain.
+\(Q_{\rm tr}\) is a candidate descriptive tool, not a formula that must be
+rescued with fitted parameters.
 
 ## Gate 2 disposition — T023 PASS; T024 and T025 closures INCONCLUSIVE
 
@@ -108,15 +134,16 @@ The separately reported \(H\Delta C_{\rm window}(0)\) is measured input, not
 part of the original event-only predictor; its auxiliary use must not be
 called an event-accounting PASS.
 
-**Current status:** no new scientific task is authorised. A human
-research-direction decision is required before any further work. A next
-physical hypothesis is justified only if a general closure remains the target:
-correlated walker-local mask-change history over the return window may supply
-the missing \(p=0.45\) signed return memory. Its one added physical degree of
-freedom is local event history (for example, time since a preceding mask
-change), not an amplitude, intercept, mode model, or changed matching rule.
-Do not launch it automatically; do not rerun the frozen original T025,
-add data/conditions/horizons, alter matching/event classes, add fits, or begin
+**Current status:** the human-authorised T025-C technical correction is
+complete; no further physical task is authorised automatically. A next
+physical hypothesis is justified only if a quantitative closure remains the
+target: correlated walker-local mask-change history over the return window may
+supply the missing \(p=0.45\) signed return memory. Its one added physical
+degree of freedom is local event history (for example, time since a preceding
+mask change), not an amplitude, intercept, mode model, or changed matching
+rule. A future confirmation must be preregistered and use data independent of
+any packet used to select this candidate or its working domain. Do not rerun
+the frozen original T025, add fits, alter matching/event classes, or begin
 major manuscript consolidation.
 
 ## Manuscript-level target mechanism chain

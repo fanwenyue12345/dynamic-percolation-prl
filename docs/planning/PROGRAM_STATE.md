@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-04
+Last updated: 2026-09-07
 
 ## Validated foundations
 
@@ -34,6 +34,26 @@ transport claims. No Jaccard, escape, asymptotic diffusion coefficient, or
 general memory-filter prediction has been validated. T024 gives a bounded
 held-out correlation-prediction result for its walker-centred \(Q_{\rm tr}\),
 not a validated finite-horizon MSD closure.
+
+### Human-fixed current scope — 2026-09-07
+
+New production research is bounded to \(0.30\leq p\leq0.50\). This preserves
+all existing reference results outside the interval but forbids new production
+above \(p=0.50\) and exhaustive scans at this stage. \(p=0.50\) may later be
+used as a critical-endpoint test, but is not part of T025-C. Necessary
+analytical benchmarks and unit tests are outside this production restriction.
+
+The target is a correct, independent prediction in an explicitly justified
+physical domain—not a universal formula at every occupancy, renewal rate, and
+time scale. A domain selected after inspection must be confirmed on independent
+data, and a failure outside a stated domain does not invalidate a result inside
+it. Conversely, a result cannot be retrospectively restricted to successful
+points without a physical justification. Near criticality in finite periodic
+systems, non-wrapping clusters, wrapping clusters, and the full ensemble must
+remain distinct. The core chain remains renewal \(\to\) structural-memory
+change \(\to\) signed return-correlation change \(\to\) dynamic MSD; no fitted
+amplitude, intercept, or added model is authorised to rescue \(Q_{\rm tr}\) or
+the immediate-event closure.
 
 ### T022 fixed-clock control — completed, INCONCLUSIVE
 
@@ -211,13 +231,16 @@ does not establish a general event-rate-weighted Green--Kubo/MSD closure across
 the two occupancies. It strengthens the conclusion that an immediate local
 event response alone misses a large \(p=0.45\) return-memory contribution.
 
-**Next decision:** no new physical task is authorised. If the program is to
-seek a general closure, a single bounded next hypothesis is that correlated
-sequences of walker-local mask changes, rather than isolated immediate events,
-carry the missing signed return budget. The added physical degree of freedom
-would be the local renewal-event history over the return window (for example,
-time since the preceding changed-mask event). This proposal requires a new
-human decision and must not be launched automatically.
+**Next decision:** no new physical task is authorised automatically. If the
+program is to seek a quantitative closure in a justified working domain, the
+sole bounded candidate is that correlated sequences of walker-local mask
+changes, rather than isolated immediate events, carry the missing signed
+return budget. The added physical degree of freedom would be the local
+renewal-event history over the return window (for example, time since the
+preceding changed-mask event). Because the existing packet identifies this
+candidate and its likely \(p=0.45\) working region, a confirmation requires a
+new, independent preregistered packet within the fixed range. This proposal
+requires a human decision and must not be launched automatically.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 

@@ -248,3 +248,34 @@ Do not delete previous decisions when the research direction changes.
   supported. T025-C provides a technically valid, qualified constraint that
   immediate event accounting is inadequate at \(p=0.45\), but it does not
   establish causal uniqueness, a universal closure, or \(D_\infty\).
+
+## 2026-09-07 — Human decision fixes the bounded core-research scope
+
+- **Related task ID:** Program scope / WENY-17.
+- **Previous planning risk:** Older roadmap language could be read as requiring
+  simultaneous all-occupancy, all-time, renewal-rate, system-size, and model-
+  variant success before a defensible mechanism result could be retained.
+- **Decision:** New production research is restricted to
+  \(0.30\leq p\leq0.50\); do not add a study above \(p=0.50\) or conduct an
+  exhaustive scan. Preserve references outside this interval. \(p=0.50\) is
+  a possible future critical endpoint, not part of the completed T025-C
+  correction. In finite periodic critical work, distinguish non-wrapping,
+  wrapping, and full ensembles rather than applying a finite-cluster plateau
+  formula indiscriminately.
+- **Interpretation:** The objective remains the independently predictive chain
+  renewal \(\to\) transport-relevant structural memory \(\to\) signed return
+  correlations \(\to\) dynamic MSD in a physically justified domain. A
+  domain-limited theory is admissible when its assumptions and failure boundary
+  are explicit; it cannot be selected by post-hoc success alone. A future
+  confirmation must use data independent of the packet that selected a method
+  or domain. \(Q_{\rm tr}\) remains a candidate descriptor, not a target to be
+  defended with added fitted parameters.
+- **Conditional future objectives:** Broad parameter coverage, all-time
+  validity, universal scaling, microscopic-rule variants, and a \(p=0.50\)
+  endpoint are conditional strengthening or future objectives. They are not
+  simultaneous prerequisites for retaining a narrower validated result, and
+  this entry does not alter any historical task criterion or outcome.
+- **Next decision:** The completed T025-C reanalysis leaves one candidate,
+  not an automatically launched task: independently test whether
+  walker-local renewal-event history predicts the robust \(p=0.45\) signed
+  return residual in a preregistered new packet within the fixed scope.
