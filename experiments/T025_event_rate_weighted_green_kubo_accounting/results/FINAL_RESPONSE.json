@@ -1,0 +1,307 @@
+{
+  "access_scope": "dynamic-held-out IDs 307--312 velocity.bin and static-reference IDs 401--406 velocity.bin only",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20260904,
+  "conditions": {
+    "p030": {
+      "DeltaB": 3.591636866059787,
+      "DeltaC0": 0.04434967041015625,
+      "DeltaM": 15.060949013870829,
+      "bootstrap": {
+        "draws": 2000,
+        "residual_B": {
+          "mean": 1.7902853233111913,
+          "same_signed_fraction": 0.5955,
+          "sd": 7.125728874865695,
+          "sign": 1,
+          "z": 0.2512424138990181
+        },
+        "residual_M": {
+          "mean": 13.462535902391169,
+          "same_signed_fraction": 1.0,
+          "sd": 0.5589431235653403,
+          "sign": 1,
+          "z": 24.08569912537336
+        },
+        "seed": 20260904,
+        "valid_draws": 2000
+      },
+      "coverage_pass": true,
+      "dynamic_reconstruction_z": 0.148769693241715,
+      "green_kubo_identity_residual": 0.11579652281104202,
+      "heldout_dynamic_runs": [
+        {
+          "c0": 0.8081817626953125,
+          "direct_msd_horizon": 17.474032834850455,
+          "green_kubo_identity_residual": -0.49460938069119464,
+          "green_kubo_msd_horizon": 17.96864221554165,
+          "mean_return_budget": -191.20119473342004,
+          "prediction_P": 1.530625651240732,
+          "run_id": 307,
+          "velocity_sha256": "fa2127deb2334cf0a1e054556e5ec0d5e54dda39b06eafddbbdb8d6510962a25"
+        },
+        {
+          "c0": 0.825958251953125,
+          "direct_msd_horizon": 17.372216352405722,
+          "green_kubo_identity_residual": 0.4235202017998674,
+          "green_kubo_msd_horizon": 16.948696150605855,
+          "mean_return_budget": -192.17506501950587,
+          "prediction_P": 1.694509283036072,
+          "run_id": 308,
+          "velocity_sha256": "9b48d10849ec407e2d152e71072e49f3212b4bc25f7199b0782229351870e519"
+        },
+        {
+          "c0": 0.820343017578125,
+          "direct_msd_horizon": 17.214889466840052,
+          "green_kubo_identity_residual": 0.21304373587426895,
+          "green_kubo_msd_horizon": 17.001845730965783,
+          "mean_return_budget": -193.9469278283485,
+          "prediction_P": 1.6018073330539662,
+          "run_id": 309,
+          "velocity_sha256": "c96f8d018d3d6d691c714626daac95aebcd1558842505817d38870cedbf40dc1"
+        },
+        {
+          "c0": 0.7936248779296875,
+          "direct_msd_horizon": 16.17908810143043,
+          "green_kubo_identity_residual": -0.6691648386965667,
+          "green_kubo_msd_horizon": 16.848252940126997,
+          "mean_return_budget": -187.73549252275683,
+          "prediction_P": 1.7138977011824017,
+          "run_id": 310,
+          "velocity_sha256": "21539c2f7528285b865933d152a831846b4c53cc0fe6bca90e76032ea567caa7"
+        },
+        {
+          "c0": 0.819091796875,
+          "direct_msd_horizon": 19.390929778933682,
+          "green_kubo_identity_residual": 0.09968164210012276,
+          "green_kubo_msd_horizon": 19.29124813683356,
+          "mean_return_budget": -188.08968628088425,
+          "prediction_P": 1.514182192016215,
+          "run_id": 311,
+          "velocity_sha256": "3ffc0b38c2e3468a2e702e49978c7ceb740120f661c8075fd3e99dd22525e817"
+        },
+        {
+          "c0": 0.8082733154296875,
+          "direct_msd_horizon": 19.18309086475943,
+          "green_kubo_identity_residual": 0.6131506226027383,
+          "green_kubo_msd_horizon": 18.56994024215669,
+          "mean_return_budget": -188.6288198959688,
+          "prediction_P": 1.553892547187758,
+          "run_id": 312,
+          "velocity_sha256": "0cd4199899e12f26ce595ce42a33ddb4e67cbc47fb338c1089491cfac77f3a40"
+        }
+      ],
+      "mean_prediction_P": 1.601485784619524,
+      "static_reconstruction_z": 1.7237360388834788,
+      "static_reference_runs": [
+        {
+          "c0": 0.8125,
+          "direct_msd_horizon": 3.105006501950585,
+          "green_kubo_identity_residual": 0.035650061572228164,
+          "green_kubo_msd_horizon": 3.069356440378357,
+          "mean_return_budget": -205.0165799739922,
+          "run_id": 401,
+          "velocity_sha256": "10adeb591fbb550d82df7de309e41a42fbcebebf552da297c16fc1b49e42215a"
+        },
+        {
+          "c0": 0.671875,
+          "direct_msd_horizon": 3.118335500650195,
+          "green_kubo_identity_residual": 0.30827552283252224,
+          "green_kubo_msd_horizon": 2.810059977817673,
+          "mean_return_budget": -168.82387841352406,
+          "run_id": 402,
+          "velocity_sha256": "c9101d378974aecb253cc6a2b872f50d8e49367bccbd44b90c5fd486bf069a9a"
+        },
+        {
+          "c0": 0.84375,
+          "direct_msd_horizon": 2.4897594278283486,
+          "green_kubo_identity_residual": 0.0424022058560376,
+          "green_kubo_msd_horizon": 2.447357221972311,
+          "mean_return_budget": -213.36362158647594,
+          "run_id": 403,
+          "velocity_sha256": "e2824fb718fe1785055cccc6960339eb6938a829dc8721bb6e14748b0c040796"
+        },
+        {
+          "c0": 0.6875,
+          "direct_msd_horizon": 1.9101918075422626,
+          "green_kubo_identity_residual": -0.002387904599756574,
+          "green_kubo_msd_horizon": 1.9125797121420192,
+          "mean_return_budget": -174.1706355656697,
+          "run_id": 404,
+          "velocity_sha256": "31c68a961e489879fd4eb6a847d39ad329e1242fc44c5b7be1620a9f1755a624"
+        },
+        {
+          "c0": 0.828125,
+          "direct_msd_horizon": 2.088467165149545,
+          "green_kubo_identity_residual": 0.012170191532866692,
+          "green_kubo_msd_horizon": 2.076296973616678,
+          "mean_return_budget": -209.8725211313394,
+          "run_id": 405,
+          "velocity_sha256": "3b5cadcc9e1ded6afbc9747a304758f914567c7c41a8e940c82ac07c84c93523"
+        },
+        {
+          "c0": 0.765625,
+          "direct_msd_horizon": 3.736792912873862,
+          "green_kubo_identity_residual": 0.0927574705111267,
+          "green_kubo_msd_horizon": 3.6440354423627355,
+          "mean_return_budget": -192.07977080624187,
+          "run_id": 406,
+          "velocity_sha256": "65c8cb61e5f4a52ea4e82d14b1a2f49112523ea317588032abf362ce5f63780e"
+        }
+      ],
+      "valid_schema": true
+    },
+    "p045": {
+      "DeltaB": 28.30908647594279,
+      "DeltaC0": 0.00975545247395837,
+      "DeltaM": 31.042073038578238,
+      "bootstrap": {
+        "draws": 2000,
+        "residual_B": {
+          "mean": 26.798253202534706,
+          "same_signed_fraction": 1.0,
+          "sd": 5.1512232720530085,
+          "sign": 1,
+          "z": 5.202308614329256
+        },
+        "residual_M": {
+          "mean": 29.524487628331187,
+          "same_signed_fraction": 1.0,
+          "sd": 2.03686911793307,
+          "sign": 1,
+          "z": 14.495034250551852
+        },
+        "seed": 20260904,
+        "valid_draws": 2000
+      },
+      "coverage_pass": true,
+      "dynamic_reconstruction_z": 2.8968282918718344,
+      "green_kubo_identity_residual": 0.23559072930210334,
+      "heldout_dynamic_runs": [
+        {
+          "c0": 0.9344482421875,
+          "direct_msd_horizon": 53.66480412873862,
+          "green_kubo_identity_residual": 0.26605315225403103,
+          "green_kubo_msd_horizon": 53.39875097648459,
+          "mean_return_budget": -183.95338914174252,
+          "prediction_P": 1.3236249796291952,
+          "run_id": 307,
+          "velocity_sha256": "6998f1dab204c63bb1d70bc10272b98e9562248683b23bcdd919f665b9536a43"
+        },
+        {
+          "c0": 0.9503021240234375,
+          "direct_msd_horizon": 54.866791287386214,
+          "green_kubo_identity_residual": 1.253065414098252,
+          "green_kubo_msd_horizon": 53.61372587328796,
+          "mean_return_budget": -188.5547789336801,
+          "prediction_P": 1.4716543413000367,
+          "run_id": 308,
+          "velocity_sha256": "b616c88274ed6e33bbd212217cb8b19ce3d175387346af97ca8b99d78935dfd7"
+        },
+        {
+          "c0": 0.9392547607421875,
+          "direct_msd_horizon": 56.96929860208063,
+          "green_kubo_identity_residual": 1.780787408600517,
+          "green_kubo_msd_horizon": 55.18851119348011,
+          "mean_return_budget": -182.8219278283485,
+          "prediction_P": 1.2313463947862275,
+          "run_id": 309,
+          "velocity_sha256": "3dc0d13b942867f8773785c97bd53e84fa410175524002a34abf1a43fa4ebfaa"
+        },
+        {
+          "c0": 0.94287109375,
+          "direct_msd_horizon": 47.32633696358908,
+          "green_kubo_identity_residual": 0.4312049665500908,
+          "green_kubo_msd_horizon": 46.89513199703899,
+          "mean_return_budget": -194.6108988946684,
+          "prediction_P": 1.419353841852934,
+          "run_id": 310,
+          "velocity_sha256": "a937bc652a38ca52e38cd175869d120b5998486a320362864bcbd8db58539e3c"
+        },
+        {
+          "c0": 0.938812255859375,
+          "direct_msd_horizon": 57.02950260078023,
+          "green_kubo_identity_residual": 2.565169347183314,
+          "green_kubo_msd_horizon": 54.46433325359692,
+          "mean_return_budget": -185.61780721716514,
+          "prediction_P": 1.4522870666104404,
+          "run_id": 311,
+          "velocity_sha256": "c64f2ce13e0e1ca30c05f0040b46c12dcbfa128e08d60a3b79e46dfd3c2e59ab"
+        },
+        {
+          "c0": 0.94659423828125,
+          "direct_msd_horizon": 51.35856225617685,
+          "green_kubo_identity_residual": 0.333107772424583,
+          "green_kubo_msd_horizon": 51.02545448375227,
+          "mean_return_budget": -190.5041856306892,
+          "prediction_P": 1.3431506637795207,
+          "run_id": 312,
+          "velocity_sha256": "4af1be8724616dd6d2adfb76b5fc8880f6cf184837920ecb02853f75ef3b2786"
+        }
+      ],
+      "mean_prediction_P": 1.373569547993059,
+      "static_reconstruction_z": 0.3029232759956853,
+      "static_reference_runs": [
+        {
+          "c0": 0.953125,
+          "direct_msd_horizon": 22.49878088426528,
+          "green_kubo_identity_residual": -0.9409052283756623,
+          "green_kubo_msd_horizon": 23.439686112640942,
+          "mean_return_budget": -220.82062743823147,
+          "run_id": 401,
+          "velocity_sha256": "871c5da450d7ec51503b7be3bc13c53fcafb31da43623851391dc7bf07702c06"
+        },
+        {
+          "c0": 0.96875,
+          "direct_msd_horizon": 25.95021944083225,
+          "green_kubo_identity_residual": -0.5748878016286554,
+          "green_kubo_msd_horizon": 26.525107242460905,
+          "mean_return_budget": -221.30238133940182,
+          "run_id": 402,
+          "velocity_sha256": "607621a484e395ab95b96d4ec722471a9f3e538520796710903b0dfe8ad194ae"
+        },
+        {
+          "c0": 0.953125,
+          "direct_msd_horizon": 22.32672301690507,
+          "green_kubo_identity_residual": 1.2580743885460137,
+          "green_kubo_msd_horizon": 21.068648628359057,
+          "mean_return_budget": -222.901861183355,
+          "run_id": 403,
+          "velocity_sha256": "0a60b49e25e335db68bb0176fd8f1ef571209a13a7e880da3ffebbb923f5f199"
+        },
+        {
+          "c0": 0.828125,
+          "direct_msd_horizon": 21.648407022106632,
+          "green_kubo_identity_residual": -0.18714393370435545,
+          "green_kubo_msd_horizon": 21.835550955810987,
+          "mean_return_budget": -189.4494066970091,
+          "run_id": 404,
+          "velocity_sha256": "f1dccb4534ad6a1678b3a56ebf5df9fc57b89459621f695083d65f555bd0b9b1"
+        },
+        {
+          "c0": 0.953125,
+          "direct_msd_horizon": 26.750447009102732,
+          "green_kubo_identity_residual": 0.0525843021109047,
+          "green_kubo_msd_horizon": 26.697862706991828,
+          "mean_return_budget": -217.41364596879063,
+          "run_id": 405,
+          "velocity_sha256": "8fa9cd064c80e440340165897534f200298cc2486f449426979b56e2e5f79bea"
+        },
+        {
+          "c0": 0.9375,
+          "direct_msd_horizon": 15.788280234070221,
+          "green_kubo_identity_residual": -0.1641462249383423,
+          "green_kubo_msd_horizon": 15.952426459008564,
+          "mean_return_budget": -224.02958387516256,
+          "run_id": 406,
+          "velocity_sha256": "854a75e9b1190b9b9d5e4d7d578e85534fdeabf6f49a23a7de4e9727af2bca27"
+        }
+      ],
+      "valid_schema": true
+    }
+  },
+  "disposition": "INCONCLUSIVE",
+  "horizon": 256,
+  "phase": "final_response_only",
+  "task": "T025_event_rate_weighted_green_kubo_accounting"
+}

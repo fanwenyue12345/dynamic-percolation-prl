@@ -1,0 +1,415 @@
+{
+  "accounting_note": "The auxiliary residual adds measured instantaneous motion to P and is not the original event-only prediction.",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20260904,
+  "conditions": {
+    "p030": {
+      "bootstrap": {
+        "DeltaM": {
+          "mean": 15.064621479803316,
+          "same_signed_fraction": 1.0,
+          "sd": 0.5262333363458992,
+          "sign": 1,
+          "z": 28.627265586042554
+        },
+        "P": {
+          "mean": 1.6018881480691265,
+          "same_signed_fraction": 1.0,
+          "sd": 0.27217505932644964,
+          "sign": 1,
+          "z": 5.885506747140284
+        },
+        "auxiliary_residual_DeltaM_minus_instantaneous_plus_P": {
+          "mean": 2.1262893653411465,
+          "same_signed_fraction": 0.6155,
+          "sd": 7.226442394862451,
+          "sign": 1,
+          "z": 0.29423736455061283
+        },
+        "direct_residual_DeltaM_minus_P": {
+          "mean": 13.46273333173419,
+          "same_signed_fraction": 1.0,
+          "sd": 0.6077253044500008,
+          "sign": 1,
+          "z": 22.152662120788495
+        },
+        "draws": 2000,
+        "eligibility": "VALID",
+        "instantaneous": {
+          "mean": 11.336443966393045,
+          "same_signed_fraction": 0.945,
+          "sd": 7.228043637153432,
+          "sign": 1,
+          "z": 1.5683972780852766
+        },
+        "invalid_draws": 0,
+        "return_residual_DeltaB_minus_P": {
+          "mean": 2.126289365341145,
+          "same_signed_fraction": 0.6155,
+          "sd": 7.226442394862452,
+          "sign": 1,
+          "z": 0.2942373645506126
+        },
+        "seed": 20260904,
+        "signed_return": {
+          "mean": 3.7281775134102717,
+          "same_signed_fraction": 0.6965,
+          "sd": 7.22160355215315,
+          "sign": 1,
+          "z": 0.5162534174696838
+        },
+        "valid_draws": 2000
+      },
+      "dynamic_run_metrics": {
+        "307": {
+          "C_window_0": 0.8099822402775521,
+          "direct_msd_horizon": 17.474032834850455,
+          "identity_residual": -2.1316282072803006e-14,
+          "instantaneous_contribution": 207.35545351105333,
+          "matched_green_kubo_msd_horizon": 17.474032834850476,
+          "origins": 769,
+          "signed_return_contribution": -189.88142067620285,
+          "walkers": 64
+        },
+        "308": {
+          "C_window_0": 0.8243999506004145,
+          "direct_msd_horizon": 17.372216352405722,
+          "identity_residual": -7.105427357601002e-15,
+          "instantaneous_contribution": 211.0463873537061,
+          "matched_green_kubo_msd_horizon": 17.37221635240573,
+          "origins": 769,
+          "signed_return_contribution": -193.67417100130038,
+          "walkers": 64
+        },
+        "309": {
+          "C_window_0": 0.8269558870590865,
+          "direct_msd_horizon": 17.214889466840052,
+          "identity_residual": 3.552713678800501e-15,
+          "instantaneous_contribution": 211.70070708712615,
+          "matched_green_kubo_msd_horizon": 17.21488946684005,
+          "origins": 769,
+          "signed_return_contribution": -194.4858176202861,
+          "walkers": 64
+        },
+        "310": {
+          "C_window_0": 0.7875006667039174,
+          "direct_msd_horizon": 16.17908810143043,
+          "identity_residual": 2.1316282072803006e-14,
+          "instantaneous_contribution": 201.60017067620285,
+          "matched_green_kubo_msd_horizon": 16.17908810143041,
+          "origins": 769,
+          "signed_return_contribution": -185.42108257477244,
+          "walkers": 64
+        },
+        "311": {
+          "C_window_0": 0.8181263461069571,
+          "direct_msd_horizon": 19.390929778933682,
+          "identity_residual": -1.4210854715202004e-14,
+          "instantaneous_contribution": 209.44034460338102,
+          "matched_green_kubo_msd_horizon": 19.390929778933696,
+          "origins": 769,
+          "signed_return_contribution": -190.04941482444733,
+          "walkers": 64
+        },
+        "312": {
+          "C_window_0": 0.8063375128261134,
+          "direct_msd_horizon": 19.18309086475943,
+          "identity_residual": -7.105427357601002e-15,
+          "instantaneous_contribution": 206.42240328348504,
+          "matched_green_kubo_msd_horizon": 19.183090864759436,
+          "origins": 769,
+          "signed_return_contribution": -187.2393124187256,
+          "walkers": 64
+        }
+      },
+      "max_abs_identity_residual": 2.1316282072803006e-14,
+      "required_supported_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "static_run_metrics": {
+        "401": {
+          "C_window_0": 0.8125,
+          "direct_msd_horizon": 3.105006501950585,
+          "identity_residual": 1.3322676295501878e-15,
+          "instantaneous_contribution": 208.0,
+          "matched_green_kubo_msd_horizon": 3.1050065019505837,
+          "origins": 769,
+          "signed_return_contribution": -204.89499349804942,
+          "walkers": 64
+        },
+        "402": {
+          "C_window_0": 0.671875,
+          "direct_msd_horizon": 3.118335500650195,
+          "identity_residual": -8.881784197001252e-15,
+          "instantaneous_contribution": 172.0,
+          "matched_green_kubo_msd_horizon": 3.118335500650204,
+          "origins": 769,
+          "signed_return_contribution": -168.8816644993498,
+          "walkers": 64
+        },
+        "403": {
+          "C_window_0": 0.84375,
+          "direct_msd_horizon": 2.4897594278283486,
+          "identity_residual": 2.220446049250313e-15,
+          "instantaneous_contribution": 216.0,
+          "matched_green_kubo_msd_horizon": 2.4897594278283464,
+          "origins": 769,
+          "signed_return_contribution": -213.51024057217165,
+          "walkers": 64
+        },
+        "404": {
+          "C_window_0": 0.6875,
+          "direct_msd_horizon": 1.9101918075422626,
+          "identity_residual": -1.3322676295501878e-14,
+          "instantaneous_contribution": 176.0,
+          "matched_green_kubo_msd_horizon": 1.910191807542276,
+          "origins": 769,
+          "signed_return_contribution": -174.08980819245772,
+          "walkers": 64
+        },
+        "405": {
+          "C_window_0": 0.828125,
+          "direct_msd_horizon": 2.088467165149545,
+          "identity_residual": -7.549516567451064e-15,
+          "instantaneous_contribution": 212.0,
+          "matched_green_kubo_msd_horizon": 2.0884671651495523,
+          "origins": 769,
+          "signed_return_contribution": -209.91153283485045,
+          "walkers": 64
+        },
+        "406": {
+          "C_window_0": 0.765625,
+          "direct_msd_horizon": 3.736792912873862,
+          "identity_residual": 9.769962616701378e-15,
+          "instantaneous_contribution": 196.0,
+          "matched_green_kubo_msd_horizon": 3.7367929128738524,
+          "origins": 769,
+          "signed_return_contribution": -192.26320708712615,
+          "walkers": 64
+        }
+      }
+    },
+    "p045": {
+      "bootstrap": {
+        "DeltaM": {
+          "mean": 30.998881510416666,
+          "same_signed_fraction": 1.0,
+          "sd": 2.052096627837589,
+          "sign": 1,
+          "z": 15.105956069467327
+        },
+        "P": {
+          "mean": 1.3701844291940717,
+          "same_signed_fraction": 0.9995,
+          "sd": 0.5016265407355119,
+          "sign": 1,
+          "z": 2.7314831212579644
+        },
+        "auxiliary_residual_DeltaM_minus_instantaneous_plus_P": {
+          "mean": 26.51376002653848,
+          "same_signed_fraction": 1.0,
+          "sd": 5.043799794417858,
+          "sign": 1,
+          "z": 5.256703498795124
+        },
+        "direct_residual_DeltaM_minus_P": {
+          "mean": 29.628697081222594,
+          "same_signed_fraction": 1.0,
+          "sd": 2.1148101314861107,
+          "sign": 1,
+          "z": 14.010097946902702
+        },
+        "draws": 2000,
+        "eligibility": "VALID",
+        "instantaneous": {
+          "mean": 3.114937054684112,
+          "same_signed_fraction": 0.6865,
+          "sd": 5.013751175696143,
+          "sign": 1,
+          "z": 0.6212787482920138
+        },
+        "invalid_draws": 0,
+        "return_residual_DeltaB_minus_P": {
+          "mean": 26.51376002653848,
+          "same_signed_fraction": 1.0,
+          "sd": 5.043799794417855,
+          "sign": 1,
+          "z": 5.256703498795127
+        },
+        "seed": 20260904,
+        "signed_return": {
+          "mean": 27.883944455732554,
+          "same_signed_fraction": 1.0,
+          "sd": 5.026170931853184,
+          "sign": 1,
+          "z": 5.5477509288470515
+        },
+        "valid_draws": 2000
+      },
+      "dynamic_run_metrics": {
+        "307": {
+          "C_window_0": 0.9380537610990328,
+          "direct_msd_horizon": 53.66480412873862,
+          "identity_residual": 1.4210854715202004e-14,
+          "instantaneous_contribution": 240.1417628413524,
+          "matched_green_kubo_msd_horizon": 53.66480412873861,
+          "origins": 769,
+          "signed_return_contribution": -186.4769587126138,
+          "walkers": 64
+        },
+        "308": {
+          "C_window_0": 0.9544857109476593,
+          "direct_msd_horizon": 54.866791287386214,
+          "identity_residual": -2.1316282072803006e-14,
+          "instantaneous_contribution": 244.3483420026008,
+          "matched_green_kubo_msd_horizon": 54.866791287386235,
+          "origins": 769,
+          "signed_return_contribution": -189.48155071521455,
+          "walkers": 64
+        },
+        "309": {
+          "C_window_0": 0.9385969660527065,
+          "direct_msd_horizon": 56.96929860208063,
+          "identity_residual": -1.4210854715202004e-14,
+          "instantaneous_contribution": 240.28082330949286,
+          "matched_green_kubo_msd_horizon": 56.96929860208064,
+          "origins": 769,
+          "signed_return_contribution": -183.31152470741222,
+          "walkers": 64
+        },
+        "310": {
+          "C_window_0": 0.9406215236152877,
+          "direct_msd_horizon": 47.32633696358908,
+          "identity_residual": -7.105427357601002e-15,
+          "instantaneous_contribution": 240.79911004551366,
+          "matched_green_kubo_msd_horizon": 47.326336963589085,
+          "origins": 769,
+          "signed_return_contribution": -193.47277308192457,
+          "walkers": 64
+        },
+        "311": {
+          "C_window_0": 0.9465051063170513,
+          "direct_msd_horizon": 57.02950260078023,
+          "identity_residual": 0.0,
+          "instantaneous_contribution": 242.30530721716514,
+          "matched_green_kubo_msd_horizon": 57.02950260078023,
+          "origins": 769,
+          "signed_return_contribution": -185.2758046163849,
+          "walkers": 64
+        },
+        "312": {
+          "C_window_0": 0.9464635960612402,
+          "direct_msd_horizon": 51.35856225617685,
+          "identity_residual": 1.4210854715202004e-14,
+          "instantaneous_contribution": 242.2946805916775,
+          "matched_green_kubo_msd_horizon": 51.35856225617684,
+          "origins": 769,
+          "signed_return_contribution": -190.93611833550065,
+          "walkers": 64
+        }
+      },
+      "max_abs_identity_residual": 2.1316282072803006e-14,
+      "required_supported_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "static_run_metrics": {
+        "401": {
+          "C_window_0": 0.953125,
+          "direct_msd_horizon": 22.49878088426528,
+          "identity_residual": 7.105427357601002e-15,
+          "instantaneous_contribution": 244.0,
+          "matched_green_kubo_msd_horizon": 22.498780884265273,
+          "origins": 769,
+          "signed_return_contribution": -221.50121911573473,
+          "walkers": 64
+        },
+        "402": {
+          "C_window_0": 0.96875,
+          "direct_msd_horizon": 25.95021944083225,
+          "identity_residual": -7.105427357601002e-15,
+          "instantaneous_contribution": 248.0,
+          "matched_green_kubo_msd_horizon": 25.950219440832257,
+          "origins": 769,
+          "signed_return_contribution": -222.04978055916774,
+          "walkers": 64
+        },
+        "403": {
+          "C_window_0": 0.953125,
+          "direct_msd_horizon": 22.32672301690507,
+          "identity_residual": -7.105427357601002e-15,
+          "instantaneous_contribution": 244.0,
+          "matched_green_kubo_msd_horizon": 22.326723016905078,
+          "origins": 769,
+          "signed_return_contribution": -221.67327698309492,
+          "walkers": 64
+        },
+        "404": {
+          "C_window_0": 0.828125,
+          "direct_msd_horizon": 21.648407022106632,
+          "identity_residual": 7.105427357601002e-15,
+          "instantaneous_contribution": 212.0,
+          "matched_green_kubo_msd_horizon": 21.648407022106625,
+          "origins": 769,
+          "signed_return_contribution": -190.35159297789338,
+          "walkers": 64
+        },
+        "405": {
+          "C_window_0": 0.953125,
+          "direct_msd_horizon": 26.750447009102732,
+          "identity_residual": -1.0658141036401503e-14,
+          "instantaneous_contribution": 244.0,
+          "matched_green_kubo_msd_horizon": 26.750447009102743,
+          "origins": 769,
+          "signed_return_contribution": -217.24955299089726,
+          "walkers": 64
+        },
+        "406": {
+          "C_window_0": 0.9375,
+          "direct_msd_horizon": 15.788280234070221,
+          "identity_residual": 7.105427357601002e-15,
+          "instantaneous_contribution": 240.0,
+          "matched_green_kubo_msd_horizon": 15.788280234070214,
+          "origins": 769,
+          "signed_return_contribution": -224.2117197659298,
+          "walkers": 64
+        }
+      }
+    }
+  },
+  "corrected_reanalysis_reclassifies_original": false,
+  "horizon": 256,
+  "minimum_valid_draws": 1600,
+  "original_t025_disposition": "INCONCLUSIVE",
+  "phase": "corrected_reanalysis_of_already_inspected_data",
+  "task": "T025_technical_correction_spec"
+}

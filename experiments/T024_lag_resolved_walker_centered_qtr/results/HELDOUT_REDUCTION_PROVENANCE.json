@@ -1,0 +1,33 @@
+{
+  "authorized_records": [
+    "dynamic_p030_id107",
+    "dynamic_p030_id108",
+    "dynamic_p030_id109",
+    "dynamic_p030_id110",
+    "dynamic_p030_id111",
+    "dynamic_p030_id112",
+    "dynamic_p045_id107",
+    "dynamic_p045_id108",
+    "dynamic_p045_id109",
+    "dynamic_p045_id110",
+    "dynamic_p045_id111",
+    "dynamic_p045_id112",
+    "frozen_p030_id201",
+    "frozen_p030_id202",
+    "frozen_p030_id203",
+    "frozen_p030_id204",
+    "frozen_p030_id205",
+    "frozen_p030_id206",
+    "frozen_p045_id201",
+    "frozen_p045_id202",
+    "frozen_p045_id203",
+    "frozen_p045_id204",
+    "frozen_p045_id205",
+    "frozen_p045_id206"
+  ],
+  "production_provenance_sha256": "70c81b4296192b54e9fbcd0a8705221b3ee7c76b58ba326ab5ad5ac865764df5",
+  "raw_archive_bytes": 23712233,
+  "raw_archive_sha256": "10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc",
+  "results_sha256": "e1afc9a89d30ce8879868561e57ad3fea9f96a951dd07bf294e66a93979df370",
+  "task": "T024_lag_resolved_walker_centered_qtr"
+}
