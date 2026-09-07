@@ -134,24 +134,29 @@ The separately reported \(H\Delta C_{\rm window}(0)\) is measured input, not
 part of the original event-only predictor; its auxiliary use must not be
 called an event-accounting PASS.
 
-**Current status:** the human-authorised T025-C technical correction is
-complete; no further physical task is authorised automatically. A next
-physical hypothesis is justified only if a quantitative closure remains the
-target: correlated walker-local mask-change history over the return window may
-supply the missing \(p=0.45\) signed return memory. Its one added physical
-degree of freedom is local event history (for example, time since a preceding
-mask change), not an amplitude, intercept, mode model, or changed matching
-rule. A future confirmation must be preregistered and use data independent of
-any packet used to select this candidate or its working domain. Do not rerun
-the frozen original T025, add fits, alter matching/event classes, or begin
-major manuscript consolidation.
+**Current status:** the history-bit estimator was withdrawn, and its sole
+Section-J replacement, T026 ordered-event interaction accounting, has now
+completed independent review. The 18-record \(p=0.45\) packet and all 12
+contracts passed provenance and accounting review; the 3,461,266-byte raw
+archive SHA-256 is
+`0f029e1705fc72b1acd186b3fa0ca96eed3285083a68873fce72f212f086862d`.
+The authoritative result-only bootstrap correction independently reproduces
+the committed JSON byte-for-byte and propagates development, confirmation, and
+static run uncertainty without changing raw or velocity data.
 
-The concrete non-executing proposal is
-`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It asks only whether a
-pre-return-window changed-mask history bit gives an independently confirmed,
-temporally specific prediction of the \(p=0.45\) signed return-budget residual.
-It is exploratory in its method/domain selection, requires a disjoint new
-packet for confirmation, and has no authority to start collection.
+T026's preregistered scientific outcome is **INCONCLUSIVE**: the immediate
+residual remains positive (17.2233, \(z=6.056\)), but the pair correction does
+not materially reduce it (16.7761, \(z=4.791\)); its 95% explained-residual
+interval is \([-0.1639,0.2803]\), and the timestamp control is also
+non-discriminating. Matched-window identities are exact. This limits only the
+tested pair-truncated accounting candidate, not T023's bounded association or
+the broader return-memory hypothesis.
+
+The independent quantitative structure--dynamics closure remains **BLOCKING**
+for a mechanism-level PRL claim. Do not launch a successor packet, add a fitted
+term or parameter, repeat T025-C, expand data, or begin manuscript
+consolidation. The program is at a genuine human-direction gate: any new
+physical direction requires explicit human approval.
 
 ## Manuscript-level target mechanism chain
 

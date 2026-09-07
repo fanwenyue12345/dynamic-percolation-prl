@@ -242,11 +242,37 @@ candidate and its likely \(p=0.45\) working region, a confirmation requires a
 new, independent preregistered packet within the fixed range. This proposal
 requires a human decision and must not be launched automatically.
 
-The resulting one-study proposal is documented in
-`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It fixes the exploratory
-working point at \(p=0.45\), preserves the immediate predictor as a comparator,
-and targets only the signed return budget with a time-shuffled-history control.
-It requires a new independent packet before any physical result can be claimed.
+### T026 ordered-event interaction accounting — independently reviewed INCONCLUSIVE
+
+The authorised Section-J replacement was completed once at \(p=0.45\), with
+\(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), \(H=256\), 64 walkers,
+512 burn-in steps, and 1,024 recorded steps. Its disjoint 18-record packet
+(six development dynamic, six confirmation dynamic, and six static-reference
+records) is archived at
+`experiments/T026_ordered_event_interaction_accounting/data/t026_raw.tar.gz`.
+Independent review verified the 3,461,266-byte archive SHA-256
+`0f029e1705fc72b1acd186b3fa0ca96eed3285083a68873fce72f212f086862d`, all
+66 manifest file hashes, and all 12 T026 accounting/staging contracts.
+
+The authoritative result is the result-only corrected three-population
+bootstrap in `results/FINAL_RESPONSE_BOOTSTRAP_CORRECTED.json`; it was
+independently rerun byte-for-byte. The correction propagates development,
+confirmation, and static run uncertainty without changing raw data or velocity
+metrics. The immediate residual is robustly positive, \(17.2233\) with
+\(z=6.056\), but the overlapping ordered-pair correction leaves \(16.7761\)
+with \(z=4.791\). Its 95% explained-residual interval
+\([-0.1639,0.2803]\) is neither the preregistered PASS nor FAIL outcome, and
+the timestamp-permuted exposure control does not discriminate the correction.
+Matched-window identities are exact.
+
+Thus T026 is a technical/accounting PASS with a scientific **INCONCLUSIVE**
+outcome. It limits this pair-truncated candidate only; it neither supplies a
+quantitative structure--dynamics closure nor contradicts T023's finite-horizon
+structure--return-memory association. The missing independent quantitative
+closure remains a BLOCKING issue for a mechanism-level PRL claim. No successor
+packet, fitted term, parameter change, T025-C repetition, dataset expansion,
+or manuscript consolidation is authorised. Any new physical direction now
+requires a genuine human decision.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 

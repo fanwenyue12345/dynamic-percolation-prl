@@ -296,3 +296,70 @@ Do not delete previous decisions when the research direction changes.
   not a physical conclusion. The proposal specifies a quantitative success
   rule and stopping rule but does not authorise simulation, a new model, or a
   successor task. Human approval is required before implementation.
+## 2026-09-07 — History-conditioned aggregate estimator withdrawn; pair-interaction candidate retained for approval
+
+- **Related task ID:** WENY-17 / proposed successor to T025-C.
+- **Previous hypothesis:** A one-bit preceding changed-mask-event history,
+  added to the immediate-event predictor, could systematically account for the
+  robust \(p=0.45\) signed return-budget residual.
+- **New evidence:** The completed analytical check at
+  `6b37c61eef3c12877a185d00d8717e2c1d7fc219` derives
+  \(P_{\rm hist}-P_{\rm imm}=\sum_m\pi_m^C(q_m^C-q_m^D)(\delta_{m1}-\delta_{m0})\).
+  Development and confirmation are specified at the same physical parameters,
+  so the two history mixtures agree in population. The synthetic example
+  changes them deliberately and establishes only mathematical non-equivalence
+  under a mixture shift. The specified within-run, pre-mask-stratum
+  history-label shuffle preserves the weights in the stated aggregate predictor
+  and cannot be a temporally discriminating control.
+- **Interpretation:** The added bit can describe a conditional response, but
+  the proposed aggregate improvement is a sampled-mixture/re-averaging effect,
+  not evidence for a systematic missing accounting contribution. This does not
+  rule out physical event history; it rules out this estimator as the proposed
+  physical test.
+- **Decision:** **REVISE / WITHDRAW THE CURRENT CONSTRUCTION.** Preserve the
+  completed derivation and T025-C result; do not reopen T025-C or repair the
+  withdrawn construction by adding history groups, weights, or fitted terms.
+- **Single replacement candidate:** If approved, use one disjoint 18-record
+  \(p=0.45\), \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), \(H=256\)
+  packet to measure the exact matched four-cell interaction of two same-walker
+  changed-mask events with overlapping return windows. The confirmation
+  predictor adds independently measured ordered-pair exposure times this
+  development-only interaction with unit coefficient. A timestamp-permuted
+  pair-exposure control, rather than an invariant label shuffle, tests temporal
+  specificity. This is a direct test of non-additive missing accounting, not a
+  larger set of history bins.
+- **Status and decision gate:** No production task is authorised. The sole
+  pending scientific decision is whether the human researcher approves this
+  bounded pair-interaction study. PASS would establish only a finite-horizon
+  \(p=0.45\) accounting contribution; FAIL/INCONCLUSIVE would stop automatic
+  expansion and return to a human direction decision.
+
+## 2026-09-07 — T026 ordered-event interaction confirmation: INCONCLUSIVE
+
+- **Related task ID:** T026 / WENY-17.
+- **Question:** Can the robust \(p=0.45\) immediate signed-return residual be
+  materially and temporally specifically reduced by the four-cell interaction
+  of two same-walker changed-mask events with overlapping return windows?
+- **New evidence:** The single authorised 18-record packet used the locked
+  \(p=0.45\), \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), and
+  \(H=256\) conditions. Independent review verified all 12 pre-production and
+  staging contracts, the 3,461,266-byte raw archive SHA-256
+  `0f029e1705fc72b1acd186b3fa0ca96eed3285083a68873fce72f212f086862d`, and
+  all 66 manifest payload hashes. The result-only bootstrap correction was
+  independently reproduced byte-for-byte; it propagates development,
+  confirmation, and static run uncertainty while preserving raw and velocity
+  artifacts.
+- **Result:** The immediate residual is \(17.2233\) with \(z=6.056\). The
+  pair-corrected residual is \(16.7761\) with \(z=4.791\), and its 95%
+  explained-residual interval is \([-0.1639,0.2803]\). The timestamp-permuted
+  pair-exposure control is non-discriminating. Matched-window reconstruction
+  identities are exact.
+- **Decision:** Execution/accounting is PASS WITH MINOR CORRECTION; the
+  preregistered scientific outcome is **INCONCLUSIVE**. This excludes neither
+  T023's bounded finite-horizon structure--return-memory association nor the
+  broader hypothesis. It limits only this pair-truncated accounting candidate.
+- **PRL implication and gate:** The independent quantitative
+  structure--dynamics closure remains BLOCKING. Preserve all T026 artifacts;
+  do not add a successor packet, fitted term, parameter, T025-C rerun, or data
+  expansion, and do not start manuscript consolidation. Any new physical
+  direction requires a genuine human decision.
