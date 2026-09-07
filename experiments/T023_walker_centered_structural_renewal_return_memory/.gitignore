@@ -1,0 +1,4 @@
+/data/preflight_excluded/
+/data/production_raw/
+/work/
+__pycache__/

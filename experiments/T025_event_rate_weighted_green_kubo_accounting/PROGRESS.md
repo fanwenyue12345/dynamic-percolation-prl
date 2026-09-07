@@ -1,0 +1,12 @@
+# T025 progress
+
+TASK: T025_event_rate_weighted_green_kubo_accounting
+STATUS: REVIEW
+LAST UPDATE: 2026-09-04
+COMPLETED MILESTONES: Stage-A protocol/schema/provenance audit; outcome-independent partition, no-fit event-rate-weighted estimator, residual treatment, overlap rule, future ID split, outer-run bootstrap, and PASS/FAIL/INCONCLUSIVE rules frozen. Independent review authorised the minimal raw-only prospective packet. The unmodified passive T023 recorder and legacy/output-invariance suite passed (11/11) before collection. The frozen prospective packet was collected: 36 records (24 dynamic event-plus-velocity; 12 static velocity-only), 132 raw files, and a 6,548,498-byte archive with SHA-256 `0f8912f22e727710b2988b55c662d11de963e32cc7a31608d0ee27d50f517017`. Independent review accepted the development response: all 16 masks are supported in both occupancies. The authorised structural stage hash-verified that frozen artifact, then opened only held-out event records/metadata for IDs 307--312. It hash-locked every run's exhaustive origin-class counts, `pi[r,m]`, and sole `P[r]` before any velocity or transport-response access. Independent review accepted the structural lock and authorised the response phase. The separately refusal-gated response reducer then hash-verified the frozen inputs, decoded exactly the 24 authorised velocity payloads, completed the 2,000-draw fixed-seed bootstrap, and hash-locked final response/provenance artifacts.
+CURRENT MILESTONE: Independent review of the final frozen T025 response artifact.
+CURRENT NUMERICAL RESULT: `results/FINAL_RESPONSE.json` (SHA-256 `2c61a9e6fc3d92d895d2cd3d08d110d59188edc89e0c519de0e3ba1daeab1fc2`) reports the preregistered disposition INCONCLUSIVE. At p=0.30, DeltaB=3.59164, DeltaM=15.06095, z_B=0.251 and z_M=24.086. At p=0.45, DeltaB=28.30909, DeltaM=31.04207, z_B=5.202 and z_M=14.495. The p=0.45 dynamic direct/Green--Kubo outer-run reconstruction is z=2.897 (>2), so the frozen PASS/FAIL gate is not technically satisfied; no estimator modification or follow-up analysis was performed.
+BLOCKERS: The frozen result is INCONCLUSIVE and awaits independent review; no automatic estimator, data, or parameter expansion is authorised.
+NEXT STEP: Preserve all T025 locks unchanged and submit the final result/provenance for independent review.
+GIT BRANCH: agent/physics-research-codex/176b74e67af9
+LATEST COMMIT: 9610ddb (response reducer source lock; final response artifact pending commit)

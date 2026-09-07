@@ -1,0 +1,36 @@
+{
+  "scope": "excluded technical run-ID-0 count/schema preflight only",
+  "source_commit": "733d5ed278e16d99dc34e4cbefa54b93ee5f02b0",
+  "archive": {
+    "path": "data/t023_preflight_raw.tar.gz",
+    "sha256": "213bf3567c34c16d976f4b6a7d7206410710086343b170857fc644e042606251"
+  },
+  "forbidden_calculations_not_run": [
+    "return_budget_B",
+    "direct_response",
+    "velocity_correlation",
+    "Green-Kubo_reconstruction",
+    "bootstrap",
+    "scientific_disposition"
+  ],
+  "records": {
+    "p030_run0": {
+      "p": 0.30,
+      "event_records": 65536,
+      "kernel_changed": 2416,
+      "attempted_unchanged": 63120,
+      "metadata_sha256": "de375178e1cc06d7e222e6adc43476c9adb0953c43e4d6ac5a5aad5e67c5e4ec",
+      "event_records_sha256": "7f784bd9abe17f86a609f0dad5ffbbe9aca3b16023bda0ed999562607f7f5bc4",
+      "velocity_sha256": "42883fdfd1ddf55c4bcd3bf9faece40c03a1f33c5a4bb46897406241cd2db303"
+    },
+    "p045_run0": {
+      "p": 0.45,
+      "event_records": 65536,
+      "kernel_changed": 2614,
+      "attempted_unchanged": 62922,
+      "metadata_sha256": "bc0c844ae2bd0319f3a5109560ead2f79d511c3230af0bd5dd3d7cdd92ec75b4",
+      "event_records_sha256": "77555b0042f0fa9a3830b7ef6796a1d1337d2e539988b4fdf7bb49aa411b47c5",
+      "velocity_sha256": "d453e4cc112346e224d80639c83f5dcf9dcaf3410a2b594b60ffcb82c11dc7e0"
+    }
+  }
+}

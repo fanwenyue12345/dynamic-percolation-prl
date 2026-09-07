@@ -1,6 +1,6 @@
 # Dynamic Percolation Paper II — Program State
 
-Last updated: 2026-09-03
+Last updated: 2026-09-07
 
 ## Validated foundations
 
@@ -15,7 +15,11 @@ T002 establishes the finite-horizon Green--Kubo/MSD reconstruction convention an
 
 ## Current scientific gate
 
-**Gate 2 — independent structural-memory discrimination** is the next scientific gate.
+**Gate 2 — independent structural-memory discrimination** is partially passed
+at the event-association level, but neither the fixed-origin multiplicative
+closure nor the immediate event-rate-weighted accounting closure has supplied
+a valid full transport account. No successor task is authorised without a
+human research-direction decision.
 
 Before a Gate-2 claim can be evaluated, the task must pre-register:
 
@@ -25,7 +29,224 @@ Before a Gate-2 claim can be evaluated, the task must pre-register:
 - independent-run uncertainty treatment;
 - an acceptance / rejection criterion.
 
-The frozen-network and dynamic controls remain controls rather than asymptotic transport claims. No Jaccard, \(Q_{\mathrm{struct}}\), \(Q_{\mathrm{tr}}\), escape, or memory-filter prediction has yet been validated.
+The frozen-network and dynamic controls remain controls rather than asymptotic
+transport claims. No Jaccard, escape, asymptotic diffusion coefficient, or
+general memory-filter prediction has been validated. T024 gives a bounded
+held-out correlation-prediction result for its walker-centred \(Q_{\rm tr}\),
+not a validated finite-horizon MSD closure.
+
+### Human-fixed current scope — 2026-09-07
+
+New production research is bounded to \(0.30\leq p\leq0.50\). This preserves
+all existing reference results outside the interval but forbids new production
+above \(p=0.50\) and exhaustive scans at this stage. \(p=0.50\) may later be
+used as a critical-endpoint test, but is not part of T025-C. Necessary
+analytical benchmarks and unit tests are outside this production restriction.
+
+The target is a correct, independent prediction in an explicitly justified
+physical domain—not a universal formula at every occupancy, renewal rate, and
+time scale. A domain selected after inspection must be confirmed on independent
+data, and a failure outside a stated domain does not invalidate a result inside
+it. Conversely, a result cannot be retrospectively restricted to successful
+points without a physical justification. Near criticality in finite periodic
+systems, non-wrapping clusters, wrapping clusters, and the full ensemble must
+remain distinct. The core chain remains renewal \(\to\) structural-memory
+change \(\to\) signed return-correlation change \(\to\) dynamic MSD; no fitted
+amplitude, intercept, or added model is authorised to rescue \(Q_{\rm tr}\) or
+the immediate-event closure.
+
+### T022 fixed-clock control — completed, INCONCLUSIVE
+
+T022 tested the minimum fixed-clock control for the candidate local
+transition-kernel-persistence bridge: at fixed \(M=100\), \(\gamma=1\), and
+\(\tau_{\rm bond}=50\), it compared static and renewing networks at only
+\(p=0.30,0.45\), with eight independent runs per condition. The immutable
+32-record raw archive is committed and independently verified; a clean
+reduction reproduces the committed results exactly. All four finite-horizon
+Green--Kubo/MSD reconstruction checks pass (\(|z|\leq2\)), but the two
+preregistered joint anti-ordering fractions are both \(0.6395\), between the
+PASS threshold \(0.80\) and falsification threshold \(0.20\).
+
+**Disposition:** T022 neither establishes nor falsifies the proposed
+fixed-clock structural-memory \(\to\) transport-release relation. It does not
+remove the common-clock ambiguity, and it supplies no basis for a
+mechanism-level PRL claim, a flexible-kernel extension, or a post-hoc parameter
+addition. The one authorized discrimination test is exhausted. The program is
+at a human research-direction gate before any further scientific task.
+
+### T023 walker-centred discrimination — PASS, with a bounded claim
+
+The researcher has retained the PRL mechanism target and authorised one
+physically distinct Gate-2 test. The Stage-A audit verified that T010, T022,
+and D001 records lack the joint same-step data required to label a tagged
+walker's local transition-kernel change; no existing trajectory may be replayed
+to fabricate that label. T023 therefore requires only a passive recorder,
+whose source-invariance gate is byte-identical legacy output against D001's
+reference simulator.
+
+The frozen primary event was a change of the tagged walker's pre-move 4-bit
+local transition mask across an unchanged renewal step. Its matched control was
+an attempted renewal with the same pre-event mask but no local mask change.
+The primary response was the finite-horizon Green--Kubo-weighted future return
+budget; the outer uncertainty unit was an independent run.
+
+T023 passed its frozen Gate-2 rule at \(M=100\), \(\gamma=1\),
+\(\tau_{\rm bond}=50\), \(H=256\), and \(p=0.30,0.45\). Independent review
+verified the 16-record immutable archive
+`experiments/T023_walker_centered_structural_renewal_return_memory/data/t023_production_raw.tar.gz`
+(SHA-256 `bf4cced381610afadcf181db0a0dae1db188698ec14f940a99f7c93475d2a83d`),
+the eight eligible run IDs at each occupancy, both finite-horizon
+direct/Green--Kubo reconstruction checks, and the preregistered joint-positive
+fraction \(f_+=1.0000\). Thus, within this packet, a locally changed pre-move
+transition mask is associated with a less-negative subsequent return-memory
+budget than exact-pre-mask matched attempted-but-unchanged controls.
+
+This is a non-circular, finite-horizon structure--return-memory association.
+It does **not** identify a lag-resolved \(Q_{\rm tr}\), predict held-out
+\(C_{\rm dyn}\) or MSD, establish unique causality, or support \(D_\infty\).
+The mixed secondary direct contrast is non-decisive. T023 is frozen; its scope,
+raw packet, reduction, and claim must not be expanded or reinterpreted.
+
+### T024 fixed-origin \(Q_{\rm tr}\) closure — completed, INCONCLUSIVE
+
+T024 preregistered a passive, post-renewal/pre-walker, fixed-origin local
+transition-kernel overlap \(Q_{\rm tr,r}(\ell)\), measured without opening
+velocity data, and the no-fit predictor
+\[
+\widehat C_{\rm dyn,r}(\ell)=Q_{\rm tr,r}(\ell)\,\overline C_{\rm fr}(\ell).
+\]
+Its 36-record raw archive (SHA-256
+`10cdf7fc94feca7b696eb5f141193ac5d0bdadb243bdb76ac86740aae6911fbc`) and
+132-payload metadata/byte-count/hash manifest were independently verified.
+The one-shot wrapper used only held-out dynamic IDs 107--112 and frozen IDs
+201--206 at each occupancy; development IDs 101--106 were excluded. Recorder
+invariance, phase ordering, structural-only reduction, allowlist, and
+one-shot-refusal contracts passed (21 focused tests).
+
+The frozen 2,000-draw paired run-ID score gives
+\(f_{\rm pred}=1.000\): at both \(p=0.30\) and \(p=0.45\), the held-out
+lag-resolved predictor is more accurate than the frozen-correlation baseline
+under the specified weighted correlation-curve score. The actual response
+Green--Kubo/direct-MSD checks pass (paired \(|z|=0.727\) and \(1.772\)), so
+the response pipeline is technically adequate. However, the predicted
+Green--Kubo MSD disagrees strongly with direct MSD (paired \(|z|=17.563\) and
+\(15.326\)). The frozen disposition is therefore **INCONCLUSIVE**, exactly as
+specified: it cannot be PASS despite \(f_{\rm pred}=1.000\).
+
+**Scientific interpretation:** T024 establishes finite-horizon, held-out
+predictive information in this walker-centred structural observable for
+\(C_{\rm dyn}\), relative to leaving the frozen correlation unchanged. It
+falsifies or limits the particular fixed-origin multiplicative representation
+as a full signed-Green--Kubo/MSD closure at the two preregistered conditions.
+It does not falsify the broader return-memory mechanism or T023's
+event-conditioned structure--return-memory association. The missing physical
+quantity is the coupling between a local renewal event and the moving walker's
+subsequent, path-conditioned signed return correlations; fixed-origin
+overlap alone does not retain that information.
+
+**Next action status:** do not run a successor automatically. The sole
+scientifically motivated candidate for human authorisation is one bounded,
+held-out event-rate-weighted Green--Kubo accounting test that asks whether the
+T023 changed-mask versus exact matched-control difference quantitatively
+accounts for the dynamic--frozen finite-horizon correlation budget and direct
+MSD. This would test the missing path-conditioned coupling rather than fit or
+redefine \(Q_{\rm tr}\).
+
+### T025 event-rate-weighted Green--Kubo accounting — frozen INCONCLUSIVE; technical protocol qualification
+
+T025 preserved the intended staged blind sequence. The prospective raw packet
+was locked at `622ec10aa956f8c6dbd256a63ef815ffd547ad38`; its archive SHA-256
+is `0f8912f22e727710b2988b55c662d11de963e32cc7a31608d0ee27d50f517017`.
+Development-only \(\delta[m]\) was then locked at
+`bae3872c049d39775cb8424a13b87b17d3e21098` (artifact SHA-256
+`a87773269953a092384035ea285f0cf96f7d6a96658f4fb9916c5616bfed9983`), and
+held-out event-only \(P[r]\) at `56426653c1c695cd850a8503cdca285eb449c61e`
+(artifact SHA-256 `e055708e3a1b9b627de6cd6c717033ee2215fc2111d0c5a9dde6852b576c7566`).
+Only after those locks were held-out and static velocity payloads accessed by
+the final lock `bda06371388bda35a524fcbcf24b1f19ce1e0797` (final artifact
+SHA-256 `2c61a9e6fc3d92d895d2cd3d08d110d59188edc89e0c519de0e3ba1daeab1fc2`).
+The final provenance allowlist contains exactly the 24 permitted velocity
+members. Thus the access and hash provenance audit passes.
+
+The final numerical result remains **INCONCLUSIVE**, as frozen: at \(p=0.30\),
+\(\overline P=1.60149\), \(\Delta B=3.59164\), \(z_B=0.251\),
+\(\Delta M=15.06095\), and \(z_M=24.086\); at \(p=0.45\),
+\(\overline P=1.37357\), \(\Delta B=28.30909\), \(z_B=5.202\), and
+\(\Delta M=31.04207\), \(z_M=14.495\). The code-level disposition is
+INCONCLUSIVE because the dynamic direct/Green--Kubo reconstruction at
+\(p=0.45\) gives \(z=2.897>2\).
+
+However, this final response is **not a fully preregistered uncertainty
+calculation**. The preregistration requires each bootstrap draw to resample
+development, held-out dynamic, and static IDs and recompute \(\delta[m]\) and
+\(P[r]\). The final reducer instead resamples only held-out dynamic/static
+runs while treating the locked \(P[r]\) values as fixed. Consequently, its
+reported residual \(z_B\) and \(z_M\) values cannot support a preregistered
+PASS or FAIL inference. Moreover, its direct MSD and return-budget averages
+use the \(T-H+1\) origins appropriate to a length-\(H\) window, whereas its
+correlations at lag \(\ell\) use \(T-\ell\) origins. Those unequal finite-record
+weights make the reported direct/Green--Kubo residual nonzero by construction;
+the \(p=0.45\) reconstruction failure is an estimator/protocol concern, not
+evidence for a physical discrepancy or a finite-sample fluctuation to be
+interpreted mechanistically.
+
+**Scientific interpretation:** T025 neither overturns T023 nor supplies a
+validated global accounting closure. T023 remains the bounded association of
+walker-centred mask change with subsequent return-memory release. T025 shows
+only that multiplying event frequency by an average immediate response has not
+yet been validated as an account of the full correlation budget or MSD; it
+omits the instantaneous term and potentially path- and history-conditioned
+return-memory contributions. No manuscript mechanism claim, quantitative
+failure claim, or successor test is authorised. A human decision is required
+before any separately versioned technical-validation or physical follow-up.
+
+### T025-C separately versioned technical correction — technical PASS; qualified reanalysis
+
+The human-authorised correction at `9bd2b652ca4f34542c88b68007551df6e69269d3`
+is directly based on this reviewed state and adds only
+`experiments/T025_technical_correction_spec/`. It preserves every original
+T025 raw/result artifact and SHA-256. Its separate reducer verifies those four
+source hashes, performs the originally specified 2,000-draw independent
+development/held-out/static run bootstrap, and reconstructs the finite-record
+MSD from matched displacement windows. All 2,000 draws are valid at both
+occupancies; the maximum per-run direct-versus-matched reconstruction residual
+is \(2.132\times10^{-14}\). The 12 correction tests and the 17 original T025
+tests pass.
+
+This resolves the two technical defects, but it is a **corrected reanalysis of
+already inspected data**, not a new pristine held-out experiment. The original
+T025 disposition remains INCONCLUSIVE. The qualified corrected accounting is:
+
+| occupancy | \(H\Delta C_{\rm window}(0)\) | \(\Delta B\) | \(P\) | \(\Delta B-P\) | conclusion |
+| --- | ---: | ---: | ---: | ---: | --- |
+| \(p=0.30\) | 11.33644 | 3.72818 | 1.60189 | 2.12629, \(z=0.294\) | immediate event prediction is compatible with the signed return budget, not established as a closure |
+| \(p=0.45\) | 3.11494 | 27.88394 | 1.37018 | 26.51376, \(z=5.257\), same sign in all draws | immediate event prediction is insufficient for the signed return budget |
+
+The direct-MSD residuals are larger because the event-only predictor excludes
+the measured instantaneous contribution. Adding that contribution is reported
+only as the labelled auxiliary comparison
+\(\Delta M-[H\Delta C_{\rm window}(0)+P]\); it equals \(\Delta B-P\) by the
+matched-window identity and is not an augmented event-only PASS. Thus T025-C
+does not establish a general event-rate-weighted Green--Kubo/MSD closure across
+the two occupancies. It strengthens the conclusion that an immediate local
+event response alone misses a large \(p=0.45\) return-memory contribution.
+
+**Next decision:** no new physical task is authorised automatically. If the
+program is to seek a quantitative closure in a justified working domain, the
+sole bounded candidate is that correlated sequences of walker-local mask
+changes, rather than isolated immediate events, carry the missing signed
+return budget. The added physical degree of freedom would be the local
+renewal-event history over the return window (for example, time since the
+preceding changed-mask event). Because the existing packet identifies this
+candidate and its likely \(p=0.45\) working region, a confirmation requires a
+new, independent preregistered packet within the fixed range. This proposal
+requires a human decision and must not be launched automatically.
+
+The resulting one-study proposal is documented in
+`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It fixes the exploratory
+working point at \(p=0.45\), preserves the immediate predictor as a comparator,
+and targets only the signed return budget with a time-shuffled-history control.
+It requires a new independent packet before any physical result can be claimed.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 
