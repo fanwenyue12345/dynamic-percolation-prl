@@ -1,0 +1,104 @@
+{
+  "bootstrap": {
+    "control_lower": 0.01988164771946055,
+    "explained_lower": 0.020549069393080543,
+    "explained_upper": 0.0396414522078693,
+    "immediate_z": 6.116916460410968,
+    "pair_z": 5.9526911755053735,
+    "support": true,
+    "technical": true,
+    "valid_draws": 2000
+  },
+  "disposition": "INCONCLUSIVE",
+  "dynamic": {
+    "507": {
+      "DeltaM_component": 49.158342815344604,
+      "identity_residual": 0.0,
+      "instantaneous_component": 242.31971310143044,
+      "return_budget": -193.16137028608583
+    },
+    "508": {
+      "DeltaM_component": 53.86004551365409,
+      "identity_residual": 0.0,
+      "instantaneous_component": 245.04522919375813,
+      "return_budget": -191.18518368010402
+    },
+    "509": {
+      "DeltaM_component": 57.87052990897269,
+      "identity_residual": 0.0,
+      "instantaneous_component": 238.9460744473342,
+      "return_budget": -181.0755445383615
+    },
+    "510": {
+      "DeltaM_component": 57.37193189206762,
+      "identity_residual": 0.0,
+      "instantaneous_component": 241.98063637841352,
+      "return_budget": -184.6087044863459
+    },
+    "511": {
+      "DeltaM_component": 61.44574934980494,
+      "identity_residual": 0.0,
+      "instantaneous_component": 244.76284135240573,
+      "return_budget": -183.3170920026008
+    },
+    "512": {
+      "DeltaM_component": 53.6424333550065,
+      "identity_residual": 0.0,
+      "instantaneous_component": 243.02186280884266,
+      "return_budget": -189.37942945383614
+    }
+  },
+  "phase": "final_velocity_response",
+  "residuals": {
+    "ctl": {
+      "mean": 16.77130949616371,
+      "z": 5.953460554023741
+    },
+    "imm": {
+      "mean": 17.224762588761564,
+      "z": 6.116916460410968
+    },
+    "pair": {
+      "mean": 16.759676822140907,
+      "z": 5.9526911755053735
+    }
+  },
+  "static": {
+    "601": {
+      "DeltaM_component": 17.591433680104032,
+      "identity_residual": 0.0,
+      "instantaneous_component": 224.0,
+      "return_budget": -206.40856631989598
+    },
+    "602": {
+      "DeltaM_component": 18.059696033810145,
+      "identity_residual": 0.0,
+      "instantaneous_component": 232.0,
+      "return_budget": -213.94030396618984
+    },
+    "603": {
+      "DeltaM_component": 18.08948309492848,
+      "identity_residual": 0.0,
+      "instantaneous_component": 228.0,
+      "return_budget": -209.91051690507152
+    },
+    "604": {
+      "DeltaM_component": 21.938312743823147,
+      "identity_residual": 0.0,
+      "instantaneous_component": 220.0,
+      "return_budget": -198.06168725617684
+    },
+    "605": {
+      "DeltaM_component": 19.977730819245775,
+      "identity_residual": 0.0,
+      "instantaneous_component": 224.0,
+      "return_budget": -204.02226918075422
+    },
+    "606": {
+      "DeltaM_component": 23.492604031209364,
+      "identity_residual": 0.0,
+      "instantaneous_component": 228.0,
+      "return_budget": -204.50739596879063
+    }
+  }
+}
