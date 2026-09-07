@@ -1,6 +1,15 @@
-# Bounded Next-Study Proposal — History-Conditioned Return Budget at p = 0.45
+# Bounded Next-Study Proposal — Disposition of the History-Conditioned Construction
 
-Status: **proposal only; no production collection or analysis is authorised by this document.**
+Status: **REVISED / WITHDRAWN as an accounting estimator on 2026-09-07. Sections A--I preserve the original proposal and its completed analytical check; they do not authorise collection or analysis. Section J is the sole replacement candidate, which likewise requires human approval before any production work.**
+
+## Reviewer disposition
+
+**Verdict: REVISE / WITHDRAW THE CURRENT CONSTRUCTION.** The one-bit history
+label may be physically informative, but the proposed aggregate estimator
+cannot by itself supply a systematic missing return-budget term when development
+and confirmation are drawn at the same physical conditions. The replacement in
+Section J tests a non-additive event-pair contribution rather than
+repartitioning a marginal single-event response.
 
 ## A. Single physical question
 
@@ -97,3 +106,70 @@ The difference \(0.2\) is exactly
 \(0.2(0.75-0.50)(4-0)\).  Therefore the proposed independent confirmation is
 mathematically nontrivial, but it must still demonstrate improvement beyond
 the time-shuffled control under the predeclared rule.
+
+## J. Final scientific decision and one replacement candidate
+
+The completed derivation is correct but changes the disposition of the
+proposal. At the stated common physical conditions, the population history
+mixtures satisfy \(q_m^C=q_m^D\) in expectation. Hence
+\(\mathbb{E}[P_{\rm hist}-P_{\rm imm}]=0\): the history split can change a
+finite-packet estimate through sampling variation in the history proportions,
+but does not add a systematic contribution to the missing \(p=0.45\) return
+budget. The synthetic example deliberately has \(q^C\ne q^D\), so it proves
+only mathematical non-equivalence under a mixture shift, not that the proposed
+same-parameter experiment addresses the observed physical residual.
+
+There is a second decisive design issue. The proposed time shuffle is within
+run and pre-mask stratum. It preserves \(\pi[r,m,h]\); therefore the stated
+aggregate \(P_{\rm hist}[r]=\sum_{m,h}\pi[r,m,h]\delta[m,h]\) is invariant
+under that shuffle. It cannot provide the promised temporally specific
+control. This is why the construction is withdrawn rather than repaired by
+adding history bins or fit parameters.
+
+### Sole replacement candidate — ordered-event interaction accounting
+
+**Physical question.** Does the robust positive \(p=0.45\) residual arise
+from a non-additive interaction of two distinct walker-local changed-mask
+events whose return windows overlap, rather than from a reweighted average of
+isolated-event responses?
+
+For every eligible ordered same-walker pair \((e_i,e_j)\) with separation
+\(1\leq s\leq H\), define its development-only interaction response by the
+exact matched four-cell contrast
+\[
+ I_H=B(e_i,e_j)-B(e_i,\bar e_j)-B(\bar e_i,e_j)+B(\bar e_i,\bar e_j),
+\]
+where \(B\) is the same matched-window signed return budget and a bar denotes
+the already defined attempted-but-unchanged exact-pre-mask control. Pool all
+eligible separations through \(H\): this is one predeclared pair-interaction
+functional, not a new collection of history groups. Let \(\rho_H\) be the
+confirmation record's corresponding ordered-pair exposure. The no-fit
+candidate correction is \(P_{\rm pair}=P_{\rm imm}+\rho_H^C I_H^D\), with
+unit coefficient. It has a possible nonzero population contribution even when
+development and confirmation have identical history mixtures, because it tests
+failure of the single-event additivity assumption itself.
+
+**Working conditions and data.** If authorised, use one disjoint 18-record
+packet at \(p=0.45\), \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\),
+\(H=256\), 64 walkers, 512 burn-in steps, and 1,024 recorded steps: six
+dynamic-development, six dynamic-confirmation, and six static-reference
+records. Retain the existing passive event-plus-velocity schema, augmented
+only by deterministic pair/control selection in the reducer; no model change,
+new fit, or additional occupancy is permitted. The expected cost is
+1,769,472 walker-steps and at most 5 MB compressed. A development support
+audit must show enough exact four-cell matches before any confirmation velocity
+is opened; otherwise the outcome is INCONCLUSIVE.
+
+**Locked confirmation test and learning value.** Derive \(I_H^D\) only from
+development velocities, derive \(\rho_H^C\) only from confirmation event
+records, hash-lock \(P_{\rm pair}\), and then open confirmation/static
+velocities for \(\Delta B\). Use the corrected three-population run-level
+bootstrap. Compare against a timestamp-permuted changed-event control within
+each run and pre-mask stratum: unlike the withdrawn label shuffle, this
+changes ordered-pair exposure while preserving event count and mask
+composition. A PASS requires a substantial independently confirmed reduction
+of the immediate residual that the timestamp control does not reproduce; a
+FAIL limits overlapping changed-event interactions as the missing account.
+Either outcome teaches whether non-additivity of sequential local renewals,
+rather than a marginal history label, is relevant to the finite-horizon return
+budget. No production study may begin without human approval.

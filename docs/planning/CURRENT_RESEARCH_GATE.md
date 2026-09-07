@@ -135,23 +135,23 @@ part of the original event-only predictor; its auxiliary use must not be
 called an event-accounting PASS.
 
 **Current status:** the human-authorised T025-C technical correction is
-complete; no further physical task is authorised automatically. A next
-physical hypothesis is justified only if a quantitative closure remains the
-target: correlated walker-local mask-change history over the return window may
-supply the missing \(p=0.45\) signed return memory. Its one added physical
-degree of freedom is local event history (for example, time since a preceding
-mask change), not an amplitude, intercept, mode model, or changed matching
-rule. A future confirmation must be preregistered and use data independent of
-any packet used to select this candidate or its working domain. Do not rerun
-the frozen original T025, add fits, alter matching/event classes, or begin
-major manuscript consolidation.
+complete and integrated; no further physical task is authorised automatically.
+The subsequent analytical review has **withdrawn** the proposed preceding-window
+history-bit estimator as an accounting test. With the same physical parameters
+in development and confirmation, its aggregate change is proportional to the
+sampled history-mixture difference and has zero population expectation; its
+within-stratum history-label shuffle also leaves its aggregate predictor
+unchanged. This limits the estimator, not the possibility that physical
+history matters.
 
-The concrete non-executing proposal is
-`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It asks only whether a
-pre-return-window changed-mask history bit gives an independently confirmed,
-temporally specific prediction of the \(p=0.45\) signed return-budget residual.
-It is exploratory in its method/domain selection, requires a disjoint new
-packet for confirmation, and has no authority to start collection.
+The single non-executing replacement candidate is
+`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md` Section J: ordered-event
+interaction accounting at \(p=0.45\). It tests a direct non-additive
+inclusion--exclusion contribution from two changed-mask events with overlapping
+return windows, using a timestamp-permuted pair-exposure control that can
+actually change the prediction. It requires a disjoint 18-record packet and
+explicit human approval. Do not rerun the frozen original T025, add fits,
+alter the completed T025-C review, or begin manuscript consolidation.
 
 ## Manuscript-level target mechanism chain
 

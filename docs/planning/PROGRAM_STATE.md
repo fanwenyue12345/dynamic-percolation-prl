@@ -231,22 +231,28 @@ does not establish a general event-rate-weighted Green--Kubo/MSD closure across
 the two occupancies. It strengthens the conclusion that an immediate local
 event response alone misses a large \(p=0.45\) return-memory contribution.
 
-**Next decision:** no new physical task is authorised automatically. If the
-program is to seek a quantitative closure in a justified working domain, the
-sole bounded candidate is that correlated sequences of walker-local mask
-changes, rather than isolated immediate events, carry the missing signed
-return budget. The added physical degree of freedom would be the local
-renewal-event history over the return window (for example, time since the
-preceding changed-mask event). Because the existing packet identifies this
-candidate and its likely \(p=0.45\) working region, a confirmation requires a
-new, independent preregistered packet within the fixed range. This proposal
-requires a human decision and must not be launched automatically.
+**Next decision:** the one-bit preceding-event history proposal has been
+**REVISED / WITHDRAWN as a systematic accounting estimator**. Its completed
+derivation gives
+\[
+P_{\rm hist}-P_{\rm imm}=\sum_m\pi_m^C(q_m^C-q_m^D)(\delta_{m1}-\delta_{m0}).
+\]
+Development and confirmation use the same physical parameters, so
+\(q_m^C=q_m^D\) in population. The split can change a finite-packet aggregate
+through sampled-mixture differences, but cannot itself account for the
+systematic \(p=0.45\) missing return budget. Its within-run/pre-mask label
+shuffle also preserves the stated aggregate weights and cannot be a temporal
+control. The synthetic example proves only mixture-shift non-equivalence.
 
-The resulting one-study proposal is documented in
-`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It fixes the exploratory
-working point at \(p=0.45\), preserves the immediate predictor as a comparator,
-and targets only the signed return budget with a time-shuffled-history control.
-It requires a new independent packet before any physical result can be claimed.
+If the program is to seek a quantitative closure, the sole replacement
+candidate is bounded **ordered-event interaction accounting** at \(p=0.45\).
+It directly measures the four-cell inclusion--exclusion response of two
+changed-mask events whose \(H=256\) return windows overlap, then uses the
+independently measured ordered-pair exposure with unit coefficient. This tests
+a non-additive missing contribution rather than repartitioning a marginal
+single-event average. It requires a new 18-record independent packet inside
+\(0.30\leq p\leq0.50\) and human approval before any production work. The
+complete decision and protocol are in `docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 
