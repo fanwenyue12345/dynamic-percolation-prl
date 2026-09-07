@@ -3,10 +3,10 @@
 TASK: T025_technical_correction_spec
 STATUS: REVIEW
 LAST UPDATE: 2026-09-07
-COMPLETED MILESTONES: Rebuilt this correction-specification branch on the reviewed T025 planning/evidence commit `71b68b9e50e02847a0ce08428d2b6043f066ac5d`, preserving its original T023--T025 artifacts and planning state. Transplanted only this separately versioned, non-executing correction-specification directory. The scope freezes the original packet, event definition, matching, predictor, horizon, IDs, and physical hypothesis. It specifies nested development/held-out/static resampling, retains the original invalid-draw and <1600-valid-draw INCONCLUSIVE rules, and defines the exact finite-record displacement-square identity. Test-first synthetic pre-execution checks cover the two new protocol clauses plus the previous seven synthetic cases.
-CURRENT MILESTONE: Independent reviewer approval of the frozen correction specification; no correction-specific packet reducer exists or may run before that approval.
-CURRENT NUMERICAL RESULT: Synthetic checks pass 8/8 on the rebuilt reviewed base. No T025 raw or derived artifact has been opened by this harness, reduced, modified, or reclassified in this task.
-BLOCKERS: Reviewer approval is required before a correction-specific packet reducer or any corrected analysis may execute.
-NEXT STEP: Reviewer checks this specification, including the nested draw contract and finite-record weights; only an explicit subsequent authorization may start implementation against the existing packet.
+COMPLETED MILESTONES: Rebuilt this correction branch on reviewed commit `71b68b9e50e02847a0ce08428d2b6043f066ac5d`, preserving original T023--T025 artifacts and planning state. Implemented a separate refusal-gated reducer, verified the original raw/development/structural/final hashes before response access, and executed the authorized corrected reanalysis once. The reducer uses the frozen 2,000-draw development/held-out/static resampling and exact matched-window displacement-square reconstruction. Synthetic and reducer contracts pass 12/12; the unchanged original T025 test suite passes 17/17.
+CURRENT MILESTONE: Independent review of the separately versioned corrected-reanalysis artifact and its residual accounting.
+CURRENT NUMERICAL RESULT: Both occupancies retain 2,000 valid draws. Maximum direct-versus-matched reconstruction residual is `2.132e-14`. At p=0.30: instantaneous=11.336444, signed return=3.728178, P=1.601888, return residual=2.126289. At p=0.45: instantaneous=3.114937, signed return=27.883944, P=1.370184, return residual=26.513760. The original T025 disposition remains INCONCLUSIVE.
+BLOCKERS: No technical execution blocker remains. Independent reviewer assessment is required before any scientific claim or further task.
+NEXT STEP: Reviewer independently checks `results/CORRECTED_REANALYSIS.json`, its provenance, and the preserved original classification.
 GIT BRANCH: agent/physics-research-codex/5201618fb880
-LATEST COMMIT: pending corrected-base commit
+LATEST COMMIT: pending corrected-reanalysis commit

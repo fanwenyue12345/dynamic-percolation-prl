@@ -43,14 +43,19 @@ This command is intentionally incapable of running a corrected reduction.
 
 ## Main result
 
-Pending reviewer approval.  The tests establish only that the specified
-finite-record identity agrees with direct displacement squares on independent
-small examples and that the prescribed bootstrap has distinct development,
-held-out dynamic, and static run draws.  They establish no T025 transport
-result or scientific conclusion.
+The authorized corrected reanalysis has run exactly once and is stored in
+`results/CORRECTED_REANALYSIS.json` with matching provenance.  It retained
+2,000/2,000 valid nested bootstrap draws at each occupancy and reproduced the
+direct displacement-square value with the matched-window reconstruction to
+`2.132e-14` maximum absolute per-run residual.  See `RESULTS_SUMMARY.md` for
+the separate instantaneous, signed-return, prediction, and residual values.
+
+The original T025 classification remains INCONCLUSIVE; this separately
+labelled output awaits independent scientific review.
 
 ## Limitations
 
-The harness tests algebra and bootstrap topology on synthetic data.  It does
-not validate the frozen packet contents, compute a residual, or demonstrate
-that the original event predictor succeeds or fails after correction.
+The synthetic harness tests algebra and bootstrap topology, while the new
+reducer checks the immutable source hash chain before reading response data.
+Neither result establishes a physical mechanism, modifies the original T025
+artifacts, or changes its original classification.
