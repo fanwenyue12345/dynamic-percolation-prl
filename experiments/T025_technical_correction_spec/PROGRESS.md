@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: Both occupancies retain 2,000 valid draws. Maximum dir
 BLOCKERS: No technical execution blocker remains. Independent reviewer assessment is required before any scientific claim or further task.
 NEXT STEP: Reviewer independently checks `results/CORRECTED_REANALYSIS.json`, its provenance, and the preserved original classification.
 GIT BRANCH: agent/physics-research-codex/9c62b119bc40
-LATEST COMMIT: 7d89300 base; bounded-analytical-check commit pending
+LATEST COMMIT: 6b37c61eef3c12877a185d00d8717e2c1d7fc219 (bounded analytical check)
