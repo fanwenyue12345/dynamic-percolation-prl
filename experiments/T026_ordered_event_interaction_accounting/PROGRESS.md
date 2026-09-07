@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: Corrected three-population bootstrap retains 2,000/2,0
 BLOCKERS: The bounded stopping rule prohibits automatic model extension, added terms, parameters, or dataset expansion after this INCONCLUSIVE result.
 NEXT STEP: Independent reviewer checks the immutable packet hash chain, staged access artifacts, corrected bootstrap code/result, and stopping-rule classification.
 GIT BRANCH: agent/physics-research-codex/83db34fa634d
-LATEST COMMIT: pending T026 result commit
+LATEST COMMIT: 8958b68e0669e35c4e68473bd97187c8e178634f
