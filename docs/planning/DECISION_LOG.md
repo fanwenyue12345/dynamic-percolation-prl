@@ -334,3 +334,33 @@ Do not delete previous decisions when the research direction changes.
   bounded pair-interaction study. PASS would establish only a finite-horizon
   \(p=0.45\) accounting contribution; FAIL/INCONCLUSIVE would stop automatic
   expansion and return to a human direction decision.
+
+## 2026-09-07 — T026 ordered-event interaction confirmation: INCONCLUSIVE
+
+- **Related task ID:** T026 / WENY-17.
+- **Question:** Can the robust \(p=0.45\) immediate signed-return residual be
+  materially and temporally specifically reduced by the four-cell interaction
+  of two same-walker changed-mask events with overlapping return windows?
+- **New evidence:** The single authorised 18-record packet used the locked
+  \(p=0.45\), \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), and
+  \(H=256\) conditions. Independent review verified all 12 pre-production and
+  staging contracts, the 3,461,266-byte raw archive SHA-256
+  `0f029e1705fc72b1acd186b3fa0ca96eed3285083a68873fce72f212f086862d`, and
+  all 66 manifest payload hashes. The result-only bootstrap correction was
+  independently reproduced byte-for-byte; it propagates development,
+  confirmation, and static run uncertainty while preserving raw and velocity
+  artifacts.
+- **Result:** The immediate residual is \(17.2233\) with \(z=6.056\). The
+  pair-corrected residual is \(16.7761\) with \(z=4.791\), and its 95%
+  explained-residual interval is \([-0.1639,0.2803]\). The timestamp-permuted
+  pair-exposure control is non-discriminating. Matched-window reconstruction
+  identities are exact.
+- **Decision:** Execution/accounting is PASS WITH MINOR CORRECTION; the
+  preregistered scientific outcome is **INCONCLUSIVE**. This excludes neither
+  T023's bounded finite-horizon structure--return-memory association nor the
+  broader hypothesis. It limits only this pair-truncated accounting candidate.
+- **PRL implication and gate:** The independent quantitative
+  structure--dynamics closure remains BLOCKING. Preserve all T026 artifacts;
+  do not add a successor packet, fitted term, parameter, T025-C rerun, or data
+  expansion, and do not start manuscript consolidation. Any new physical
+  direction requires a genuine human decision.
