@@ -279,3 +279,20 @@ Do not delete previous decisions when the research direction changes.
   not an automatically launched task: independently test whether
   walker-local renewal-event history predicts the robust \(p=0.45\) signed
   return residual in a preregistered new packet within the fixed scope.
+
+## 2026-09-07 — One bounded next-study proposal prepared; no study launched
+
+- **Related task ID:** Next-study proposal / WENY-17.
+- **Question:** Can a single preceding-window changed-mask history bit predict
+  the corrected \(p=0.45\) signed return-budget residual beyond the immediate
+  event predictor, rather than merely reweighting event strata?
+- **Proposal:** `BOUNDED_NEXT_STUDY_PROPOSAL.md` defines a new 18-record,
+  \(p=0.45\)-only, preregistered packet with development, confirmation, and
+  static partitions; no existing T025-C run may supply confirmation. The
+  primary target is \(\Delta B\), not the full MSD or \(D_\infty\); the
+  immediate predictor and a within-stratum time-shuffled-history control are
+  retained comparators.
+- **Status:** This is exploratory selection based on inspected T025-C evidence,
+  not a physical conclusion. The proposal specifies a quantitative success
+  rule and stopping rule but does not authorise simulation, a new model, or a
+  successor task. Human approval is required before implementation.

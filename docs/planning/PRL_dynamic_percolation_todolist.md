@@ -24,6 +24,12 @@
   大范围参数覆盖、普适标度、规则变体、完整 \(D_\infty\) 证明等，下文历史 TODO
   中出现时均为条件性的 strengthening / future objectives，而非当前同时必需条件。
 
+当前唯一的后续研究提案见 `BOUNDED_NEXT_STUDY_PROPOSAL.md`：在独立的
+\(p=0.45\) packet 中检验一个“回返窗口内是否已有 changed-mask event”的
+history bit 是否预测 signed return budget residual，并与同一 run/mask 内的
+time-shuffled history control 比较。该提案只是预注册草案；尚未授权采集、模拟或
+物理模型选择。
+
 ---
 
 ## 0. 总目标与 PRL 判据

@@ -242,6 +242,12 @@ candidate and its likely \(p=0.45\) working region, a confirmation requires a
 new, independent preregistered packet within the fixed range. This proposal
 requires a human decision and must not be launched automatically.
 
+The resulting one-study proposal is documented in
+`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It fixes the exploratory
+working point at \(p=0.45\), preserves the immediate predictor as a comparator,
+and targets only the signed return budget with a time-shuffled-history control.
+It requires a new independent packet before any physical result can be claimed.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

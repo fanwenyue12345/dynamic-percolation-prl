@@ -146,6 +146,13 @@ any packet used to select this candidate or its working domain. Do not rerun
 the frozen original T025, add fits, alter matching/event classes, or begin
 major manuscript consolidation.
 
+The concrete non-executing proposal is
+`docs/planning/BOUNDED_NEXT_STUDY_PROPOSAL.md`. It asks only whether a
+pre-return-window changed-mask history bit gives an independently confirmed,
+temporally specific prediction of the \(p=0.45\) signed return-budget residual.
+It is exploratory in its method/domain selection, requires a disjoint new
+packet for confirmation, and has no authority to start collection.
+
 ## Manuscript-level target mechanism chain
 
 The whole Paper-II story should be kept organized around the following causal chain:
