@@ -66,3 +66,34 @@ The final two conditions prevent a mere failure to reject a discrepancy from bei
 A PASS would establish a bounded, finite-horizon predictive relation for the signed return budget at the stated \(p=0.45\) conditions. It would not prove causal uniqueness, predict the full MSD curve, establish \(D_\infty\), or license an all-parameter closure claim.
 
 If the history predictor fails to improve over its shuffled control, or leaves a robust residual, the result limits this one-event-history degree of freedom; it does not prove a mode or nonlocal mechanism. Stop after that result and return to a human decision gate—do not add a mode model, extra history variables, new matching scheme, further occupancy, or a scan automatically.
+
+## I. Completed bounded analytical check
+
+This check asks only whether the proposed history split can alter the aggregate
+return-budget prediction, rather than merely relabel the original average.
+For a mask \(m\), write \(q_m^D\) and \(q_m^C\) for the history-one fractions
+in development and confirmation, and let the development conditional responses
+be \(\delta_{m0}\) and \(\delta_{m1}\).  If the immediate development response
+is the corresponding collapsed quantity
+\(\delta_m=q_m^D\delta_{m1}+(1-q_m^D)\delta_{m0}\), then
+
+\[
+P_{\rm hist}-P_{\rm imm}
+=\sum_m \pi_m^C\,(q_m^C-q_m^D)(\delta_{m1}-\delta_{m0}).
+\]
+
+Thus the split is only a repartition when either the conditional responses are
+equal or the confirmation and development history mixtures coincide.  It can
+change the aggregate prediction when both the conditional response and the
+history mixture differ.  This is an eligibility result, not evidence that the
+history bit improves prediction.
+
+Synthetic example (one mask only): let
+\(\delta_0=0\), \(\delta_1=4\), \(q^D=1/2\),
+\(\pi^C=0.2\), and \(q^C=3/4\).  Then
+\(P_{\rm imm}=0.2\times2=0.4\), whereas
+\(P_{\rm hist}=0.2\times(0.25\times0+0.75\times4)=0.6\).
+The difference \(0.2\) is exactly
+\(0.2(0.75-0.50)(4-0)\).  Therefore the proposed independent confirmation is
+mathematically nontrivial, but it must still demonstrate improvement beyond
+the time-shuffled control under the predeclared rule.
