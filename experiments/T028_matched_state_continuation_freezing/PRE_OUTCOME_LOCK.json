@@ -1,0 +1,998 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "outer_units": [
+      "six independent T028 parent runs",
+      "six independent T026 static-reference runs for C"
+    ],
+    "seed": 20260928
+  },
+  "comparators": {
+    "A": "normal future renewal from the post-step checkpoint",
+    "B": "same checkpoint with future renewal suppressed",
+    "C": "existing six-run T026 static-reference ensemble"
+  },
+  "conditions": {
+    "burn_in": 512,
+    "gamma": 1,
+    "m": 100,
+    "p": 0.45,
+    "record_length": 1024,
+    "seed_base": 20260908,
+    "tau": 50,
+    "walkers": 64
+  },
+  "effect_resolution_criterion": {
+    "effect": "An A-B anchored-b effect is called resolved only when abs(mean)>=1.0 and its parent-bootstrap 95% interval excludes zero.",
+    "precision": "The paired estimate and interval are reported regardless; this pilot does not create a PASS/FAIL mechanism claim."
+  },
+  "horizon": 256,
+  "limits": {
+    "cpu_cap_hours": 2,
+    "new_raw_data_cap_bytes": 1073741824,
+    "parent_runs": 6
+  },
+  "no_outcomes_inspected": true,
+  "origin_selection": "For each parent and pre-mask m, choose the attempted-but-locally-unchanged origin with minimum fixed splitmix rank over (parent seed, record index, walker, m); selection uses no future displacement or return outcome.",
+  "parents": [
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run701/mask_0.bin",
+          "sha256": "15083fe953c5c04dad5db6bb60c1416cfe2e226ec32675f2989850c2b23497c3"
+        },
+        "1": {
+          "path": "data/parents/run701/mask_1.bin",
+          "sha256": "ec0b8825413b797ff3ee769bc35af8c1196ab418234aceb908952b2894d4b3c8"
+        },
+        "10": {
+          "path": "data/parents/run701/mask_10.bin",
+          "sha256": "22f0c57ad8f5226573d5cfcf9c7bdbf874ae47dcbee0a0aba31bccf7c4c84da1"
+        },
+        "11": {
+          "path": "data/parents/run701/mask_11.bin",
+          "sha256": "cd89b5e50889f240470376faf19f3860d4065a915eee10d4d12c967973aafebd"
+        },
+        "12": {
+          "path": "data/parents/run701/mask_12.bin",
+          "sha256": "2bbce54418a003ec42c250c138335702803a75db9006cf569437282b76f03543"
+        },
+        "13": {
+          "path": "data/parents/run701/mask_13.bin",
+          "sha256": "ae4713e3ca65816755e5ebb94d76957d7ed9fa2bc821e73a20a7113bdebcb20f"
+        },
+        "14": {
+          "path": "data/parents/run701/mask_14.bin",
+          "sha256": "d0fb76347e8483862107a7e66636b1ae961deeb042aa20f78c39ee54bddf4c55"
+        },
+        "15": {
+          "path": "data/parents/run701/mask_15.bin",
+          "sha256": "30713fdbdb5baa8463cb1442217a78e1b354f9d487dc69bd7e3d8c0a6e6c4f3b"
+        },
+        "2": {
+          "path": "data/parents/run701/mask_2.bin",
+          "sha256": "134b28e020a3af67a8d24b4a2e224e65c010cb15f70ad6d000dbc854efe158f8"
+        },
+        "3": {
+          "path": "data/parents/run701/mask_3.bin",
+          "sha256": "4d15bc7f3ae03cc2ccbeeea348acc70adc83f077bf08f945586e35822868da86"
+        },
+        "4": {
+          "path": "data/parents/run701/mask_4.bin",
+          "sha256": "d27c19dbe6a34f99821c2fe3fddfed1b9128910f5691e6da86e00aee52962bdd"
+        },
+        "5": {
+          "path": "data/parents/run701/mask_5.bin",
+          "sha256": "180a5d3c4366071372ccc7672243782c8ca5facc678f5191b6405897665c0bbb"
+        },
+        "6": {
+          "path": "data/parents/run701/mask_6.bin",
+          "sha256": "5710aaec026b12f6b391aedf8d1900bae465a7be47eb130d933377ca20398a12"
+        },
+        "7": {
+          "path": "data/parents/run701/mask_7.bin",
+          "sha256": "83641885b11394e36f9126f55fa678bc6e139b6ff0e1d6aea3ed749f18833866"
+        },
+        "8": {
+          "path": "data/parents/run701/mask_8.bin",
+          "sha256": "12eeb2af9baaba765c4a87acbc9f45cd2828c7c9632c4005ae0fe59cfbb45be6"
+        },
+        "9": {
+          "path": "data/parents/run701/mask_9.bin",
+          "sha256": "88b0456e3a4ade9fc251440e67a317b5f2d0336acd275f1338a045c586ab65c4"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 136,
+          "U": 3533
+        },
+        "1": {
+          "E": 127,
+          "U": 2875
+        },
+        "10": {
+          "E": 164,
+          "U": 3928
+        },
+        "11": {
+          "E": 195,
+          "U": 4642
+        },
+        "12": {
+          "E": 140,
+          "U": 4152
+        },
+        "13": {
+          "E": 198,
+          "U": 4908
+        },
+        "14": {
+          "E": 200,
+          "U": 4638
+        },
+        "15": {
+          "E": 216,
+          "U": 4854
+        },
+        "2": {
+          "E": 106,
+          "U": 2848
+        },
+        "3": {
+          "E": 153,
+          "U": 4007
+        },
+        "4": {
+          "E": 111,
+          "U": 2911
+        },
+        "5": {
+          "E": 175,
+          "U": 4224
+        },
+        "6": {
+          "E": 152,
+          "U": 3824
+        },
+        "7": {
+          "E": 203,
+          "U": 4597
+        },
+        "8": {
+          "E": 113,
+          "U": 2788
+        },
+        "9": {
+          "E": 161,
+          "U": 4257
+        }
+      },
+      "directory": "data/parents/run701",
+      "eligible_origins": 65536,
+      "run": 701,
+      "seed": 1511430159928078176,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run702/mask_0.bin",
+          "sha256": "90f7b9b4489d679a01e311c4336f94fb1816c19b633329b0fabf2055bd2a51c3"
+        },
+        "1": {
+          "path": "data/parents/run702/mask_1.bin",
+          "sha256": "fa07faa1d2d165883b97ffb2b429ec32fb56fc464feb185e9b70ace10f265639"
+        },
+        "10": {
+          "path": "data/parents/run702/mask_10.bin",
+          "sha256": "a4419915b15e7d68363e9838c38ff0937e59b3568c5bfaa2b9f02ae6f17086b4"
+        },
+        "11": {
+          "path": "data/parents/run702/mask_11.bin",
+          "sha256": "1d3c6d832f3a26d765496e0cf215ca00ce4db4d1e3eecccbd55477728481e413"
+        },
+        "12": {
+          "path": "data/parents/run702/mask_12.bin",
+          "sha256": "68492e3c6476ef224998acf6e69ec67c98044576370726654e1b576cf1719c7a"
+        },
+        "13": {
+          "path": "data/parents/run702/mask_13.bin",
+          "sha256": "0621e5b1252d64aaa42db422547644faadaa551788fff06b9a731c66d863ac26"
+        },
+        "14": {
+          "path": "data/parents/run702/mask_14.bin",
+          "sha256": "95bcaeaf5add95a083aa0bba3d6947c7097b70a1921f160fcb2a11c9f7be2105"
+        },
+        "15": {
+          "path": "data/parents/run702/mask_15.bin",
+          "sha256": "5b68c3aeb045a168553a2a3ea0d0c4838c6016b3e59f2b200ddc78e45bc81762"
+        },
+        "2": {
+          "path": "data/parents/run702/mask_2.bin",
+          "sha256": "3b86f2a751add8b5223af687239b2cebd3aba643abd57b8919c854f84cfdbc7c"
+        },
+        "3": {
+          "path": "data/parents/run702/mask_3.bin",
+          "sha256": "12e7e0f19473c0b10f530722358529004d100a9a581ef1bf3db2c04301d8d45a"
+        },
+        "4": {
+          "path": "data/parents/run702/mask_4.bin",
+          "sha256": "7c2567edd51f18570e814dc45111d32f8543413f10f40c7f3f9a9c032c317b83"
+        },
+        "5": {
+          "path": "data/parents/run702/mask_5.bin",
+          "sha256": "a7400229baeea70c107bb4553e18a6a49114c8c2f66f7e9cd8ebf084740d9458"
+        },
+        "6": {
+          "path": "data/parents/run702/mask_6.bin",
+          "sha256": "b2b1b30795e0e4a4a07b650784983d46668a827df52652dbd930bbd2415a40f3"
+        },
+        "7": {
+          "path": "data/parents/run702/mask_7.bin",
+          "sha256": "9062a52a95226c9d1edc5a5141c27450eaaad6196ed74df1781266d95a21d52a"
+        },
+        "8": {
+          "path": "data/parents/run702/mask_8.bin",
+          "sha256": "7a6c9d137544357de62d8588812dc18396d4e33b0e8b491c15cca71543612891"
+        },
+        "9": {
+          "path": "data/parents/run702/mask_9.bin",
+          "sha256": "4c4165ed54d058f95fa6a0b48519fd8570fda6f634c306713929eef7cdea3a8d"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 127,
+          "U": 3740
+        },
+        "1": {
+          "E": 109,
+          "U": 2706
+        },
+        "10": {
+          "E": 139,
+          "U": 3534
+        },
+        "11": {
+          "E": 204,
+          "U": 4772
+        },
+        "12": {
+          "E": 144,
+          "U": 4137
+        },
+        "13": {
+          "E": 208,
+          "U": 5117
+        },
+        "14": {
+          "E": 196,
+          "U": 4623
+        },
+        "15": {
+          "E": 210,
+          "U": 4991
+        },
+        "2": {
+          "E": 120,
+          "U": 2686
+        },
+        "3": {
+          "E": 167,
+          "U": 3927
+        },
+        "4": {
+          "E": 123,
+          "U": 2879
+        },
+        "5": {
+          "E": 203,
+          "U": 4324
+        },
+        "6": {
+          "E": 176,
+          "U": 4191
+        },
+        "7": {
+          "E": 239,
+          "U": 4621
+        },
+        "8": {
+          "E": 91,
+          "U": 2593
+        },
+        "9": {
+          "E": 185,
+          "U": 4054
+        }
+      },
+      "directory": "data/parents/run702",
+      "eligible_origins": 65536,
+      "run": 702,
+      "seed": 4860690207370604521,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run703/mask_0.bin",
+          "sha256": "86377a7c86317215c44adabe76520cbbe33e2edb71bb013f031a02db19c59039"
+        },
+        "1": {
+          "path": "data/parents/run703/mask_1.bin",
+          "sha256": "299fd0a1a45bd0c81eb4ac0aa1a25cba91e0ff55582c181ce883d833fe0777b7"
+        },
+        "10": {
+          "path": "data/parents/run703/mask_10.bin",
+          "sha256": "894d8b6b864ae854c67e3387a48e8c97060ef11d49dd08e52716e86a93913b20"
+        },
+        "11": {
+          "path": "data/parents/run703/mask_11.bin",
+          "sha256": "4e8065a1941d5c9217ba633bdcba6762919ca20f44b321633d05f32ccc9d92c3"
+        },
+        "12": {
+          "path": "data/parents/run703/mask_12.bin",
+          "sha256": "231a865935aeed952faf8c26ebe3595a10e14c881b7fa007726722293eda7026"
+        },
+        "13": {
+          "path": "data/parents/run703/mask_13.bin",
+          "sha256": "aa70e750f7576b99c04da457065c1ba8711ae6c133b0342724c82ace004405e3"
+        },
+        "14": {
+          "path": "data/parents/run703/mask_14.bin",
+          "sha256": "d636107454b351c79af84aa31360b344ef52c5a3ffbabb8c946891c7dc350582"
+        },
+        "15": {
+          "path": "data/parents/run703/mask_15.bin",
+          "sha256": "e601798fdb79968be6915dd92acb82808681d9afd0ce1c7af3623f839f436e0e"
+        },
+        "2": {
+          "path": "data/parents/run703/mask_2.bin",
+          "sha256": "74a19251f94de6cbd63aa93c33411b78a572c139f85d22cde1ab3657c541ff49"
+        },
+        "3": {
+          "path": "data/parents/run703/mask_3.bin",
+          "sha256": "f4fed4b28809be91f449b5f210ec0a1516b8f02deddd20ccb842afaa3c9faf38"
+        },
+        "4": {
+          "path": "data/parents/run703/mask_4.bin",
+          "sha256": "f02c60fc98410ffe6cbe16bc1c5909bb187bc8182642b254041419ca0721621d"
+        },
+        "5": {
+          "path": "data/parents/run703/mask_5.bin",
+          "sha256": "f05b58abccea6eb2a8aa07de5bb91c07b5b5fc4ec8b4e985a994179079fafeac"
+        },
+        "6": {
+          "path": "data/parents/run703/mask_6.bin",
+          "sha256": "765ed98f2eed6549decee4c149266f38ca42540054012d2a273358374829941f"
+        },
+        "7": {
+          "path": "data/parents/run703/mask_7.bin",
+          "sha256": "7da96eeef48c244bcdc9d076d9e1dd24a7d91340ae827b2941508fb5c9a1cb5b"
+        },
+        "8": {
+          "path": "data/parents/run703/mask_8.bin",
+          "sha256": "9db3f82bf5f0c48405ef961c0d86f70dd739b8cae30e095903250ee5d1978556"
+        },
+        "9": {
+          "path": "data/parents/run703/mask_9.bin",
+          "sha256": "b133863244f39014c091d4ff5eefe9d213801749720d7570c1c06df8104bc4a8"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 141,
+          "U": 4019
+        },
+        "1": {
+          "E": 122,
+          "U": 2991
+        },
+        "10": {
+          "E": 150,
+          "U": 3856
+        },
+        "11": {
+          "E": 205,
+          "U": 4487
+        },
+        "12": {
+          "E": 150,
+          "U": 3984
+        },
+        "13": {
+          "E": 182,
+          "U": 4641
+        },
+        "14": {
+          "E": 174,
+          "U": 4680
+        },
+        "15": {
+          "E": 206,
+          "U": 4890
+        },
+        "2": {
+          "E": 102,
+          "U": 2689
+        },
+        "3": {
+          "E": 181,
+          "U": 4038
+        },
+        "4": {
+          "E": 119,
+          "U": 3071
+        },
+        "5": {
+          "E": 172,
+          "U": 4160
+        },
+        "6": {
+          "E": 172,
+          "U": 3968
+        },
+        "7": {
+          "E": 196,
+          "U": 4663
+        },
+        "8": {
+          "E": 110,
+          "U": 2866
+        },
+        "9": {
+          "E": 139,
+          "U": 4012
+        }
+      },
+      "directory": "data/parents/run703",
+      "eligible_origins": 65536,
+      "run": 703,
+      "seed": 17730339481619610895,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run704/mask_0.bin",
+          "sha256": "0080888d38c4c685f8c1b38fcfade1ede81943b0f6fd3eceadbb3a0dfd46eb6f"
+        },
+        "1": {
+          "path": "data/parents/run704/mask_1.bin",
+          "sha256": "e5194346ab708b8504e3ee5fa16c36277ea3062edf7b968dbce3111053112d30"
+        },
+        "10": {
+          "path": "data/parents/run704/mask_10.bin",
+          "sha256": "83de14046319ded7eb69f35664f379e669dd86cd672fd58da9740da65e444c18"
+        },
+        "11": {
+          "path": "data/parents/run704/mask_11.bin",
+          "sha256": "1127e28b4c0dd9d0cd8ed3b31d49d78687ce554a7693be13efdec3b3351ad794"
+        },
+        "12": {
+          "path": "data/parents/run704/mask_12.bin",
+          "sha256": "58d809725ae8d78e610b62edff000cc96106b5202e0087c8001fe91166db4a73"
+        },
+        "13": {
+          "path": "data/parents/run704/mask_13.bin",
+          "sha256": "1a940450e326a010ecf952f9e409ef3f4d9332e3087627c398c31be9ecc894fc"
+        },
+        "14": {
+          "path": "data/parents/run704/mask_14.bin",
+          "sha256": "a70679547854fd5440edab486fd690f862fa79917d4c69da8f1886733cbadb7a"
+        },
+        "15": {
+          "path": "data/parents/run704/mask_15.bin",
+          "sha256": "5eb199ccc2862fbd9f701475398d958e70ecd1828ddafd3a134b24b2f367356e"
+        },
+        "2": {
+          "path": "data/parents/run704/mask_2.bin",
+          "sha256": "e65188fd8b27d93366bdff8624c44f2d9a607e4769115d2d0b1e5ecc84b50fbf"
+        },
+        "3": {
+          "path": "data/parents/run704/mask_3.bin",
+          "sha256": "4280c566389ef88cfbdefffe36fe25a32f40efc74c6fbbc4ccfceaa245db57e7"
+        },
+        "4": {
+          "path": "data/parents/run704/mask_4.bin",
+          "sha256": "35829feaba4da697f78137e2d5110a9a65451156ad540afdfd6f4b80db22292e"
+        },
+        "5": {
+          "path": "data/parents/run704/mask_5.bin",
+          "sha256": "c591f646afe2aeb64a33b68fa1daf1670e7656eaf33d81101db6f6833fbad257"
+        },
+        "6": {
+          "path": "data/parents/run704/mask_6.bin",
+          "sha256": "f3374895094e426afcacaa6bce6f445f78f2728723afcd1ace40e6a8889b1d43"
+        },
+        "7": {
+          "path": "data/parents/run704/mask_7.bin",
+          "sha256": "9bb2c5fe835bb74c90163c58cd7246296fea5919a3a5c20fae382d6d84b982ba"
+        },
+        "8": {
+          "path": "data/parents/run704/mask_8.bin",
+          "sha256": "13f36e25f455e6c935d9fb8ee0eaf6b2c1d67b16d28515fbb1f079e2132e2d1e"
+        },
+        "9": {
+          "path": "data/parents/run704/mask_9.bin",
+          "sha256": "69c2cc840c0f15c76458121e817271c980586f6ce2ff7864d56584effa2e956b"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 124,
+          "U": 3818
+        },
+        "1": {
+          "E": 110,
+          "U": 2979
+        },
+        "10": {
+          "E": 164,
+          "U": 4395
+        },
+        "11": {
+          "E": 184,
+          "U": 4671
+        },
+        "12": {
+          "E": 159,
+          "U": 4017
+        },
+        "13": {
+          "E": 189,
+          "U": 4645
+        },
+        "14": {
+          "E": 173,
+          "U": 4940
+        },
+        "15": {
+          "E": 217,
+          "U": 4985
+        },
+        "2": {
+          "E": 105,
+          "U": 2740
+        },
+        "3": {
+          "E": 168,
+          "U": 3814
+        },
+        "4": {
+          "E": 100,
+          "U": 2748
+        },
+        "5": {
+          "E": 151,
+          "U": 4011
+        },
+        "6": {
+          "E": 140,
+          "U": 3909
+        },
+        "7": {
+          "E": 191,
+          "U": 4729
+        },
+        "8": {
+          "E": 105,
+          "U": 2767
+        },
+        "9": {
+          "E": 162,
+          "U": 3926
+        }
+      },
+      "directory": "data/parents/run704",
+      "eligible_origins": 65536,
+      "run": 704,
+      "seed": 5565434532623210758,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run705/mask_0.bin",
+          "sha256": "9c3d8f820ff308fc56557174f52885342988e5b1daa1aa5857768aca4556ef12"
+        },
+        "1": {
+          "path": "data/parents/run705/mask_1.bin",
+          "sha256": "5be9b19137ab6e63abda9df9064189aa23b9a1c7d09f384821d0d6d7b3e947bb"
+        },
+        "10": {
+          "path": "data/parents/run705/mask_10.bin",
+          "sha256": "200b9dc91ee84509c82cbe91520bae26d7b1a1fa014b7a6dc5f652efca9e3c81"
+        },
+        "11": {
+          "path": "data/parents/run705/mask_11.bin",
+          "sha256": "6ba283e69cd3c5b2faf16fdda710d41cdb9dff1d793192a8124deebc36a0b73f"
+        },
+        "12": {
+          "path": "data/parents/run705/mask_12.bin",
+          "sha256": "19025659882d81e18fffd50ba2f8c4f5940097e4a47b59da3c2c947d45cb04eb"
+        },
+        "13": {
+          "path": "data/parents/run705/mask_13.bin",
+          "sha256": "45970cd472d4ab2d3c647fee525a51830007ae9b0b167a5572562bb15b59c827"
+        },
+        "14": {
+          "path": "data/parents/run705/mask_14.bin",
+          "sha256": "647633a8c7de4b21d1cd802f2bd6fbfb9eb46d3fd3926123c944e1d2f81ed89d"
+        },
+        "15": {
+          "path": "data/parents/run705/mask_15.bin",
+          "sha256": "2e928d2dff26d6c8a0912c3cd0a4ccb8c1be2796616d828d76aca08e2d8ec6bf"
+        },
+        "2": {
+          "path": "data/parents/run705/mask_2.bin",
+          "sha256": "d8c949b458c55874eab1cff4a5f37a1f57d6ec525c10af530a1e4e4df87cb180"
+        },
+        "3": {
+          "path": "data/parents/run705/mask_3.bin",
+          "sha256": "9927d84701d635f6cf8694564ad7e39543b5404a0d962c342d5bb76966f9ef5f"
+        },
+        "4": {
+          "path": "data/parents/run705/mask_4.bin",
+          "sha256": "e2a7d95618ce422b1585145427bb5684ef6f68219b9e81058327870f91a824b4"
+        },
+        "5": {
+          "path": "data/parents/run705/mask_5.bin",
+          "sha256": "2ae664acaeb0d0b24d370050f1357737e5e95daf1395b485e91d4e5ab0a47a13"
+        },
+        "6": {
+          "path": "data/parents/run705/mask_6.bin",
+          "sha256": "833c91f6687bbc41fbf2c6b60d31f5d01733281e637f25095a24cc4090a4b199"
+        },
+        "7": {
+          "path": "data/parents/run705/mask_7.bin",
+          "sha256": "e7b0d1e10e91cd762f3c7e014fb1a3fa51406330bf720faacca979633b0fb580"
+        },
+        "8": {
+          "path": "data/parents/run705/mask_8.bin",
+          "sha256": "e5e9fd172ec821e5a855b45dcf3874ab52589a3c0219def96e6c106db8f7fd74"
+        },
+        "9": {
+          "path": "data/parents/run705/mask_9.bin",
+          "sha256": "dac70b77d62d0509953afff865b701b0db3b4d9de15a889f7433fba87396d134"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 121,
+          "U": 3423
+        },
+        "1": {
+          "E": 103,
+          "U": 2789
+        },
+        "10": {
+          "E": 149,
+          "U": 4019
+        },
+        "11": {
+          "E": 214,
+          "U": 4486
+        },
+        "12": {
+          "E": 175,
+          "U": 4100
+        },
+        "13": {
+          "E": 214,
+          "U": 4884
+        },
+        "14": {
+          "E": 200,
+          "U": 4926
+        },
+        "15": {
+          "E": 219,
+          "U": 4850
+        },
+        "2": {
+          "E": 113,
+          "U": 2666
+        },
+        "3": {
+          "E": 156,
+          "U": 4156
+        },
+        "4": {
+          "E": 111,
+          "U": 2721
+        },
+        "5": {
+          "E": 166,
+          "U": 4323
+        },
+        "6": {
+          "E": 166,
+          "U": 4063
+        },
+        "7": {
+          "E": 206,
+          "U": 4616
+        },
+        "8": {
+          "E": 108,
+          "U": 2653
+        },
+        "9": {
+          "E": 157,
+          "U": 4283
+        }
+      },
+      "directory": "data/parents/run705",
+      "eligible_origins": 65536,
+      "run": 705,
+      "seed": 10165133353359484041,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "checkpoints": {
+        "0": {
+          "path": "data/parents/run706/mask_0.bin",
+          "sha256": "b52ae4ea52ef71e288b25bba9e26c1700f2bb551250285bca2c6e9960b37cf40"
+        },
+        "1": {
+          "path": "data/parents/run706/mask_1.bin",
+          "sha256": "89302ed59a09e69a9042b89d525607eaee0e2a4322f0c41df0c2d12bde74a4c0"
+        },
+        "10": {
+          "path": "data/parents/run706/mask_10.bin",
+          "sha256": "f1cc722c858d5a07e12d91255134e6741040a61418daf2ac5e5e8958ad4d3cbb"
+        },
+        "11": {
+          "path": "data/parents/run706/mask_11.bin",
+          "sha256": "e46467c25340b0848e353def305fbd5b0cf2f591782ded05b421521f0a5bcf2a"
+        },
+        "12": {
+          "path": "data/parents/run706/mask_12.bin",
+          "sha256": "c5ed6f835f50044a79371c7e63314c3565e653abc9a208f0e23c57b6ab90ca18"
+        },
+        "13": {
+          "path": "data/parents/run706/mask_13.bin",
+          "sha256": "0e395fa68b925577d60ff3ed0ea05a8afe069613035dfd4cf4ac62959c616147"
+        },
+        "14": {
+          "path": "data/parents/run706/mask_14.bin",
+          "sha256": "49c66d01dd767545a6fb265449fba7ae9055baf9769a5dcc00cd7d4de8af3314"
+        },
+        "15": {
+          "path": "data/parents/run706/mask_15.bin",
+          "sha256": "92266248cc0441b24857359f8ab5deedaf7f5c2429e6182ed6355effe705b057"
+        },
+        "2": {
+          "path": "data/parents/run706/mask_2.bin",
+          "sha256": "b515f49293a37856ba36229b75f3226e4257e09a638ff9aef1f72147bbc485a9"
+        },
+        "3": {
+          "path": "data/parents/run706/mask_3.bin",
+          "sha256": "15eaee682528ad07c6d4fb221612729296cdba32af5e8e065f2fba0726292ab6"
+        },
+        "4": {
+          "path": "data/parents/run706/mask_4.bin",
+          "sha256": "f15d6a024e4eaeb670e3091ab3e9e9c757b03b57db3b5c533fe3cdacdcc28e86"
+        },
+        "5": {
+          "path": "data/parents/run706/mask_5.bin",
+          "sha256": "c17e81016d45d544952226744e11af3a3e6fa36969514c2aadccd4b0b99ce885"
+        },
+        "6": {
+          "path": "data/parents/run706/mask_6.bin",
+          "sha256": "636f73c5498f17e444f238907302f4ed7aaecf1dbaf04b5b3647d33b382fa5d8"
+        },
+        "7": {
+          "path": "data/parents/run706/mask_7.bin",
+          "sha256": "459447d029e806a9fc2884455a25abd9771a16b679a7a312b1b6114527b3d1bf"
+        },
+        "8": {
+          "path": "data/parents/run706/mask_8.bin",
+          "sha256": "487ca5b71cc24dc67415d06cbe544014346ca6949b3f6e1aa12b175b53e7f608"
+        },
+        "9": {
+          "path": "data/parents/run706/mask_9.bin",
+          "sha256": "3cb79dbdaed4f4476a1bb4e13646ca09023e0229244fe811b6e6bac4b1b859c6"
+        }
+      },
+      "counts": {
+        "0": {
+          "E": 124,
+          "U": 2830
+        },
+        "1": {
+          "E": 103,
+          "U": 2724
+        },
+        "10": {
+          "E": 161,
+          "U": 4293
+        },
+        "11": {
+          "E": 212,
+          "U": 4625
+        },
+        "12": {
+          "E": 163,
+          "U": 4225
+        },
+        "13": {
+          "E": 223,
+          "U": 4881
+        },
+        "14": {
+          "E": 190,
+          "U": 4918
+        },
+        "15": {
+          "E": 219,
+          "U": 4967
+        },
+        "2": {
+          "E": 110,
+          "U": 2991
+        },
+        "3": {
+          "E": 157,
+          "U": 3921
+        },
+        "4": {
+          "E": 112,
+          "U": 2612
+        },
+        "5": {
+          "E": 150,
+          "U": 4072
+        },
+        "6": {
+          "E": 184,
+          "U": 4111
+        },
+        "7": {
+          "E": 206,
+          "U": 4837
+        },
+        "8": {
+          "E": 119,
+          "U": 2779
+        },
+        "9": {
+          "E": 176,
+          "U": 4141
+        }
+      },
+      "directory": "data/parents/run706",
+      "eligible_origins": 65536,
+      "run": 706,
+      "seed": 6541351144410635874,
+      "selected_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "status": "PRE_OUTCOME_LOCKED",
+  "task": "T028_matched_state_continuation_freezing",
+  "weights": {
+    "definition": "w_m proportional to equal-parent mean of (E_m+U_m) fractions among eligible origins; normalized over 16 masks. This targets the T027 mixture convention but is not asserted to reproduce its absolute U_background.",
+    "values": {
+      "0": 0.056294759114583336,
+      "1": 0.045110066731770836,
+      "10": 0.06345621744791667,
+      "11": 0.07348887125651042,
+      "12": 0.06496683756510417,
+      "13": 0.07703145345052083,
+      "14": 0.07593282063802083,
+      "15": 0.07838948567708333,
+      "2": 0.043935139973958336,
+      "3": 0.06318410237630208,
+      "4": 0.044804890950520836,
+      "5": 0.06645456949869792,
+      "6": 0.063720703125,
+      "7": 0.07452392578125,
+      "8": 0.043467203776041664,
+      "9": 0.06523895263671875
+    }
+  }
+}
