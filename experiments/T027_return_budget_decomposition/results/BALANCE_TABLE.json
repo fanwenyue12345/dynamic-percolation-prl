@@ -1,0 +1,69 @@
+{
+  "H": 256,
+  "balance_table": [
+    {
+      "ci95_high": 24.2504605548331,
+      "ci95_low": 14.036973071087976,
+      "mean": 19.080379923872993,
+      "term": "DeltaS"
+    },
+    {
+      "ci95_high": 2.556582932395227,
+      "ci95_low": 0.955008742524214,
+      "mean": 1.7625352560437761,
+      "term": "P_imm"
+    },
+    {
+      "ci95_high": 0.4716254192531452,
+      "ci95_low": 0.4581633953476493,
+      "mean": 0.4652130138495824,
+      "term": "P_pair_increment"
+    },
+    {
+      "ci95_high": 3.6387755747176858,
+      "ci95_low": 1.5067005536219416,
+      "mean": 2.6460738187526736,
+      "term": "T"
+    },
+    {
+      "ci95_high": 21.761481213366,
+      "ci95_low": 11.703928007232404,
+      "mean": 16.631436685961244,
+      "term": "U_background"
+    },
+    {
+      "ci95_high": 0.0,
+      "ci95_low": 0.0,
+      "mean": 0.0,
+      "term": "R_contribution"
+    },
+    {
+      "ci95_high": 0.8656060359774599,
+      "ci95_low": -1.2670608474208929,
+      "mean": -0.19713058084091892,
+      "term": "K"
+    },
+    {
+      "ci95_high": 2.199104069873741,
+      "ci95_low": -0.4677445315208839,
+      "mean": 0.8835385627088896,
+      "term": "closure_error"
+    }
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "populations": [
+      "development",
+      "confirmation_dynamic",
+      "static_reference"
+    ],
+    "seed": 20260908
+  },
+  "data": "existing T026 archive only",
+  "definitions": {
+    "S": "|sum_{j=0}^{H-1}v_{t+j}|^2-sum_{j=0}^{H-1}|v_{t+j}|^2",
+    "b": "2 sum_{l=1}^{H-1}(H-l)v_t dot v_{t+l}"
+  },
+  "interpretation": "Algebraic bookkeeping; components are not causal attributions.",
+  "task": "T027_return_budget_decomposition"
+}

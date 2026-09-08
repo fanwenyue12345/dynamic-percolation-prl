@@ -158,6 +158,14 @@ term or parameter, repeat T025-C, expand data, or begin manuscript
 consolidation. The program is at a genuine human-direction gate: any new
 physical direction requires explicit human approval.
 
+T027 has now completed the authorised existing-data diagnosis of T026. Its
+exhaustive E/U/R bookkeeping finds that the largest omitted balance term is
+the locally unchanged renewing-network background, not the transfer contrast
+or the anchored-to-full-window response difference. This is an algebraic
+location of missing information, not a causal identification. No successor
+event model or physical packet is authorised; any proposed test remains a
+human-direction decision.
+
 ## Manuscript-level target mechanism chain
 
 The whole Paper-II story should be kept organized around the following causal chain:

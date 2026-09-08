@@ -363,3 +363,23 @@ Do not delete previous decisions when the research direction changes.
   do not add a successor packet, fitted term, parameter, T025-C rerun, or data
   expansion, and do not start manuscript consolidation. Any new physical
   direction requires a genuine human decision.
+
+## 2026-09-08 — T027 existing-data return-budget decomposition
+
+- **Question:** Which term in the existing T026 records locates the gap between
+  the immediate changed-event predictor and the dynamic-minus-frozen full
+  return budget, without extending the event model?
+- **Result:** The exhaustive E/U/R balance and 2,000-draw three-population
+  bootstrap give \(\Delta S=19.0804\) [14.0370,24.2505],
+  \(P_{\rm imm}=1.7625\) [0.9550,2.5566], \(T=2.6461\)
+  [1.5067,3.6388], \(U_{\rm background}=16.6314\) [11.7039,21.7615],
+  \(R=0\) under the complete supported-mask convention, and
+  \(K=-0.1971\) [-1.2671,0.8656].
+- **Interpretation:** Locally unchanged events in a renewing network carry the
+  dominant omitted accounting background. This is a bookkeeping location, not
+  a frozen counterfactual, causal mechanism, or evidence for a higher-order
+  event model.
+- **Decision:** Preserve the T026 scientific INCONCLUSIVE classification. Do
+  not extend the event model or collect data. A smallest future discriminating
+  test would require an independently controlled frozen-like local-transition
+  counterfactual; whether to design such a study is a human decision.
