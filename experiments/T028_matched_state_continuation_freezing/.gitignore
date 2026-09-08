@@ -1,3 +1,4 @@
 work/
-data/
+data/*
+!data/t028_raw_v2.tar.gz
 __pycache__/

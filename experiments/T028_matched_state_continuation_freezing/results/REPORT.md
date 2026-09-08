@@ -1,0 +1,7 @@
+# T028 matched-state continuation/freezing pilot
+
+The technical V2 lock `1e4a431c73fa0cc021dfdf2a9d35838a34db99108b8c9b63d71186034aa32ffa` preserves the earlier committed selection fields (six parent seeds, one rank-selected U checkpoint per pre-mask per parent, T027-compatible E+U mask weights, and the effect-resolution rule) while adding the complete 64-walker post-step state. All 96 checkpoints replay exactly before their A/B forks. A continues renewal plus all walkers; B freezes the complete post-step network and advances all walkers; C is the original T026 static-reference ensemble. The branches share v0 and use direct finite-window identities, not stationary Green--Kubo substitutions.
+
+For anchored b(H), A−B=-40.1589 [-320.1378,241.5858], B−C=-45.7361 [-219.6254,152.6713], and A−C=-85.8950 [-430.9691,162.0199]. The bootstrap A−C−[(A−B)+(B−C)] residual is numerically zero by construction. Under the locked exploratory rule, the A−B anchored-b effect is UNRESOLVED; this is not a mechanism PASS/FAIL.
+
+Figure contract: each panel plots the same weighted A−B, B−C, and A−C comparison for one direct H=256 observable. Bars are 2,000 outer-run bootstrap means and whiskers are 95% intervals. The data are six T028 parent runs and six T026 static-reference runs at p=0.45, M=100, gamma=1, tau_bond=50. It distinguishes matched future-renewal and starting-ensemble contributions but cannot identify a unique physical cause or close the MSD theory.

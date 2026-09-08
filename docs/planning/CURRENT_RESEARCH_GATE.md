@@ -1,6 +1,6 @@
 # Current Research Gate — Dynamic Percolation Paper II
 
-Last updated: 2026-09-07
+Last updated: 2026-09-08
 
 This is the short synchronization file for any new Codex / Multica / reviewer task.
 
@@ -169,6 +169,21 @@ locally unchanged renewing-network background remains the largest omitted
 balance term. This is an algebraic location of missing information, not a
 causal identification. No successor event model or physical packet is
 authorised; any proposed test remains a human-direction decision.
+
+T028 is the separately human-authorised, capped matched-state
+continuation/freezing pilot. Its V2 checkpoint lock retained the original
+pre-outcome seeds, origins, weights, and anchored-\(b\) criterion exactly, and
+corrected only the stored state to include all 64 walker positions required by
+the simulator's unified RNG stream. Every one of the 96 V2 checkpoints replayed
+exactly. The primary A--B anchored result is \(-40.1589\)
+\([-320.1378,241.5858]\), which is **UNRESOLVED** under the locked criterion.
+The exact direct finite-window decomposition distinguishes conditional A--B,
+B--C, and A--C components but is not causal closure: its \(S(H)\) estimates
+are \(38.5256\) \([29.8098,47.3835]\), \(-14.6820\)
+\([-21.4405,-7.9331]\), and \(23.8436\) \([17.9726,29.6772]\), respectively.
+T028 does not establish the required quantitative structure--dynamics bridge,
+does not support \(D_\infty\) or manuscript consolidation, and authorises no
+successor. Any next physical direction is a human decision.
 
 ## Manuscript-level target mechanism chain
 
