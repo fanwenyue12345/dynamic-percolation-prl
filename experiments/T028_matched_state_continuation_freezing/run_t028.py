@@ -4,7 +4,7 @@ import argparse, csv, hashlib, json, math, pathlib, random, subprocess, sys
 import numpy as np
 import matplotlib.pyplot as plt
 
-TASK=pathlib.Path(__file__).resolve().parent; ROOT=TASK.parents[1]; DATA=TASK/'data'; WORK=TASK/'work'; LOCK=TASK/'PRE_OUTCOME_LOCK.json'; RESULTS=TASK/'results'
+TASK=pathlib.Path(__file__).resolve().parent; ROOT=TASK.parents[1]; DATA=TASK/'data'; WORK=TASK/'work'; LOCK=TASK/'PRE_OUTCOME_LOCK_V2.json'; RESULTS=TASK/'results'
 PARENT_IDS=(701,702,703,704,705,706); STATIC_IDS=(601,602,603,604,605,606); H=256; DRAWS=2000
 CFG={'m':100,'p':0.45,'tau':50,'gamma':1,'walkers':64,'burn_in':512,'record_length':1024,'seed_base':20260908}
 PILOT=WORK/'matched_state_pilot'
@@ -21,7 +21,7 @@ def qtile(x,p):
 def summary(x): return {'mean':float(np.mean(x)),'ci95_low':float(qtile(x,.025)),'ci95_high':float(qtile(x,.975))}
 def prepare():
  if LOCK.exists(): raise FileExistsError('pre-outcome lock already exists')
- build(); parents=[]; base=DATA/'parents'; base.mkdir(parents=True,exist_ok=True)
+ build(); parents=[]; base=DATA/'parents_v2'; base.mkdir(parents=True,exist_ok=True)
  for rid in PARENT_IDS:
   out=base/f'run{rid}'; out.mkdir()
   run([PILOT,'--phase','lock','--out',out,'--run',rid,'--m',CFG['m'],'--p',CFG['p'],'--tau',CFG['tau'],'--gamma',CFG['gamma'],'--walkers',CFG['walkers'],'--burn-in',CFG['burn_in'],'--record-length',CFG['record_length'],'--seed-base',CFG['seed_base']])
@@ -29,9 +29,13 @@ def prepare():
   if set(p['selected_masks']) != set(range(16)): raise RuntimeError(f'parent {rid} lacks a required U mask; stop before forks')
   p['directory']=str(out.relative_to(TASK)); p['checkpoints']={str(m):{'path':str((out/f'mask_{m}.bin').relative_to(TASK)),'sha256':sha(out/f'mask_{m}.bin')} for m in range(16)}; parents.append(p)
  eligible=CFG['walkers']*CFG['record_length']; rate={str(m):float(np.mean([(p['counts'][str(m)]['E']+p['counts'][str(m)]['U'])/eligible for p in parents])) for m in range(16)}; total=sum(rate.values()); weights={m:rate[m]/total for m in rate}
- lock={'task':'T028_matched_state_continuation_freezing','status':'PRE_OUTCOME_LOCKED','conditions':CFG,'horizon':H,'parents':parents,'origin_selection':'For each parent and pre-mask m, choose the attempted-but-locally-unchanged origin with minimum fixed splitmix rank over (parent seed, record index, walker, m); selection uses no future displacement or return outcome.','weights':{'definition':'w_m proportional to equal-parent mean of (E_m+U_m) fractions among eligible origins; normalized over 16 masks. This targets the T027 mixture convention but is not asserted to reproduce its absolute U_background.','values':weights},'comparators':{'A':'normal future renewal from the post-step checkpoint','B':'same checkpoint with future renewal suppressed','C':'existing six-run T026 static-reference ensemble'},'effect_resolution_criterion':{'effect':'An A-B anchored-b effect is called resolved only when abs(mean)>=1.0 and its parent-bootstrap 95% interval excludes zero.','precision':'The paired estimate and interval are reported regardless; this pilot does not create a PASS/FAIL mechanism claim.'},'bootstrap':{'seed':20260928,'draws':DRAWS,'outer_units':['six independent T028 parent runs','six independent T026 static-reference runs for C']},'limits':{'parent_runs':6,'new_raw_data_cap_bytes':1073741824,'cpu_cap_hours':2},'no_outcomes_inspected':True}
+ v1=TASK/'PRE_OUTCOME_LOCK.json'; v1_lock=json.loads(v1.read_text())
+ if (v1_lock['conditions']!=CFG or v1_lock['horizon']!=H or v1_lock['weights']['values']!=weights or
+     [[p['run'],p['seed'],p['counts']] for p in v1_lock['parents']] != [[p['run'],p['seed'],p['counts']] for p in parents]):
+  raise RuntimeError('technical checkpoint revision changed a previously locked selection field')
+ lock={'task':'T028_matched_state_continuation_freezing','status':'PRE_OUTCOME_LOCKED_TECHNICAL_REVISION','technical_revision_of':{'path':'PRE_OUTCOME_LOCK.json','sha256':sha(v1),'reason':'V1 stored only the tagged walker. V2 stores the complete 64-walker post-step state so A and B consume the same unified RNG stream under their intended marginal laws.'},'conditions':CFG,'horizon':H,'parents':parents,'origin_selection':'Unchanged from the committed V1 lock: for each parent and pre-mask m, choose the attempted-but-locally-unchanged origin with minimum fixed splitmix rank over (parent seed, record index, walker, m); selection uses no future displacement or return outcome.','weights':{'definition':'Unchanged from V1: w_m proportional to equal-parent mean of (E_m+U_m) fractions among eligible origins; normalized over 16 masks. This targets the T027 mixture convention but is not asserted to reproduce its absolute U_background.','values':weights},'comparators':{'A':'normal future renewal from the complete post-step checkpoint','B':'same complete checkpoint with future renewal suppressed','C':'existing six-run T026 static-reference ensemble'},'effect_resolution_criterion':v1_lock['effect_resolution_criterion'],'bootstrap':v1_lock['bootstrap'],'limits':v1_lock['limits'],'selection_and_weights_unchanged_from_committed_v1':True,'no_v1_branch_outcomes_used_to_modify_selection_or_weights':True}
  LOCK.write_text(json.dumps(lock,indent=2,sort_keys=True)+'\n')
- (DATA/'RAW_MANIFEST.json').write_text(json.dumps({'pre_outcome_lock_sha256':sha(LOCK),'checkpoint_bytes':sum((TASK/x['checkpoints'][m]['path']).stat().st_size for x in parents for m in x['checkpoints']),'parent_runs':list(PARENT_IDS)},indent=2,sort_keys=True)+'\n')
+ (DATA/'RAW_MANIFEST_V2.json').write_text(json.dumps({'pre_outcome_lock_sha256':sha(LOCK),'checkpoint_bytes':sum((TASK/x['checkpoints'][m]['path']).stat().st_size for x in parents for m in x['checkpoints']),'parent_runs':list(PARENT_IDS),'selection_and_weights_unchanged_from_committed_v1':True},indent=2,sort_keys=True)+'\n')
 def static_metrics():
  sys.path.insert(0,str(ROOT/'experiments/T026_ordered_event_interaction_accounting')); from run_t026_study import load,velocities
  out={}
@@ -44,8 +48,8 @@ def static_metrics():
 def reduce():
  if not LOCK.exists(): raise FileNotFoundError('run pre-outcome prepare first')
  lock=json.loads(LOCK.read_text());
- if lock['status']!='PRE_OUTCOME_LOCKED' or not lock['no_outcomes_inspected']: raise RuntimeError('invalid pre-outcome lock')
- build(); forks=DATA/'forks'; forks.mkdir(exist_ok=True); parent={}
+ if lock['status']!='PRE_OUTCOME_LOCKED_TECHNICAL_REVISION' or not lock['selection_and_weights_unchanged_from_committed_v1']: raise RuntimeError('invalid technical revision lock')
+ build(); forks=DATA/'forks_v2'; forks.mkdir(exist_ok=True); parent={}
  for p in lock['parents']:
   rid=str(p['run']); parent[rid]={}
   first=p['checkpoints']['0']['path']; run([PILOT,'--phase','replay','--checkpoint',TASK/first])
@@ -81,7 +85,7 @@ Figure contract: each panel plots the same weighted A−B, B−C, and A−C comp
 def main():
  p=argparse.ArgumentParser();p.add_argument('stage',choices=('prepare','reduce'));p.add_argument('--execute-authorized-t028-lock',action='store_true');p.add_argument('--execute-authorized-t028-reduction',action='store_true');a=p.parse_args()
  if a.stage=='prepare':
-  if not a.execute_authorized_t028_lock:p.error('pass --execute-authorized-t028-lock')
+  if not a.execute_authorized_t028_lock:p.error('pass --execute-authorized-t028-lock to materialize the V2 checkpoint-state revision')
   prepare()
  else:
   if not a.execute_authorized_t028_reduction:p.error('pass --execute-authorized-t028-reduction')
