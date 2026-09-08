@@ -276,6 +276,16 @@ packet, fitted term, parameter change, T025-C repetition, dataset expansion,
 or manuscript consolidation is authorised. Any new physical direction now
 requires a genuine human decision.
 
+T027 subsequently decomposed the same T026 packet without new trajectories.
+With the exhaustive E/U/R partition and a three-population bootstrap, the
+dominant omitted balance is the attempted-but-locally-unchanged renewing
+background, \(U_{\rm background}=16.6314\) (95% interval [11.7039,21.7615]),
+whereas the anchored changed-versus-unchanged transfer is
+\(T=2.6461\) [1.5067,3.6388] and the response-definition difference is
+\(K=-0.1971\) [-1.2671,0.8656]. This identifies a bookkeeping gap, not a
+mechanism; no higher-order event model, successor packet, or manuscript work
+is authorised without a human decision.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:
