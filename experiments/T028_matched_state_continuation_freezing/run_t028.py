@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""T028 locked matched-state renewal/freezing pilot; no fitted terms or scans."""
+import argparse, csv, hashlib, json, math, pathlib, random, subprocess, sys
+import numpy as np
+import matplotlib.pyplot as plt
+
+TASK=pathlib.Path(__file__).resolve().parent; ROOT=TASK.parents[1]; DATA=TASK/'data'; WORK=TASK/'work'; LOCK=TASK/'PRE_OUTCOME_LOCK.json'; RESULTS=TASK/'results'
+PARENT_IDS=(701,702,703,704,705,706); STATIC_IDS=(601,602,603,604,605,606); H=256; DRAWS=2000
+CFG={'m':100,'p':0.45,'tau':50,'gamma':1,'walkers':64,'burn_in':512,'record_length':1024,'seed_base':20260908}
+PILOT=WORK/'matched_state_pilot'
+def sha(path):
+ h=hashlib.sha256()
+ with open(path,'rb') as f:
+  for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+ return h.hexdigest()
+def run(cmd): subprocess.run([str(x) for x in cmd],check=True)
+def build():
+ WORK.mkdir(exist_ok=True); run(['g++','-std=c++11','-O2','-Wall','-Wextra','-pedantic',TASK/'matched_state_pilot.cpp','-o',PILOT])
+def qtile(x,p):
+ y=sorted(x); return y[max(0,math.ceil(p*len(y))-1)]
+def summary(x): return {'mean':float(np.mean(x)),'ci95_low':float(qtile(x,.025)),'ci95_high':float(qtile(x,.975))}
+def prepare():
+ if LOCK.exists(): raise FileExistsError('pre-outcome lock already exists')
+ build(); parents=[]; base=DATA/'parents'; base.mkdir(parents=True,exist_ok=True)
+ for rid in PARENT_IDS:
+  out=base/f'run{rid}'; out.mkdir()
+  run([PILOT,'--phase','lock','--out',out,'--run',rid,'--m',CFG['m'],'--p',CFG['p'],'--tau',CFG['tau'],'--gamma',CFG['gamma'],'--walkers',CFG['walkers'],'--burn-in',CFG['burn_in'],'--record-length',CFG['record_length'],'--seed-base',CFG['seed_base']])
+  p=json.loads((out/'parent.json').read_text())
+  if set(p['selected_masks']) != set(range(16)): raise RuntimeError(f'parent {rid} lacks a required U mask; stop before forks')
+  p['directory']=str(out.relative_to(TASK)); p['checkpoints']={str(m):{'path':str((out/f'mask_{m}.bin').relative_to(TASK)),'sha256':sha(out/f'mask_{m}.bin')} for m in range(16)}; parents.append(p)
+ eligible=CFG['walkers']*CFG['record_length']; rate={str(m):float(np.mean([(p['counts'][str(m)]['E']+p['counts'][str(m)]['U'])/eligible for p in parents])) for m in range(16)}; total=sum(rate.values()); weights={m:rate[m]/total for m in rate}
+ lock={'task':'T028_matched_state_continuation_freezing','status':'PRE_OUTCOME_LOCKED','conditions':CFG,'horizon':H,'parents':parents,'origin_selection':'For each parent and pre-mask m, choose the attempted-but-locally-unchanged origin with minimum fixed splitmix rank over (parent seed, record index, walker, m); selection uses no future displacement or return outcome.','weights':{'definition':'w_m proportional to equal-parent mean of (E_m+U_m) fractions among eligible origins; normalized over 16 masks. This targets the T027 mixture convention but is not asserted to reproduce its absolute U_background.','values':weights},'comparators':{'A':'normal future renewal from the post-step checkpoint','B':'same checkpoint with future renewal suppressed','C':'existing six-run T026 static-reference ensemble'},'effect_resolution_criterion':{'effect':'An A-B anchored-b effect is called resolved only when abs(mean)>=1.0 and its parent-bootstrap 95% interval excludes zero.','precision':'The paired estimate and interval are reported regardless; this pilot does not create a PASS/FAIL mechanism claim.'},'bootstrap':{'seed':20260928,'draws':DRAWS,'outer_units':['six independent T028 parent runs','six independent T026 static-reference runs for C']},'limits':{'parent_runs':6,'new_raw_data_cap_bytes':1073741824,'cpu_cap_hours':2},'no_outcomes_inspected':True}
+ LOCK.write_text(json.dumps(lock,indent=2,sort_keys=True)+'\n')
+ (DATA/'RAW_MANIFEST.json').write_text(json.dumps({'pre_outcome_lock_sha256':sha(LOCK),'checkpoint_bytes':sum((TASK/x['checkpoints'][m]['path']).stat().st_size for x in parents for m in x['checkpoints']),'parent_runs':list(PARENT_IDS)},indent=2,sort_keys=True)+'\n')
+def static_metrics():
+ sys.path.insert(0,str(ROOT/'experiments/T026_ordered_event_interaction_accounting')); from run_t026_study import load,velocities
+ out={}
+ for rid in STATIC_IDS:
+  a=np.asarray(velocities(load('static_reference',rid,('velocity.bin',))['velocity.bin']),dtype=float); o=a.shape[0]-H+1; b=np.zeros((o,a.shape[1]))
+  for lag in range(1,H): b+=2*(H-lag)*(a[:o]*a[lag:lag+o]).sum(axis=2)
+  cs=np.vstack([np.zeros((1,a.shape[1],2)),np.cumsum(a,axis=0)]); cq=np.vstack([np.zeros((1,a.shape[1])),np.cumsum((a*a).sum(axis=2),axis=0)]); d=cs[H:]-cs[:-H]; direct=(d*d).sum(axis=2); inst=cq[H:]-cq[:-H]
+  out[str(rid)]={'b':float(b.mean()),'S':float((direct-inst).mean()),'instant':float(inst.mean()),'direct_msd':float(direct.mean())}
+ return out
+def reduce():
+ if not LOCK.exists(): raise FileNotFoundError('run pre-outcome prepare first')
+ lock=json.loads(LOCK.read_text());
+ if lock['status']!='PRE_OUTCOME_LOCKED' or not lock['no_outcomes_inspected']: raise RuntimeError('invalid pre-outcome lock')
+ build(); forks=DATA/'forks'; forks.mkdir(exist_ok=True); parent={}
+ for p in lock['parents']:
+  rid=str(p['run']); parent[rid]={}
+  first=p['checkpoints']['0']['path']; run([PILOT,'--phase','replay','--checkpoint',TASK/first])
+  for m,entry in p['checkpoints'].items():
+   cp=TASK/entry['path'];
+   if sha(cp)!=entry['sha256']: raise ValueError(f'checkpoint hash mismatch {cp}')
+   out=forks/f'run{rid}_mask{m}.json'; run([PILOT,'--phase','fork','--checkpoint',cp,'--out',out]); parent[rid][m]=json.loads(out.read_text())
+ static=static_metrics(); w=lock['weights']['values']; parent_values={}
+ for rid,by_mask in parent.items(): parent_values[rid]={branch:{metric:sum(w[m]*by_mask[m][branch][metric] for m in w) for metric in ('b','S','instant','direct_msd')} for branch in ('A','B')}
+ rng=random.Random(lock['bootstrap']['seed']); draws={metric:{key:[] for key in ('A_minus_B','B_minus_C','A_minus_C','identity_residual')} for metric in ('b','S','instant','direct_msd')}
+ for _ in range(DRAWS):
+  ps=[str(PARENT_IDS[rng.randrange(6)]) for __ in range(6)]; cs=[str(STATIC_IDS[rng.randrange(6)]) for __ in range(6)]
+  for metric in draws:
+   a=float(np.mean([parent_values[i]['A'][metric] for i in ps])); b=float(np.mean([parent_values[i]['B'][metric] for i in ps])); c=float(np.mean([static[i][metric] for i in cs])); draws[metric]['A_minus_B'].append(a-b); draws[metric]['B_minus_C'].append(b-c); draws[metric]['A_minus_C'].append(a-c); draws[metric]['identity_residual'].append((a-c)-((a-b)+(b-c)))
+ table=[]
+ for metric,comp in draws.items():
+  for name,x in comp.items(): table.append({'observable':metric,'comparison':name,**summary(x)})
+ RESULTS.mkdir(exist_ok=True); (RESULTS/'CONTRIBUTION_TABLE.json').write_text(json.dumps({'lock_sha256':sha(LOCK),'weights':w,'parent_values':parent_values,'static_reference':static,'table':table},indent=2,sort_keys=True)+'\n')
+ with open(RESULTS/'CONTRIBUTION_TABLE.csv','w',newline='') as f: wr=csv.DictWriter(f,fieldnames=['observable','comparison','mean','ci95_low','ci95_high']);wr.writeheader();wr.writerows(table)
+ d={(x['observable'],x['comparison']):x for x in table}; plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','Times','STIXGeneral'],'mathtext.fontset':'stix','pdf.fonttype':42}); fig,axs=plt.subplots(2,2,figsize=(10,7)); names=['A_minus_B','B_minus_C','A_minus_C']; labels=['A−B','B−C','A−C']; cols=['#4c72b0','#c44e52','#55a868']
+ for ax,metric,title in zip(axs.ravel(),('b','S','instant','direct_msd'),('anchored b(H)','full-window S(H)','instantaneous sum','direct MSD')):
+  y=[d[(metric,n)]['mean'] for n in names]; lo=[y[i]-d[(metric,n)]['ci95_low'] for i,n in enumerate(names)]; hi=[d[(metric,n)]['ci95_high']-y[i] for i,n in enumerate(names)]; ax.bar(range(3),y,yerr=[lo,hi],capsize=3,color=cols,edgecolor='black',linewidth=1.2);ax.axhline(0,color='0.25',lw=1);ax.set_xticks(range(3),labels);ax.set_title(title,fontsize=12);ax.tick_params(direction='out');[s.set_linewidth(1.6) for s in ax.spines.values()]
+ fig.text(.01,.5,'matched-state finite-window difference',va='center',rotation='vertical');fig.tight_layout(rect=(.03,0,1,1));fig.savefig(RESULTS/'paired_comparison.png',dpi=600);fig.savefig(RESULTS/'paired_comparison.pdf');plt.close(fig)
+ ab=d[('b','A_minus_B')]; resolved=abs(ab['mean'])>=1.0 and (ab['ci95_low']>0 or ab['ci95_high']<0)
+ (RESULTS/'REPORT.md').write_text(f'''# T028 matched-state continuation/freezing pilot
+
+The pre-outcome lock `{sha(LOCK)}` fixes six parent seeds, one rank-selected U checkpoint per pre-mask per parent, the T027-compatible E+U mask weights, and the effect-resolution rule before A/B forks. A continues renewal; B freezes the complete post-step network from the identical tagged-walker checkpoint; C is the original T026 static-reference ensemble. The branches share v0 and use direct finite-window identities, not stationary Green--Kubo substitutions.
+
+For anchored b(H), A−B={ab['mean']:.4f} [{ab['ci95_low']:.4f},{ab['ci95_high']:.4f}], B−C={d[('b','B_minus_C')]['mean']:.4f} [{d[('b','B_minus_C')]['ci95_low']:.4f},{d[('b','B_minus_C')]['ci95_high']:.4f}], and A−C={d[('b','A_minus_C')]['mean']:.4f} [{d[('b','A_minus_C')]['ci95_low']:.4f},{d[('b','A_minus_C')]['ci95_high']:.4f}]. The bootstrap A−C−[(A−B)+(B−C)] residual is numerically zero by construction. Under the locked exploratory rule, the A−B anchored-b effect is {'RESOLVED' if resolved else 'UNRESOLVED'}; this is not a mechanism PASS/FAIL.
+
+Figure contract: each panel plots the same weighted A−B, B−C, and A−C comparison for one direct H=256 observable. Bars are 2,000 outer-run bootstrap means and whiskers are 95% intervals. The data are six T028 parent runs and six T026 static-reference runs at p=0.45, M=100, gamma=1, tau_bond=50. It distinguishes matched future-renewal and starting-ensemble contributions but cannot identify a unique physical cause or close the MSD theory.
+''')
+def main():
+ p=argparse.ArgumentParser();p.add_argument('stage',choices=('prepare','reduce'));p.add_argument('--execute-authorized-t028-lock',action='store_true');p.add_argument('--execute-authorized-t028-reduction',action='store_true');a=p.parse_args()
+ if a.stage=='prepare':
+  if not a.execute_authorized_t028_lock:p.error('pass --execute-authorized-t028-lock')
+  prepare()
+ else:
+  if not a.execute_authorized_t028_reduction:p.error('pass --execute-authorized-t028-reduction')
+  reduce()
+if __name__=='__main__':main()
