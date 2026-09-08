@@ -6,11 +6,11 @@ For a deterministic, locally attempted-but-unchanged (`U`) walker/network state,
 
 ## Locked design
 
-The `prepare` stage runs exactly six fixed parent seeds at `p=0.45`, `M=100`, `gamma=1`, `tau_bond=50`, 64 walkers, 512 burn-in steps, and 1,024 selection steps. For every pre-mask, it selects the U origin with the minimum fixed rank depending only on parent seed, origin time, walker ID, and mask. The stage writes complete bond-state/tagged-walker/RNG checkpoints and `PRE_OUTCOME_LOCK.json` before any branch continuation runs.
+The `prepare` stage runs exactly six fixed parent seeds at `p=0.45`, `M=100`, `gamma=1`, `tau_bond=50`, 64 walkers, 512 burn-in steps, and 1,024 selection steps. For every pre-mask, it selects the U origin with the minimum fixed rank depending only on parent seed, origin time, walker ID, and mask. The original committed selection lock is retained as `PRE_OUTCOME_LOCK.json`. Its technical V2 materialization, `PRE_OUTCOME_LOCK_V2.json`, preserves the six seeds, 96 selected origins, weights, bootstrap seed, and effect criterion exactly, but also records all 64 walker positions. This is necessary because the production dynamics uses one unified RNG stream: evolving every walker in each branch preserves the intended A and B marginal RNG consumption. V1 branch outputs are excluded from the task result.
 
 Weights are the normalized equal-parent mean fractions of `E_m+U_m` origins. They reproduce the T027 mixture convention but do not assert that the fresh pilot equals T027's absolute `U_background`.
 
-For each locked checkpoint, both branches retain the same initial full network, tagged walker, and first velocity `v0`. A then runs 255 ordinary renewal-plus-walker steps; B runs 255 walker steps on the frozen checkpoint network. The C comparator is computed separately from T026's six static-reference velocity records. The primary observable is the anchored `b(H)`; full-window `S(H)`, instantaneous sum, and direct MSD are also reported. No stationary simplification is imposed on the conditional A/B paths.
+For each V2 locked checkpoint, both branches retain the same initial full network, all walker positions, tagged walker, and first velocity `v0`. A then runs 255 ordinary renewal-plus-all-walker steps; B runs 255 all-walker steps on the frozen checkpoint network. The C comparator is computed separately from T026's six static-reference velocity records. The primary observable is the anchored `b(H)`; full-window `S(H)`, instantaneous sum, and direct MSD are also reported. No stationary simplification is imposed on the conditional A/B paths.
 
 ## Reproduction
 
@@ -22,7 +22,7 @@ experiments/T028_matched_state_continuation_freezing/.venv/bin/python experiment
 experiments/T028_matched_state_continuation_freezing/.venv/bin/python experiments/T028_matched_state_continuation_freezing/run_t028.py reduce --execute-authorized-t028-reduction
 ```
 
-The lock must exist before the reduction; the script refuses a second lock. The six-parent, 96-checkpoint design is well below 1 GB of raw checkpoints and the two-CPU-hour cap.
+The V2 lock must exist before the reduction; the script refuses a second V2 lock. The six-parent, 96-checkpoint design is well below 1 GB of raw checkpoints and the two-CPU-hour cap.
 
 ## Limit
 
