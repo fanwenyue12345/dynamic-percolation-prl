@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """T028 locked matched-state renewal/freezing pilot; no fitted terms or scans."""
-import argparse, csv, hashlib, json, math, pathlib, random, subprocess, sys
+import argparse, csv, hashlib, json, math, pathlib, random, subprocess, sys, tarfile
 import numpy as np
 import matplotlib.pyplot as plt
 
 TASK=pathlib.Path(__file__).resolve().parent; ROOT=TASK.parents[1]; DATA=TASK/'data'; WORK=TASK/'work'; LOCK=TASK/'PRE_OUTCOME_LOCK_V2.json'; RESULTS=TASK/'results'
+ARCHIVE=DATA/'t028_raw_v2.tar.gz'; PROVENANCE=TASK/'RAW_PACKET_PROVENANCE.json'
 PARENT_IDS=(701,702,703,704,705,706); STATIC_IDS=(601,602,603,604,605,606); H=256; DRAWS=2000
 CFG={'m':100,'p':0.45,'tau':50,'gamma':1,'walkers':64,'burn_in':512,'record_length':1024,'seed_base':20260908}
 PILOT=WORK/'matched_state_pilot'
@@ -16,6 +17,18 @@ def sha(path):
 def run(cmd): subprocess.run([str(x) for x in cmd],check=True)
 def build():
  WORK.mkdir(exist_ok=True); run(['g++','-std=c++11','-O2','-Wall','-Wextra','-pedantic',TASK/'matched_state_pilot.cpp','-o',PILOT])
+def materialize_raw_archive():
+ if (DATA/'parents_v2').exists(): return
+ provenance=json.loads(PROVENANCE.read_text()); expected=provenance['archive']['sha256']
+ if not ARCHIVE.is_file() or sha(ARCHIVE)!=expected: raise ValueError('T028 raw archive is missing or its SHA-256 does not match RAW_PACKET_PROVENANCE.json')
+ allowed=('data/parents_v2','data/forks_v2','data/RAW_MANIFEST_V2.json')
+ with tarfile.open(ARCHIVE,'r:gz') as raw:
+  members=[member for member in raw.getmembers() if not pathlib.PurePosixPath(member.name).name.startswith('._')]
+  for member in members:
+   target=(TASK/member.name).resolve()
+   if not any(member.name==prefix or member.name.startswith(prefix+'/') for prefix in allowed) or TASK not in target.parents or not (member.isfile() or member.isdir()): raise ValueError(f'unsafe or unexpected member in T028 raw archive: {member.name}')
+  raw.extractall(TASK,members=members)
+ if not (DATA/'parents_v2').is_dir(): raise RuntimeError('verified T028 raw archive did not provide parent checkpoints')
 def qtile(x,p):
  y=sorted(x); return y[max(0,math.ceil(p*len(y))-1)]
 def summary(x): return {'mean':float(np.mean(x)),'ci95_low':float(qtile(x,.025)),'ci95_high':float(qtile(x,.975))}
@@ -49,6 +62,7 @@ def reduce():
  if not LOCK.exists(): raise FileNotFoundError('run pre-outcome prepare first')
  lock=json.loads(LOCK.read_text());
  if lock['status']!='PRE_OUTCOME_LOCKED_TECHNICAL_REVISION' or not lock['selection_and_weights_unchanged_from_committed_v1']: raise RuntimeError('invalid technical revision lock')
+ materialize_raw_archive()
  build(); forks=DATA/'forks_v2'; forks.mkdir(exist_ok=True); parent={}
  for p in lock['parents']:
   rid=str(p['run']); parent[rid]={}

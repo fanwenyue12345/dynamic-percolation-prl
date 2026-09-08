@@ -18,11 +18,10 @@ For each V2 locked checkpoint, both branches retain the same initial full networ
 python3 -m venv experiments/T028_matched_state_continuation_freezing/.venv
 experiments/T028_matched_state_continuation_freezing/.venv/bin/python -m pip install -r experiments/T028_matched_state_continuation_freezing/requirements.txt
 experiments/T028_matched_state_continuation_freezing/.venv/bin/python -m unittest discover -s experiments/T028_matched_state_continuation_freezing/tests -v
-experiments/T028_matched_state_continuation_freezing/.venv/bin/python experiments/T028_matched_state_continuation_freezing/run_t028.py prepare --execute-authorized-t028-lock
 experiments/T028_matched_state_continuation_freezing/.venv/bin/python experiments/T028_matched_state_continuation_freezing/run_t028.py reduce --execute-authorized-t028-reduction
 ```
 
-The V2 lock must exist before the reduction; the script refuses a second V2 lock. The six-parent, 96-checkpoint design is well below 1 GB of raw checkpoints and the two-CPU-hour cap.
+The committed V2 lock is the reduction input; do not rerun `prepare`, which correctly refuses a second lock. `reduce` verifies the SHA-256 of the committed `data/t028_raw_v2.tar.gz` against `RAW_PACKET_PROVENANCE.json` and, when `data/parents_v2` is absent, safely materializes the archived raw payload before replaying it. A checkout-like archive-only reduction is covered by the contract test and reproduces the committed result artifacts byte-for-byte. The six-parent, 96-checkpoint design is well below 1 GB of raw checkpoints and the two-CPU-hour cap.
 
 ## Limit
 
