@@ -22,4 +22,4 @@ NEXT STEP: Human/reviewer decision on the sole proposed matched-protocol indepen
 
 GIT BRANCH: agent/physics-research-codex/d38f7e9fd90c
 
-LATEST COMMIT: pending synthesis commit
+LATEST COMMIT: 05d58e2901ec685059a4694b7df42b30aec5cd89 (superseded by the amended commit below)
