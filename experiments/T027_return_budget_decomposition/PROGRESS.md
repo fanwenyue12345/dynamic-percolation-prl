@@ -9,4 +9,4 @@ CURRENT NUMERICAL RESULT: DeltaS=19.0804 [14.0370,24.2505]; P_imm=1.7625 [0.9550
 BLOCKERS: This bookkeeping diagnosis does not identify a causal mechanism or license an event-model extension.
 NEXT STEP: Independent review; any new physical test requires a human decision.
 GIT BRANCH: agent/physics-research-codex/fe2df92560f7
-LATEST COMMIT: pending T027 result commit
+LATEST COMMIT: aa3ebdc31976821783e3c3a8ab49ca70001e4f9d
