@@ -159,12 +159,16 @@ consolidation. The program is at a genuine human-direction gate: any new
 physical direction requires explicit human approval.
 
 T027 has now completed the authorised existing-data diagnosis of T026. Its
-exhaustive E/U/R bookkeeping finds that the largest omitted balance term is
-the locally unchanged renewing-network background, not the transfer contrast
-or the anchored-to-full-window response difference. This is an algebraic
-location of missing information, not a causal identification. No successor
-event model or physical packet is authorised; any proposed test remains a
-human-direction decision.
+exhaustive E/U/R bookkeeping has an explicit anchored balance
+\(\Delta b=T+U_{\rm background}+R+\epsilon_b\), with numerical
+\(\epsilon_b=0\), and all 16 masks are supported so the separate support
+convention difference is zero. The transfer discrepancy is
+\(T-P_{\rm imm}=0.8835\) [-0.4677,2.1991], while the locked pair increment
+still leaves \(\Delta S-P_{\rm pair}=16.8526\) [11.6050,22.2076]. The
+locally unchanged renewing-network background remains the largest omitted
+balance term. This is an algebraic location of missing information, not a
+causal identification. No successor event model or physical packet is
+authorised; any proposed test remains a human-direction decision.
 
 ## Manuscript-level target mechanism chain
 

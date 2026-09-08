@@ -370,11 +370,15 @@ Do not delete previous decisions when the research direction changes.
   the immediate changed-event predictor and the dynamic-minus-frozen full
   return budget, without extending the event model?
 - **Result:** The exhaustive E/U/R balance and 2,000-draw three-population
-  bootstrap give \(\Delta S=19.0804\) [14.0370,24.2505],
-  \(P_{\rm imm}=1.7625\) [0.9550,2.5566], \(T=2.6461\)
-  [1.5067,3.6388], \(U_{\rm background}=16.6314\) [11.7039,21.7615],
-  \(R=0\) under the complete supported-mask convention, and
-  \(K=-0.1971\) [-1.2671,0.8656].
+  bootstrap give \(\Delta S=19.0804\) [14.0370,24.2505] and the explicit
+  anchored balance \(\Delta b=19.2775\) [14.1253,24.7315] =
+  \(T+U_{\rm background}+R+\epsilon_b\), with numerical
+  \(\epsilon_b=0\). All 16 masks are supported, so the separate support
+  convention difference is zero. \(P_{\rm imm}=1.7625\)
+  [0.9550,2.5566], \(T-P_{\rm imm}=0.8835\) [-0.4677,2.1991],
+  \(U_{\rm background}=16.6314\) [11.7039,21.7615], \(R=0\), and
+  \(K=-0.1971\) [-1.2671,0.8656]. The locked pair increment leaves
+  \(\Delta S-P_{\rm pair}=16.8526\) [11.6050,22.2076].
 - **Interpretation:** Locally unchanged events in a renewing network carry the
   dominant omitted accounting background. This is a bookkeeping location, not
   a frozen counterfactual, causal mechanism, or evidence for a higher-order
