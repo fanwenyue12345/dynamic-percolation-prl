@@ -388,3 +388,30 @@ Do not delete previous decisions when the research direction changes.
   not extend the event model or collect data. A smallest future discriminating
   test would require an independently controlled frozen-like local-transition
   counterfactual; whether to design such a study is a human decision.
+
+## 2026-09-08 — T028 matched-state continuation/freezing pilot
+
+- **Question:** Holding a rank-selected attempted-but-locally-unchanged
+  post-step state fixed, does future renewal materially change the direct
+  finite-window return budget relative to a frozen future, and how does that
+  compare with the existing T026 static-reference ensemble?
+- **Protocol and provenance:** Human authorisation capped the run at six parent
+  seeds, 16 pre-masks, and 96 checkpoints. The committed V1 selection lock was
+  preserved. Before accepting any branch result, the checkpoint was technically
+  revised to retain every walker position, rather than only the tagged walker;
+  V2 leaves seeds, origins, weights, bootstrap seed, and effect criterion
+  unchanged. This is required because the simulator uses one unified RNG
+  stream. All 96 V2 checkpoints replayed exactly before their A/B forks.
+- **Result:** The preregistered primary A--B anchored \(b(H)\) estimate is
+  \(-40.1589\) with 95% interval \([-320.1378,241.5858]\), hence UNRESOLVED
+  under the locked exploratory rule. The exact finite-window identity
+  \(A-C=(A-B)+(B-C)\) holds to floating-point precision. The descriptive
+  full-window \(S(H)\) decomposition is A--B \(=38.5256\)
+  \([29.8098,47.3835]\), B--C \(=-14.6820\)
+  \([-21.4405,-7.9331]\), and A--C \(=23.8436\)
+  \([17.9726,29.6772]\).
+- **Decision:** Preserve this as a finite-horizon, conditional bookkeeping
+  pilot. It establishes neither a unique physical mechanism nor a quantitative
+  structure--dynamics closure, and does not support \(D_\infty\) or manuscript
+  consolidation. Do not launch a successor, alter the event model, fit a term,
+  expand the data, or vary parameters without a new human decision.

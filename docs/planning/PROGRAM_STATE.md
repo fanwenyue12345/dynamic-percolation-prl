@@ -290,6 +290,30 @@ support effect. The locked pair increment leaves
 bookkeeping gap, not a mechanism; no higher-order event model, successor
 packet, or manuscript work is authorised without a human decision.
 
+### T028 matched-state continuation/freezing pilot — limited result, no closure
+
+Human authorisation permitted one capped six-parent matched-state pilot at the
+same \(p=0.45\), \(M=100\), \(\gamma=1\), \(\tau_{\rm bond}=50\), and
+\(H=256\) conditions. Its selection, weights, bootstrap seed, and exploratory
+anchored-\(b\) resolution criterion were locked before continuation outcomes.
+The final technical V2 lock preserves those fields and all 96 selected U
+origins exactly, while adding all 64 walker positions to each post-step
+checkpoint. This correction is essential to preserve the unified RNG stream
+when A continues normal renewal and B freezes future renewal; all 96 V2
+checkpoints replay exactly.
+
+The primary matched A--B anchored result is \(-40.1589\) with 95% interval
+\([-320.1378,241.5858]\), so it is **UNRESOLVED** under the locked criterion.
+The direct finite-window decomposition is exact, \(A-C=(A-B)+(B-C)\), but it
+does not identify a causal mechanism: for \(S(H)\), A--B is \(38.5256\)
+\([29.8098,47.3835]\), B--C is \(-14.6820\)
+\([-21.4405,-7.9331]\), and A--C is \(23.8436\)
+\([17.9726,29.6772]\). These conditional, nonstationary bookkeeping results
+neither supply the independent quantitative structure--dynamics closure nor
+support \(D_\infty\). No successor, model extension, parameter change, or
+manuscript work follows automatically; further physical direction remains a
+human decision.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

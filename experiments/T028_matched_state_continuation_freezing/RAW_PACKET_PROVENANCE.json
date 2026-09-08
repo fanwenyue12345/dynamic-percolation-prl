@@ -1,0 +1,25 @@
+{
+  "archive": {
+    "bytes": 746286,
+    "path": "data/t028_raw_v2.tar.gz",
+    "sha256": "eaba872d23a7e0629343c53190bd9e45ceb83c19c588e80b8889403506267058"
+  },
+  "cap_compliance": {
+    "new_raw_data_cap_bytes": 1073741824,
+    "v2_fork_bytes": 19761,
+    "v2_parent_checkpoint_bytes": 2592418
+  },
+  "checkpoint_verification": "All 96 V2 checkpoints replayed before their paired forks.",
+  "pre_outcome_lock": {
+    "sha256": "1e4a431c73fa0cc021dfdf2a9d35838a34db99108b8c9b63d71186034aa32ffa",
+    "technical_revision_of_sha256": "de4b67dace608ce67350202806c379e69fd6bf3565525b34bf96df3a738663f3"
+  },
+  "result_artifacts": {
+    "CONTRIBUTION_TABLE.csv": "a7c299fe2e98b120f7bb5851911c75cf37be5a9a375454ce9d1ae0d61a4da086",
+    "CONTRIBUTION_TABLE.json": "d87fdd99eacd6bd4bffc9473370968397f010aa574b133d839bc3b3a683ce787",
+    "REPORT.md": "d191e0f830a7e82bda6cf8696dc4fd1f62e23460b60068b2459473ceb602478d",
+    "paired_comparison.pdf": "8dc95a76261a45360cbbe93c9692807f0a6fbdf360733a522544faa5266aecbc",
+    "paired_comparison.png": "88bb397a212847c94c68702c1755b8d39fb03512db5a0b15ee08c1da70e32626"
+  },
+  "task": "T028_matched_state_continuation_freezing"
+}

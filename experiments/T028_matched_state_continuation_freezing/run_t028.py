@@ -52,10 +52,10 @@ def reduce():
  build(); forks=DATA/'forks_v2'; forks.mkdir(exist_ok=True); parent={}
  for p in lock['parents']:
   rid=str(p['run']); parent[rid]={}
-  first=p['checkpoints']['0']['path']; run([PILOT,'--phase','replay','--checkpoint',TASK/first])
   for m,entry in p['checkpoints'].items():
    cp=TASK/entry['path'];
    if sha(cp)!=entry['sha256']: raise ValueError(f'checkpoint hash mismatch {cp}')
+   run([PILOT,'--phase','replay','--checkpoint',cp])
    out=forks/f'run{rid}_mask{m}.json'; run([PILOT,'--phase','fork','--checkpoint',cp,'--out',out]); parent[rid][m]=json.loads(out.read_text())
  static=static_metrics(); w=lock['weights']['values']; parent_values={}
  for rid,by_mask in parent.items(): parent_values[rid]={branch:{metric:sum(w[m]*by_mask[m][branch][metric] for m in w) for metric in ('b','S','instant','direct_msd')} for branch in ('A','B')}
@@ -68,15 +68,15 @@ def reduce():
  for metric,comp in draws.items():
   for name,x in comp.items(): table.append({'observable':metric,'comparison':name,**summary(x)})
  RESULTS.mkdir(exist_ok=True); (RESULTS/'CONTRIBUTION_TABLE.json').write_text(json.dumps({'lock_sha256':sha(LOCK),'weights':w,'parent_values':parent_values,'static_reference':static,'table':table},indent=2,sort_keys=True)+'\n')
- with open(RESULTS/'CONTRIBUTION_TABLE.csv','w',newline='') as f: wr=csv.DictWriter(f,fieldnames=['observable','comparison','mean','ci95_low','ci95_high']);wr.writeheader();wr.writerows(table)
+ with open(RESULTS/'CONTRIBUTION_TABLE.csv','w',newline='') as f: wr=csv.DictWriter(f,fieldnames=['observable','comparison','mean','ci95_low','ci95_high'],lineterminator='\n');wr.writeheader();wr.writerows(table)
  d={(x['observable'],x['comparison']):x for x in table}; plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','Times','STIXGeneral'],'mathtext.fontset':'stix','pdf.fonttype':42}); fig,axs=plt.subplots(2,2,figsize=(10,7)); names=['A_minus_B','B_minus_C','A_minus_C']; labels=['A−B','B−C','A−C']; cols=['#4c72b0','#c44e52','#55a868']
  for ax,metric,title in zip(axs.ravel(),('b','S','instant','direct_msd'),('anchored b(H)','full-window S(H)','instantaneous sum','direct MSD')):
   y=[d[(metric,n)]['mean'] for n in names]; lo=[y[i]-d[(metric,n)]['ci95_low'] for i,n in enumerate(names)]; hi=[d[(metric,n)]['ci95_high']-y[i] for i,n in enumerate(names)]; ax.bar(range(3),y,yerr=[lo,hi],capsize=3,color=cols,edgecolor='black',linewidth=1.2);ax.axhline(0,color='0.25',lw=1);ax.set_xticks(range(3),labels);ax.set_title(title,fontsize=12);ax.tick_params(direction='out');[s.set_linewidth(1.6) for s in ax.spines.values()]
- fig.text(.01,.5,'matched-state finite-window difference',va='center',rotation='vertical');fig.tight_layout(rect=(.03,0,1,1));fig.savefig(RESULTS/'paired_comparison.png',dpi=600);fig.savefig(RESULTS/'paired_comparison.pdf');plt.close(fig)
+ fig.text(.01,.5,'matched-state finite-window difference',va='center',rotation='vertical');fig.tight_layout(rect=(.03,0,1,1));fig.savefig(RESULTS/'paired_comparison.png',dpi=600);fig.savefig(RESULTS/'paired_comparison.pdf',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
  ab=d[('b','A_minus_B')]; resolved=abs(ab['mean'])>=1.0 and (ab['ci95_low']>0 or ab['ci95_high']<0)
  (RESULTS/'REPORT.md').write_text(f'''# T028 matched-state continuation/freezing pilot
 
-The pre-outcome lock `{sha(LOCK)}` fixes six parent seeds, one rank-selected U checkpoint per pre-mask per parent, the T027-compatible E+U mask weights, and the effect-resolution rule before A/B forks. A continues renewal; B freezes the complete post-step network from the identical tagged-walker checkpoint; C is the original T026 static-reference ensemble. The branches share v0 and use direct finite-window identities, not stationary Green--Kubo substitutions.
+The technical V2 lock `{sha(LOCK)}` preserves the earlier committed selection fields (six parent seeds, one rank-selected U checkpoint per pre-mask per parent, T027-compatible E+U mask weights, and the effect-resolution rule) while adding the complete 64-walker post-step state. All 96 checkpoints replay exactly before their A/B forks. A continues renewal plus all walkers; B freezes the complete post-step network and advances all walkers; C is the original T026 static-reference ensemble. The branches share v0 and use direct finite-window identities, not stationary Green--Kubo substitutions.
 
 For anchored b(H), A−B={ab['mean']:.4f} [{ab['ci95_low']:.4f},{ab['ci95_high']:.4f}], B−C={d[('b','B_minus_C')]['mean']:.4f} [{d[('b','B_minus_C')]['ci95_low']:.4f},{d[('b','B_minus_C')]['ci95_high']:.4f}], and A−C={d[('b','A_minus_C')]['mean']:.4f} [{d[('b','A_minus_C')]['ci95_low']:.4f},{d[('b','A_minus_C')]['ci95_high']:.4f}]. The bootstrap A−C−[(A−B)+(B−C)] residual is numerically zero by construction. Under the locked exploratory rule, the A−B anchored-b effect is {'RESOLVED' if resolved else 'UNRESOLVED'}; this is not a mechanism PASS/FAIL.
 
