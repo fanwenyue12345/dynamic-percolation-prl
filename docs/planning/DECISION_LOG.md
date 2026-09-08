@@ -414,3 +414,24 @@ Do not delete previous decisions when the research direction changes.
   structure--dynamics closure, and does not support \(D_\infty\) or manuscript
   consolidation. Do not launch a successor, alter the event model, fit a term,
   expand the data, or vary parameters without a new human decision.
+
+## 2026-09-08 — Existing-data synthesis fixes one first prediction target
+
+- **Related task ID:** T029 / WENY-17.
+- **Decision:** Accept T027 as limited accounting and accept the T028 V2
+  technical/reproducibility correction while retaining its anchored-\(b\)
+  primary outcome as **UNRESOLVED**. Do not reinterpret the resolved
+  conditional \(S(H)\) contrast as a causal closure.
+- **Evidence anchor:** The actual manuscript `p=.380`, `M=200`, `gamma=1`
+  curve is the immutable `data/dynamic_pilot/` aggregate single-origin record.
+  At `tau_bond=10^5`, its stored alpha minimum is `.1148122` at `t=1533` and
+  first recovery through .8 is `t=92137`.
+- **First target:** A future initial-time MSD test is restricted to
+  `10^3<=t<=10^5` at that one point, with a matched quasi-static initial-time
+  reference and no calibration to dynamic MSD, derived alpha, a fitted tail,
+  or \(D_\infty\). The historical files cannot supply a correlation calculation
+  or held-out split.
+- **Gate:** No study starts from this entry. The sole recommendation is one
+  preregistered matched-protocol recorder study with independent run IDs and a
+  locked development/confirmation split; it distinguishes the slow crossover
+  from the unrelated short, conditional `p=.45` diagnostics.

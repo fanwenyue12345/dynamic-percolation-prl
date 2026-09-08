@@ -312,6 +312,25 @@ support \(D_\infty\). No successor, model extension, parameter change, or
 manuscript work follows automatically; further physical direction remains a
 human decision.
 
+### T029 existing-data synthesis — target fixed, predictive closure absent
+
+The reviewed T026--T028 non-manuscript evidence is integrated without changing
+historical outcomes. T027 remains an exact `p=.45`, `H=256` bookkeeping
+diagnosis; its dominant `U_background` is not causal identification. T028
+retains exact nonstationary fork identities but its locked primary anchored
+`b(H)` A--B contrast is **UNRESOLVED**. Neither result represents the
+slow-renewal crossover.
+
+The original manuscript `p=.38` transport curve is traced to immutable
+pre-merged initial-time MSD and derived-alpha files in `data/dynamic_pilot/`.
+For `tau_bond=10^5`, the stored alpha minimum is `.1148122` at `t=1533` and
+first stored recovery to .8 is `t=92137`. The target is the initial-time
+dynamic MSD at this one point over `10^3<=t<=10^5`, relative to the operational
+quasi-static initial-time reference. This is not an existing-data prediction:
+the historical files retain no run IDs, velocities, bond configurations,
+structural checkpoints, or correlation budget. The single proposed study and
+independent confirmation rule are in `experiments/T029_existing_data_synthesis/EVIDENCE_MAP.md`.
+
 ## 2026-09-03 research checkpoint — locked scientific direction
 
 The project should no longer expand by adding new observables without a specific failed test that requires them. The current scientific hierarchy is:

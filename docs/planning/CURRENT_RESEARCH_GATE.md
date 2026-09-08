@@ -185,6 +185,23 @@ T028 does not establish the required quantitative structure--dynamics bridge,
 does not support \(D_\infty\) or manuscript consolidation, and authorises no
 successor. Any next physical direction is a human decision.
 
+## 2026-09-08 synthesis gate — first prediction target fixed; no study launched
+
+The reviewed non-manuscript T026--T028 records are now canonical. T027 is an
+accepted accounting diagnosis only; T028 is technically reproducible, but its
+preregistered anchored-\(b(H)\) A--B comparison remains **UNRESOLVED**. These
+short `p=.45`, `H=256` conditional diagnostics must not be used as evidence
+for the slow-renewal transport crossover.
+
+The selected first predictive anchor is the existing **initial-time**
+`p=.380`, `M=200`, `gamma=1`, `tau_bond=10^5` MSD over `10^3<=t<=10^5`, using
+the operational quasi-static initial-time curve as reference. The source is
+aggregate-only: no run IDs, velocities, bond states, structure, or independent
+split exists. It is therefore an observable target but no existing-data
+correlation test. The sole proposed future study is recorded in
+`experiments/T029_existing_data_synthesis/EVIDENCE_MAP.md`; this is not data
+collection authority.
+
 ## Manuscript-level target mechanism chain
 
 The whole Paper-II story should be kept organized around the following causal chain:

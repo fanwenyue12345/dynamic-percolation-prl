@@ -1,0 +1,7 @@
+tau_bond,label,alpha_min,alpha_min_time,alpha_recovery_0p8_time,msd_source,alpha_source
+100,$10^2$,0.5529113,10,105,data/dynamic_pilot/fast_renewal/EMSD_localmc_pbc_M200_p0.380_modetau100_tau100_gamma1.txt,data/dynamic_pilot/fast_renewal/EMSD_localmc_pbc_M200_p0.380_modetau100_tau100_gamma1_alpha_avg.txt
+1000,$10^3$,0.4190123,58,998,data/dynamic_pilot/tau_1e3/EMSD_localmc_pbc_M200_p0.380_modetau1000_tau1000_gamma1.txt,data/dynamic_pilot/tau_1e3/EMSD_localmc_pbc_M200_p0.380_modetau1000_tau1000_gamma1_alpha_avg.txt
+10000,$10^4$,0.2885679,243,10227,data/dynamic_pilot/tau_1e4/EMSD_localmc_pbc_M200_p0.380_modetau10000_tau10000_gamma1.txt,data/dynamic_pilot/tau_1e4/EMSD_localmc_pbc_M200_p0.380_modetau10000_tau10000_gamma1_alpha_avg.txt
+100000,$10^5$,0.1148122,1533,92137,data/dynamic_pilot/tau_1e5/EMSD_localmc_pbc_M200_p0.380_modetau100000_tau100000_gamma1.txt,data/dynamic_pilot/tau_1e5/EMSD_localmc_pbc_M200_p0.380_modetau100000_tau100000_gamma1_alpha_avg.txt
+1000000,$10^6$,0.03328918,4563,968798,data/dynamic_pilot/tau_1e6/EMSD_localmc_pbc_M200_p0.380_modetau1000000_tau1000000_gamma1.txt,data/dynamic_pilot/tau_1e6/EMSD_localmc_pbc_M200_p0.380_modetau1000000_tau1000000_gamma1_alpha_avg.txt
+100000001,quasi-static,-0.003788475,7770,,data/dynamic_pilot/static/EMSD_localmc_pbc_M200_p0.380_modetau100000001_tau100000001_gamma1.txt,data/dynamic_pilot/static/EMSD_localmc_pbc_M200_p0.380_modetau100000001_tau100000001_gamma1_alpha_avg.txt
