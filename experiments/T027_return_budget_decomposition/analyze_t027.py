@@ -42,25 +42,50 @@ def components(dyn,fr,masks):
   if es and us: Tval+=e*(mean(es)-mean(us)); U+=(e+u)*(mean(us)-muF)
  R=mean([(x[2]-muF) for x in dyn['by']['R']])*len(dyn['by']['R'])/n if dyn['by']['R'] else 0.
  return {'Delta_b':dyn['b']-muF,'T':Tval,'U_background':U,'R_contribution':R,'DeltaS':dyn['S']-fr['S'],'K':dyn['Sb']-fr['Sb']}
+def reporting_terms(x,p_imm,p_imm_all_masks,pair_increment):
+ """Name the exact reporting identities without changing any estimator."""
+ eps_b=x['Delta_b']-x['T']-x['U_background']-x['R_contribution']
+ return {'Delta_b':x['Delta_b'],'P_imm':p_imm,'P_pair_increment':pair_increment,'P_pair':p_imm+pair_increment,
+         'T':x['T'],'transfer_minus_P_imm':x['T']-p_imm,'U_background':x['U_background'],
+         'R_contribution':x['R_contribution'],'K':x['K'],'anchored_b_reconstruction_residual':eps_b,
+         'support_convention_difference':p_imm_all_masks-p_imm,'DeltaS':x['DeltaS'],
+         'DeltaS_minus_P_imm':x['DeltaS']-p_imm,'DeltaS_minus_P_pair':x['DeltaS']-p_imm-pair_increment}
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  dev=json.loads((T026/'results/DEVELOPMENT_INTERACTION.json').read_text()); conf=json.loads((T026/'results/CONFIRMATION_PAIR_PREDICTIONS.json').read_text())
  masks=tuple(dev['masks']); dyn={str(i):run_dynamic(i,masks) for i in C}; fr={str(i):frozen(i) for i in F}
  base={str(i):components(dyn[str(i)],{'b':mean([fr[str(j)]['b'] for j in F]),'S':mean([fr[str(j)]['S'] for j in F]),'Sb':mean([fr[str(j)]['Sb'] for j in F])},masks) for i in C}
- draws={k:[] for k in ('DeltaS','P_imm','P_pair_increment','T','U_background','R_contribution','K','closure_error')}
+ keys=('DeltaS','Delta_b','P_imm','P_pair_increment','P_pair','T','transfer_minus_P_imm','U_background','R_contribution','K','anchored_b_reconstruction_residual','support_convention_difference','DeltaS_minus_P_imm','DeltaS_minus_P_pair')
+ draws={k:[] for k in keys}
  for q in bootstrap_schedule(SEED,tuple(D),tuple(C),tuple(F),DRAWS,6):
   ds=[dev['runs'][str(i)] for i in q['development']]; delta={m:supported_equal_run_mean([x['immediate'] for x in ds],m) for m in masks}
   if any(x is None for x in delta.values()): continue
   fbar={k:mean([fr[str(i)][k] for i in q['static_reference']]) for k in ('b','S','Sb')}; cs=[]
   for i in q['confirmation_dynamic']:
-   x=components(dyn[str(i)],fbar,masks); p=sum(conf['runs'][str(i)]['pi'][m]*delta[m] for m in masks); inc=conf['runs'][str(i)]['P_pair']-conf['runs'][str(i)]['P_imm']; x.update(P_imm=p,P_pair_increment=inc,closure_error=x['DeltaS']-p-x['U_background']-x['R_contribution']-x['K']) ; cs.append(x)
+   x=components(dyn[str(i)],fbar,masks); p=sum(conf['runs'][str(i)]['pi'][m]*delta[m] for m in masks); p_all=sum(conf['runs'][str(i)]['pi'][m]*delta[m] for m in dev['masks']); inc=conf['runs'][str(i)]['P_pair']-conf['runs'][str(i)]['P_imm']; cs.append(reporting_terms(x,p,p_all,inc))
   for k in draws: draws[k].append(mean([x[k] for x in cs]))
  table=[]
  for k,v in draws.items(): table.append({'term':k,'mean':mean(v),'ci95_low':pct(v,.025),'ci95_high':pct(v,.975)})
- artifact={'task':'T027_return_budget_decomposition','data':'existing T026 archive only','H':H,'definitions':{'b':'2 sum_{l=1}^{H-1}(H-l)v_t dot v_{t+l}','S':'|sum_{j=0}^{H-1}v_{t+j}|^2-sum_{j=0}^{H-1}|v_{t+j}|^2'},'bootstrap':{'draws':len(draws['T']),'seed':SEED,'populations':['development','confirmation_dynamic','static_reference']},'balance_table':table,'interpretation':'Algebraic bookkeeping; components are not causal attributions.'}
+ artifact={'task':'T027_return_budget_decomposition','data':'existing T026 archive only','H':H,'definitions':{'b':'2 sum_{l=1}^{H-1}(H-l)v_t dot v_{t+l}','S':'|sum_{j=0}^{H-1}v_{t+j}|^2-sum_{j=0}^{H-1}|v_{t+j}|^2'},'identities':{'anchored_b':'Delta_b=T+U_background+R_contribution+anchored_b_reconstruction_residual','full_window':'DeltaS-P_imm=(T-P_imm)+U_background+R_contribution+K+anchored_b_reconstruction_residual','support':'support_convention_difference=P_imm(all 16 masks)-P_imm(supported masks)','pair':'DeltaS-P_pair=DeltaS-P_imm-P_pair_increment'},'bootstrap':{'draws':len(draws['T']),'seed':SEED,'populations':['development','confirmation_dynamic','static_reference']},'balance_table':table,'interpretation':'Algebraic bookkeeping; components are not causal attributions.'}
  (OUT/'BALANCE_TABLE.json').write_text(json.dumps(artifact,indent=2,sort_keys=True)+'\n')
  (OUT/'BALANCE_TABLE.csv').write_text('term,mean,ci95_low,ci95_high\n'+'\n'.join(f"{x['term']},{x['mean']},{x['ci95_low']},{x['ci95_high']}" for x in table)+'\n')
- keys=['DeltaS','P_imm','T','U_background','R_contribution','K']; d={x['term']:x for x in table}; y=[d[k]['mean'] for k in keys]; lo=[d[k]['mean']-d[k]['ci95_low'] for k in keys]; hi=[d[k]['ci95_high']-d[k]['mean'] for k in keys]
- plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','Times','STIXGeneral'],'mathtext.fontset':'stix','pdf.fonttype':42}); fig,ax=plt.subplots(figsize=(8,4.8)); cols=['black','#4c72b0','#55a868','#c44e52','#8172b2','#dd8452']; ax.bar(range(len(keys)),y,yerr=[lo,hi],capsize=3,color=cols,edgecolor='black',linewidth=1.2); ax.axhline(0,color='0.25',lw=1); ax.set_xticks(range(len(keys)),[r'$\Delta S$',r'$P_{imm}$',r'$T$',r'$U_{bg}$',r'$R$',r'$K$']); ax.set_ylabel('signed return-budget contribution'); ax.tick_params(direction='out'); [sp.set_linewidth(1.6) for sp in ax.spines.values()]; fig.tight_layout(); fig.savefig(OUT/'return_budget_balance.png',dpi=600); fig.savefig(OUT/'return_budget_balance.pdf'); plt.close(fig)
- (OUT/'REPORT.md').write_text('# T027 return-budget decomposition\n\nQuestion: locate the T026 signed-return residual using existing data only.\n\n`b_t` is an origin-anchored proxy; `S_t` contains all within-window pairs. Their dynamic-minus-frozen difference is K and is retained, not substituted. The E/U/R partition is exhaustive. The balance identity for b is exact by construction; remaining `closure_error` reports support/predictor convention difference.\n\nFigure contract: `return_budget_balance.png` plots bootstrap means and 95% intervals from the T026 packet (six development, six confirmation, six frozen records). It is a bookkeeping chart, not a causal attribution or predictive MSD test.\n')
+ d={x['term']:x for x in table}
+ def bar(ax,names,labels,colors,title):
+  y=[d[k]['mean'] for k in names]; lo=[d[k]['mean']-d[k]['ci95_low'] for k in names]; hi=[d[k]['ci95_high']-d[k]['mean'] for k in names]
+  ax.bar(range(len(names)),y,yerr=[lo,hi],capsize=3,color=colors,edgecolor='black',linewidth=1.2); ax.axhline(0,color='0.25',lw=1); ax.set_xticks(range(len(names)),labels); ax.set_title(title,fontsize=12); ax.tick_params(direction='out',labelsize=10); [sp.set_linewidth(1.6) for sp in ax.spines.values()]
+ plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','Times','STIXGeneral'],'mathtext.fontset':'stix','pdf.fonttype':42}); fig,axs=plt.subplots(1,2,figsize=(11,4.8),sharey=True)
+ bar(axs[0],['Delta_b','T','U_background','R_contribution','anchored_b_reconstruction_residual'],[r'$\Delta b$',r'$T$',r'$U_{bg}$',r'$R$',r'$\epsilon_b$'],['black','#55a868','#c44e52','#8172b2','#999999'],'(a) anchored-response balance')
+ bar(axs[1],['DeltaS_minus_P_imm','transfer_minus_P_imm','U_background','R_contribution','K','support_convention_difference','P_pair_increment','DeltaS_minus_P_pair'],[r'$\Delta S-P_{imm}$',r'$T-P_{imm}$',r'$U_{bg}$',r'$R$',r'$K$',r'$\epsilon_{sup}$','$P_{pair}$\n$-P_{imm}$','$\Delta S$\n$-P_{pair}$'],['black','#4c72b0','#c44e52','#8172b2','#dd8452','#999999','#55a868','#937860'],'(b) full-window residuals')
+ axs[0].set_ylabel('signed return-budget contribution'); fig.tight_layout(); fig.savefig(OUT/'return_budget_balance.png',dpi=600); fig.savefig(OUT/'return_budget_balance.pdf'); plt.close(fig)
+ f=lambda k:f"{d[k]['mean']:.4f} [{d[k]['ci95_low']:.4f},{d[k]['ci95_high']:.4f}]"
+ (OUT/'REPORT.md').write_text(f'''# T027 return-budget decomposition
+
+Question: locate the T026 signed-return residual using existing data only.
+
+The anchored response is `b_t`; the full-window response is `S_t`. The exact joint-bootstrap anchored balance is `Delta_b=T+U_background+R_contribution+epsilon_b`, with Delta_b={f('Delta_b')} and epsilon_b={f('anchored_b_reconstruction_residual')}. All 16 T026 masks are supported, so the separately reported support-convention difference `epsilon_sup=P_imm(all masks)-P_imm(supported masks)` is {f('support_convention_difference')}.
+
+The full-window relation is `DeltaS-P_imm=(T-P_imm)+U_background+R_contribution+K+epsilon_b`. Thus the formerly ambiguous row is named `T-P_imm={f('transfer_minus_P_imm')}`, rather than a support term. Using only the frozen T026 pair increment, `P_pair-P_imm={f('P_pair_increment')}`, the reconciled pair residual is `DeltaS-P_pair={f('DeltaS_minus_P_pair')}`.
+
+Figure contract: panel (a) shows the anchored `b` balance and its reconstruction residual; panel (b) shows the full-window immediate and pair residuals, their named contributions, and the zero support term. Bars are three-population-bootstrap means and whiskers are 95% intervals from the six development, six confirmation-dynamic, and six frozen-reference T026 records at p=0.45 and H=256. It is bookkeeping, not a causal attribution, predictive closure, or MSD test.
+''')
 if __name__=='__main__': main()

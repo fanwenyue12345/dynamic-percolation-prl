@@ -278,13 +278,17 @@ requires a genuine human decision.
 
 T027 subsequently decomposed the same T026 packet without new trajectories.
 With the exhaustive E/U/R partition and a three-population bootstrap, the
-dominant omitted balance is the attempted-but-locally-unchanged renewing
-background, \(U_{\rm background}=16.6314\) (95% interval [11.7039,21.7615]),
-whereas the anchored changed-versus-unchanged transfer is
-\(T=2.6461\) [1.5067,3.6388] and the response-definition difference is
-\(K=-0.1971\) [-1.2671,0.8656]. This identifies a bookkeeping gap, not a
-mechanism; no higher-order event model, successor packet, or manuscript work
-is authorised without a human decision.
+anchored balance is \(\Delta b=19.2775\) [14.1253,24.7315] and reconstructs
+as \(T+U_{\rm background}+R+\epsilon_b\), with numerical
+\(\epsilon_b=0\). All 16 masks are supported, so the separate support
+convention difference is also zero. The dominant omitted balance is the
+attempted-but-locally-unchanged renewing background,
+\(U_{\rm background}=16.6314\) (95% interval [11.7039,21.7615]); the
+transfer discrepancy is \(T-P_{\rm imm}=0.8835\) [-0.4677,2.1991], not a
+support effect. The locked pair increment leaves
+\(\Delta S-P_{\rm pair}=16.8526\) [11.6050,22.2076]. This identifies a
+bookkeeping gap, not a mechanism; no higher-order event model, successor
+packet, or manuscript work is authorised without a human decision.
 
 ## 2026-09-03 research checkpoint — locked scientific direction
 
