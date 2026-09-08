@@ -20,12 +20,19 @@ Eligible dynamic origins are partitioned exactly once into changed supported eve
 
 ## Reproduction
 
-Use the existing T026 data and the runtime with NumPy:
+Use the existing T026 data and a task-local virtual environment. The direct
+analysis and figure dependencies are pinned in `requirements.txt`; no T026
+input, definition, seed, or bootstrap setting is changed.
 
 ```bash
-python -m unittest discover -s experiments/T027_return_budget_decomposition/tests -v
-python experiments/T027_return_budget_decomposition/analyze_t027.py
+python3 -m venv experiments/T027_return_budget_decomposition/.venv
+experiments/T027_return_budget_decomposition/.venv/bin/python -m pip install -r experiments/T027_return_budget_decomposition/requirements.txt
+experiments/T027_return_budget_decomposition/.venv/bin/python -m unittest discover -s experiments/T027_return_budget_decomposition/tests -v
+experiments/T027_return_budget_decomposition/.venv/bin/python experiments/T027_return_budget_decomposition/analyze_t027.py
 ```
+
+The generated `BALANCE_TABLE.csv`, `BALANCE_TABLE.json`, `REPORT.md`, and
+`return_budget_balance.{png,pdf}` replace only the T027 derived artifacts.
 
 ## Limit
 
