@@ -10,6 +10,16 @@ claim from a final figure or table back to its saved numerical data, analysis
 script, configuration, and task record.  Theoretical predictions are
 hypotheses to test, not conclusions to confirm.
 
+## 讨论存档 / Cross-conversation context
+
+换聊天窗口或暂时搁置后，从 [中文讨论入口](docs/discussions/START_HERE_ZH.md) 开始。
+[2026-09-15 研究讨论存档](docs/discussions/2026-09-15_RESEARCH_DISCUSSION_ARCHIVE_ZH.md)
+记录当前可见讨论中的研究目标、推导路线、纠错、用户要求和未决事项；它是结构化整理，不是逐字聊天导出或新实验结果。
+
+Reading the archive does not authorize new experiments or resume the previous
+autonomous research workflow. For the latest scientific evidence and task
+status, follow the planning and experiment references provided by the entry.
+
 ## Repository layout
 
 ```text
