@@ -10,6 +10,21 @@ claim from a final figure or table back to its saved numerical data, analysis
 script, configuration, and task record.  Theoretical predictions are
 hypotheses to test, not conclusions to confirm.
 
+## 当前进度 / Current progress — 2026-10-12
+
+从[中文入口](docs/discussions/START_HERE_ZH.md)接续；完整回顾见
+[十月进度与研究脉络](docs/discussions/2026-10-12_PROGRESS_REPORT_ZH.md)，
+证据级别与本地资料缺口见[来源登记](docs/discussions/evidence/2026-10-12/README.md)。
+
+九tau首次逃逸、大小与平均等待分析，9月21日B/R位移分解，9月23日门控逃逸，
+以及十月泄漏修正后的四模型复验均已有报告。恢复窗中逃逸位移选择b是最有效的
+单项修正；含e模型的长时失效同时保留。约3.37%是单tau恢复窗口的条件预测误差，
+不是全时间、跨参数或仅由p/tau给出的预测。
+
+本次只同步进度与交接，不重跑实验、不改稿、不自动启动下一轮任务。
+本地完成报告不等于所有原始数据/脚本已经上传或被本次独立验证。
+当前状态见[PROGRAM_STATE](docs/planning/PROGRAM_STATE.md)；历史状态已原样归档。
+
 ## 讨论存档 / Cross-conversation context
 
 换聊天窗口或暂时搁置后，从 [中文讨论入口](docs/discussions/START_HERE_ZH.md) 开始。

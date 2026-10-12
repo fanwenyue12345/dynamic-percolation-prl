@@ -1,0 +1,5 @@
+model,p,M,gamma,tau,development_runs,check_runs,recovery_start,recovery_end,recovery_rmse_percent,long_window_rmse_percent,long_window_start,long_window_end,evidence_level,source
+proxy_baseline,0.38,200,1,1000,1-10,11-20,92,1295,26.743,7.601,,,reported_via_recap_not_recomputed,2026-10-12_recap_R1
+b_only,0.38,200,1,1000,1-10,11-20,92,1295,7.489,4.561,,,reported_via_recap_not_recomputed,2026-10-12_recap_R1
+e_only,0.38,200,1,1000,1-10,11-20,92,1295,17.954,40.985,,,reported_via_recap_not_recomputed,2026-10-12_recap_R1
+b_and_e,0.38,200,1,1000,1-10,11-20,92,1295,3.372,40.922,,,reported_via_recap_not_recomputed,2026-10-12_recap_R1
