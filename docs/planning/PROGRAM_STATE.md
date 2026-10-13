@@ -1,5 +1,14 @@
 # Dynamic Percolation Paper II — Program State
 
+## October 13 scientific framing correction (read first)
+
+See [2026-10-13 dynamic-escape refocus](../discussions/2026-10-13_DYNAMIC_ESCAPE_REFOCUS_ZH.md). The September 16 nine-tau report already includes survival-shape/quantile-width variation, escape-fraction versus alpha, initial-size-resolved MSD recovery contributions, escape-age composition, and an unfitted 256-state dynamic first-exit result for s=2. The September 21 B/R instrumentation followed its explicit page-nine recommendation; it was not a new unrelated line of work.
+
+The October 12/13 two-parameter gated model improves **mean first-exit time** errors versus perimeter-only gating (approximately 10–17% in its middle reported tau range), but it did **not** demonstrate correct sign reversal on the displayed check-run size-slope table: measured slope is +0.095 at tau=100 while gated slope is -0.084. Do not use the report's stronger claim that the reversal was predicted without this qualification. Its frozen-geometry inputs do not turn the nine-tau dynamic experiment into a static study.
+
+**Primary target remains the dynamic constrained-to-recovered MSD/alpha behavior.** Gated escape is a bounded explanation of release timing; full survival distribution, escape-age composition and displacement memory/B/R are necessary to discuss its transport consequences. No follow-on experiments authorized by this documentation update.
+
+
 Updated: **2026-10-12**. This document synchronizes reported local progress through October with the repository. It does not rerun analyses or retroactively change any experiment disposition.
 
 The original 2026-09-07 program state is preserved byte-for-byte in [PROGRAM_STATE_asof_2026-09-07.md](PROGRAM_STATE_asof_2026-09-07.md). Current scientific context: [Chinese progress report](../discussions/2026-10-12_PROGRESS_REPORT_ZH.md). Evidence levels and missing artifacts: [source register](../discussions/evidence/2026-10-12/README.md).
