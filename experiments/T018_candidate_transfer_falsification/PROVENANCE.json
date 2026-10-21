@@ -1,0 +1,15 @@
+{
+  "task": "T018",
+  "frozen_spec_sha256": "07fca7ac59cde500b82b089ac6bd5058c711d136d625240559b991396beec514",
+  "input_source_commit": "74fdd30e299937af266ab5b19bc3e93e24f33bc7",
+  "input_source_id": "b119684905ff497460881cca964a90167dbcfa82",
+  "script_sha256": "0a2f51ea6d40aacd3e6a0ca8cee7323b08684a6ba72242ad6a99a4671e93b008",
+  "input_files_validated": 24,
+  "bootstrap": {
+    "primary_outer_unit": "independent run ID",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 180325,
+    "sampling": "Sample eight run IDs with replacement independently within static, dynamic_tau100, and fast_tau10 for every replicate."
+  },
+  "decision": "PASS"
+}

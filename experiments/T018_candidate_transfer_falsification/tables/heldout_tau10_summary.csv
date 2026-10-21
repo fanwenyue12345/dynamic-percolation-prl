@@ -1,0 +1,9 @@
+metric,estimate,ci95_low,ci95_high,unit
+lambda_calibrated_tau100,2.4446017457753584,1.973432696055658,2.9363724781483507,dimensionless per 100 lags at tau=100
+heldout_curve_r2,0.9395620929229875,0.9166537776874395,0.9533584131625643,dimensionless
+heldout_curve_rmse,0.007063334856719207,0.006199269721791416,0.008312605410911186,velocity-correlation units
+heldout_delta_s_observed_256,0.11799995536666241,0.08256599034250772,0.1553237396645776,finite Green--Kubo sum
+heldout_delta_s_predicted_256,0.2232891863038144,0.1879982580678355,0.26110027085686943,finite Green--Kubo sum
+heldout_delta_s_magnitude_ratio,1.892281955615879,1.5071285599715398,2.5362960685159592,abs(predicted)/abs(observed)
+heldout_delta_s_sign_agrees,1,,,boolean
+preregistered_decision,PASS,,,"PASS requires R2>=0.50, sign agreement, ratio in [0.5,2.0]"

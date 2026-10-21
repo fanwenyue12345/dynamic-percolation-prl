@@ -1,0 +1,55 @@
+{
+  "task": "T018_candidate_transfer_falsification",
+  "status": "FROZEN_BEFORE_DERIVED_OUTCOMES",
+  "source": {
+    "t002_data_commit": "74fdd30e299937af266ab5b19bc3e93e24f33bc7",
+    "t002_source_id": "b119684905ff497460881cca964a90167dbcfa82",
+    "input_directory": "experiments/T002_dynamic_green_kubo_pilot/data/processed/per_run",
+    "input_conditions": ["static", "dynamic_tau100", "fast_tau10"],
+    "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+    "required_header": ["run_id", "lag", "velocity_correlation", "direct_stationary_msd", "green_kubo_msd"],
+    "required_lags": [0, 256]
+  },
+  "conditions": {
+    "calibration": {"source_name": "dynamic_tau100", "tau_bond": 100},
+    "heldout": {"source_name": "fast_tau10", "tau_bond": 10}
+  },
+  "model": {
+    "name": "normalized_single_rate_frozen_kernel_damping",
+    "formula_lag_zero": "C_pred(0;tau) = C_dyn_observed(0;tau)",
+    "formula_positive_lag": "C_pred(k;tau) = exp(-lambda * (100/tau) * k/100) * C_frozen(k), for k=1,...,256",
+    "normalization": "The rate multiplier equals one at tau=100. lambda is a nonnegative dimensionless damping rate per 100 lags at tau=100.",
+    "free_parameters": ["lambda"],
+    "boundary_condition": "Observed dynamic C(0) is preserved separately for each dynamic condition and bootstrap replicate. It is a boundary condition, not a full transport prediction.",
+    "prohibited": ["additive offsets", "amplitude rescaling", "parity dependence", "lag windows selected after outcomes", "alternative transfer forms", "additional parameters"]
+  },
+  "calibration": {
+    "data": "condition means of static and dynamic_tau100 curves",
+    "lags": [1, 256],
+    "objective": "unweighted sum_{k=1}^{256} [C_dyn_tau100(k)-exp(-lambda*k/100) C_static(k)]^2",
+    "optimizer": "apply 60 deterministic golden-section iterations to the bounded interval lambda in [0,20], then compare the refined midpoint with both endpoints"
+  },
+  "inference": {
+    "primary_outer_unit": "independent run ID",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 180325,
+    "sampling": "Sample eight run IDs with replacement independently within static, dynamic_tau100, and fast_tau10 for every replicate."
+  },
+  "metrics": {
+    "full_curve_r2": "1 - sum_{k=1}^{256}(C_obs(k)-C_pred(k))^2 / sum_{k=1}^{256}(C_obs(k)-mean_{j=1..256} C_obs(j))^2",
+    "full_curve_rmse": "sqrt(mean_{k=1}^{256}(C_obs(k)-C_pred(k))^2)",
+    "cumulative_sum": "S(T)=C(0)+2 sum_{k=1}^{T} C(k)",
+    "delta_s": "DeltaS(256)=S_dyn(256)-S_static(256)",
+    "magnitude_ratio": "abs(DeltaS_pred(256))/abs(DeltaS_observed(256))"
+  },
+  "preregistered_decision": {
+    "pass_if_all": [
+      "held-out mean-curve R2 >= 0.50",
+      "sign(held-out predicted DeltaS(256)) equals sign(held-out observed DeltaS(256))",
+      "held-out DeltaS(256) magnitude ratio is between 0.5 and 2.0 inclusive"
+    ],
+    "otherwise": "FAIL",
+    "failure_action": "Preserve the failure and stop. Do not add parameters or test alternatives."
+  },
+  "claims_excluded": ["Q_tr identification", "causal mechanism", "asymptotic Green--Kubo limit", "D_infinity", "full transport prediction", "simulation result"]
+}
