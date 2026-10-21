@@ -1,0 +1,23 @@
+{
+  "task": "T004 fixed-clock density control",
+  "source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "t003_runner_commit": "d5de2c521950ebb35c4d7c9d62d867cb7282cb72",
+  "M": 100,
+  "gamma": 1,
+  "n_walkers": 64,
+  "burn_in_steps": 512,
+  "record_length": 1024,
+  "max_lag": 512,
+  "probe_spacing": 10,
+  "seed_base": 7,
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20260902,
+  "support_threshold": 0.8,
+  "outer_replicate": "run_id",
+  "conditions": [
+    {"label": "p032", "p": 0.32, "tau_bond": 50},
+    {"label": "p038_reference", "p": 0.38, "tau_bond": 50},
+    {"label": "p044", "p": 0.44, "tau_bond": 50}
+  ]
+}
