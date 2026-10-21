@@ -1,0 +1,3 @@
+arm,t_struct,t_struct_ci95_low_uncensored,t_struct_ci95_high_uncensored,t_struct_bootstrap_censored,t_ret_even,t_ret_even_ci95_low_uncensored,t_ret_even_ci95_high_uncensored,t_ret_even_bootstrap_censored,t_ret_odd,t_ret_odd_ci95_low_uncensored,t_ret_odd_ci95_high_uncensored,t_ret_odd_bootstrap_censored
+chronological,83,80,87,0,40,38,44,0,17,15,17,0
+surrogate,1,1,1,0,6,6,8,0,3,3,3,0

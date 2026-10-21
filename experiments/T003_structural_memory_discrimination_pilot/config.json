@@ -1,0 +1,20 @@
+{
+  "task": "T003 fixed-probe structural-memory discrimination pilot",
+  "source_commit": "6b4c7e050b01d8db95494e5811b66d2ad87b8414",
+  "M": 100,
+  "p": 0.38,
+  "gamma": 1,
+  "n_walkers": 64,
+  "burn_in_steps": 512,
+  "record_length": 1024,
+  "max_lag": 512,
+  "run_ids": [1, 2, 3, 4, 5, 6, 7, 8],
+  "conditions": [
+    {"label": "tau10", "tau_bond": 10},
+    {"label": "tau50", "tau_bond": 50},
+    {"label": "tau100", "tau_bond": 100}
+  ],
+  "probe_spacing": 10,
+  "bootstrap_resamples": 2000,
+  "outer_replicate": "run_id"
+}
