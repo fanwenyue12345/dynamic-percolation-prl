@@ -1,0 +1,46 @@
+name: Build theory-first manuscript PDF
+
+on:
+  push:
+    branches:
+      - theory-first-draft-browser-20261203
+    paths:
+      - "manuscript/theory_first_draft/**"
+      - ".github/workflows/build-theory-first-draft.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out theory draft branch
+        uses: actions/checkout@v4
+        with:
+          ref: theory-first-draft-browser-20261203
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-publishers
+
+      - name: Compile manuscript
+        working-directory: manuscript/theory_first_draft
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Commit compiled PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuscript/theory_first_draft/theory_first_draft.pdf
+          if git diff --cached --quiet; then
+            echo "PDF unchanged"
+          else
+            git commit -m "Build theory-first manuscript PDF"
+            git push origin theory-first-draft-browser-20261203
+          fi
